@@ -42,14 +42,14 @@ Measured on 2026-11-30 with read-only `gh api` calls:
 1. **Draft PRs run nothing.** Every job is skipped for a draft, including
    `CI completion`, so a draft push sends no failure notification (owner,
    2026-12-08). GitHub does not merge a draft. `ready_for_review` triggers the full run.
-2. **Documentation-only PRs** (`ci/change-scope.sh`: every changed path under
+2. **Documentation-only PRs** (`ci/change-scope.py`: every changed path under
    `docs/`, `book/` or a top-level `*.md`) run the authorship check, image,
    workspace gate (which includes link checks and the benchmarks page), book
    and workflow lint. Solver tests, conformance, the end-to-end build and
    phases and the GitHub Action jobs are skipped. `End to end` and `CI
    completion` run and accept the skips only for this scope, and only when
-   every skipped job was skipped (`ci/check-e2e.sh`, `ci/check-completion.sh`,
-   tested by `ci/test-completion.sh`). Any other path, including `skills/`,
+   every skipped job was skipped (`ci/check-e2e.py`, `ci/check-completion.py`,
+   tested by `ci/test-completion.py`). Any other path, including `skills/`,
    crate READMEs, workflows and an empty diff, is full scope. A scope that
    cannot be computed fails the authorship job and with it `CI completion`.
 3. **Pushes to `main`** run only when `Cargo.lock`, `rust-toolchain.toml`,

@@ -35,8 +35,8 @@ jobs:
         run: |
           # The image lives in the repository owner's namespace; GHCR paths are lower case.
           repository="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sail-ci"
-          echo "image=$repository:$(ci/image-tag.sh core)" >> "$GITHUB_OUTPUT"
-          echo "mcp_image=$repository:$(ci/image-tag.sh mcp)" >> "$GITHUB_OUTPUT"
+          echo "image=$repository:$(python3 ci/image-tag.py core)" >> "$GITHUB_OUTPUT"
+          echo "mcp_image=$repository:$(python3 ci/image-tag.py mcp)" >> "$GITHUB_OUTPUT"
       - name: Build and push if missing
         env:
           IMAGE: ${{ steps.tag.outputs.image }}
@@ -51,7 +51,7 @@ jobs:
             docker build -f ci/Dockerfile --target core -t "$IMAGE" .
             docker run --rm -v "$PWD:/work" -w /work -e CARGO_BUILD_JOBS=4 -e CARGO_INCREMENTAL=0 "$IMAGE" bash -eu -c '
               cargo build --locked -p sail-solve --bin sail --bin sail-runtime-worker
-              bash ci/smoke-dive-image.sh target/debug/sail target/debug/sail-runtime-worker
+              python3 ci/smoke-dive-image.py target/debug/sail target/debug/sail-runtime-worker
             '
             docker push "$IMAGE"
           fi

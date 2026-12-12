@@ -66,7 +66,7 @@ jobs:
           E2E: ${{ needs.end-to-end.result }}
           CONFORMANCE: ${{ needs.conformance.result }}
           BOOK: ${{ needs.book.result }}
-        run: bash ci/check-completion.sh "$SCOPE" "$AUTHORSHIP" "$IMAGE" "$GATE" "$SOLVER" "$E2E" "$CONFORMANCE" "$BOOK"
+        run: python3 ci/check-completion.py "$SCOPE" "$AUTHORSHIP" "$IMAGE" "$GATE" "$SOLVER" "$E2E" "$CONFORMANCE" "$BOOK"
 
   no-ai-authorship:
     # Required check name; must match `cargo xtask protect-main`.
@@ -110,9 +110,9 @@ jobs:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ "$EVENT" = pull_request ]; then
-            scope="$(bash ci/change-scope.sh "$EVENT" "$PR_BASE" "$PR_HEAD")"
+            scope="$(python3 ci/change-scope.py "$EVENT" "$PR_BASE" "$PR_HEAD")"
           else
-            scope="$(bash ci/change-scope.sh "$EVENT")"
+            scope="$(python3 ci/change-scope.py "$EVENT")"
           fi
           echo "Change scope: $scope"
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
@@ -214,7 +214,7 @@ jobs:
           OUTPUT: ${{ needs.e2e-output.result }}
           FLAGS: ${{ needs.e2e-flags.result }}
           LOADER: ${{ needs.e2e-loader.result }}
-        run: bash ci/check-e2e.sh "$SCOPE" "$LEGACY" "$MANAGED" "$MANAGED_COPIES" "$MANAGED_NATIVE" "$SCRIPTS" "$REPAIR" "$OUTPUT" "$FLAGS" "$LOADER"
+        run: python3 ci/check-e2e.py "$SCOPE" "$LEGACY" "$MANAGED" "$MANAGED_COPIES" "$MANAGED_NATIVE" "$SCRIPTS" "$REPAIR" "$OUTPUT" "$FLAGS" "$LOADER"
 
   e2e-build:
     # The release binaries every e2e phase runs, built once per CI run
@@ -618,11 +618,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: bash scripts/check-workflows.sh
+      - run: python3 scripts/check-workflows.py
 
   action-cold:
     # Installs this commit's Sail through the action's `archive` input
-    # (ci/github-action-archive.sh) and verifies a fresh fixture, saving its
+    # (ci/github-action-archive.py) and verifies a fresh fixture, saving its
     # caches under a key private to this run.
     name: GitHub Action (cold)
     needs: [no-ai-authorship, e2e-build]
@@ -643,7 +643,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         id: archive
-        run: echo "path=$(bash ci/github-action-archive.sh "$RUNNER_TEMP/e2e-bin/e2e-bin.tar" "$RUNNER_TEMP/archive")" >> "$GITHUB_OUTPUT"
+        run: echo "path=$(python3 ci/github-action-archive.py "$RUNNER_TEMP/e2e-bin/e2e-bin.tar" "$RUNNER_TEMP/archive")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: action-archive
@@ -651,7 +651,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - name: Pin Rustup and its proxies for the cache control
-        run: bash ci/pin-action-rustup.sh
+        run: python3 ci/pin-action-rustup.py
       - name: Run the action
         id: sail
         uses: ./action
@@ -709,7 +709,7 @@ jobs:
       - id: archive
         run: echo "path=$(ls "$RUNNER_TEMP"/archive/sail-*.tar.gz)" >> "$GITHUB_OUTPUT"
       - name: Pin Rustup and its proxies for the cache control
-        run: bash ci/pin-action-rustup.sh
+        run: python3 ci/pin-action-rustup.py
       - name: Run the action on the unchanged fixture
         id: sail
         uses: ./action

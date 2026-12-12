@@ -1,23 +1,14 @@
 # Tracked shell scripts not yet ported. This list only shrinks: port a script
 # (tests pinning its behaviour first), then delete its line. No new shell.
 .githooks/pre-commit
-ci/change-scope.sh
-ci/check-completion.sh
-ci/check-e2e.sh
-ci/github-action-archive.sh
-ci/image-tag.sh
 ci/local-singular.sh
 ci/local.sh
-ci/pin-action-rustup.sh
 ci/qualify-expansion.sh
 ci/run.sh
-ci/smoke-dive-image.sh
 ci/target-volume.sh
 ci/test-claude-code.sh
-ci/test-completion.sh
 ci/test-output.sh
 ci/test-portfolio.sh
-ci/wait-daemon.sh
 corpus/repros/verus-closure-renumbering/repro.sh
 corpus/repros/verus-ghost-env-dep-info/repro.sh
 corpus/repros/verus-ghost-file-dep-info/repro.sh
@@ -29,7 +20,6 @@ corpus/repros/verus-timing-json-order/repro.sh
 corpus/repros/z3-nla-rlimit-nondeterminism/repro.sh
 crates/sail-cli/tests/fixtures/ci-report/make-workspace.sh
 scripts/build-macos-runtime.sh
-scripts/check-workflows.sh
 scripts/perf-agents.sh
 scripts/perf-host-mac.sh
 scripts/perf-host.sh

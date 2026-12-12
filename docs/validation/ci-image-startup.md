@@ -195,11 +195,11 @@ The subsequent current-main checks are recorded below.
 ## Reproducing the packaging selection
 
 ```sh
-ci/image-tag.sh core        # complete input hash, with -core suffix
-ci/image-tag.sh mcp         # complete image; also the no-argument default
-ci/local.sh gate            # core; same gate command as CI
-ci/local.sh e2e managed     # mcp; includes the unchanged real client smoke
-ci/local.sh e2e             # mcp; all phases plus the local extra phase
+python3 ci/image-tag.py core  # complete input hash, with -core suffix
+python3 ci/image-tag.py mcp   # complete image; also the no-argument default
+ci/local.sh gate              # core; same gate command as CI
+ci/local.sh e2e managed       # mcp; includes the unchanged real client smoke
+ci/local.sh e2e               # mcp; all phases plus the local extra phase
 ```
 
 Direct builds without a target still produce the complete image. Both
