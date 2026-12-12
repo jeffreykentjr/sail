@@ -376,7 +376,7 @@ The factory sets its owned proof bundle's `Cargo.lock` to mode `0644` before
 binding the complete member index. This keeps archives portable across producer
 umasks and strict extraction without relaxing file-mode or content checks.
 
-`scripts/release-smoke.sh` verifies prerequisites after strict archive unpacking,
+`scripts/release-smoke.py` verifies prerequisites after strict archive unpacking,
 then uses public `sail new` and a locked first verification. Its owned work
 directory is canonicalized before exporting the cache path, including macOS
 `/tmp` aliases, so native dependency snapshots receive supported physical paths.
@@ -576,7 +576,7 @@ qualifying the macOS runtime against it).
    with no `cargo-verus` on `PATH`:
 
    ```sh
-   scripts/release-smoke.sh sail-VERSION-TARGET.tar.gz
+   scripts/release-smoke.py sail-VERSION-TARGET.tar.gz
    ```
 
    It checks the checksum, unpacks into a new directory and, with an empty
@@ -584,6 +584,8 @@ qualifying the macOS runtime against it).
    runtime, `sail verify` to pass on a new project made as the README's First
    verification says, and one `sail repair-check` through the engine to be
    accepted, with no engine fault.
+   Its release helper needs Python 3.12 or newer: set `SAIL_RELEASE_PYTHON`
+   when the machine's `python3` is older.
 6. Wait for the `attest-release` run against the draft to succeed (start it
    with `gh workflow run attest-release.yml --repo jeffreykentjr/sail -f
    tag=vVERSION` if the script did not), then verify both archives:

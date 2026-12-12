@@ -518,7 +518,7 @@ than link the installed binaries.
 
 The M7 reader gate (four clients, 200 Status and Result reads, p95 below
 200 ms, every sample Current while another verification runs) is measured
-with `scripts/reader-gate.sh`; see
+with `scripts/reader-gate.py`; see
 [M7 validation, gate 5](validation/m7.md#gate-5-responsive-reads).
 
 ### Watch startup

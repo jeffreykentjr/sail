@@ -1,20 +1,27 @@
-#!/usr/bin/env bash
-# Writes the two-member Verus workspace used to produce real result documents.
-# Usage: make-workspace.sh DIR VARIANT
-# VARIANT: pass | fail | compile | resolve | parse | parse-outside | macro | vir
-set -euo pipefail
-root=$1
-variant=$2
-mkdir -p "$root/alpha/src" "$root/beta/src"
-cat > "$root/Cargo.toml" <<'E'
-[workspace]
+#!/usr/bin/env python3
+"""Write the two-member Verus workspace used to produce real result documents.
+
+    make-workspace.py DIR VARIANT
+
+VARIANT is one of: pass, fail, compile, resolve, parse, parse-outside, macro,
+vir. Writes DIR/Cargo.toml, DIR/alpha and DIR/beta (see README.md); `beta` is
+the same in every variant and `alpha/src/lib.rs` is the variant. Exit 2, before
+anything is written, for an unknown variant.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+WORKSPACE = """[workspace]
 members = ["alpha", "beta"]
 resolver = "2"
-E
-for p in alpha beta; do
-cat > "$root/$p/Cargo.toml" <<E
-[package]
-name = "$p"
+"""
+
+MANIFEST = """[package]
+name = "{name}"
 version = "0.1.0"
 edition = "2021"
 
@@ -26,11 +33,9 @@ verify = true
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }
-E
-done
+"""
 
-cat > "$root/beta/src/lib.rs" <<'E'
-use vstd::prelude::*;
+BETA = """use vstd::prelude::*;
 
 verus! {
 
@@ -44,12 +49,10 @@ pub fn clamp(x: u32, lo: u32, hi: u32) -> (r: u32)
 }
 
 } // verus!
-E
+"""
 
-case "$variant" in
-pass)
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+ALPHA = {
+    "pass": """use vstd::prelude::*;
 
 verus! {
 
@@ -107,14 +110,11 @@ pub proof fn lemma_double_monotone(a: int, b: int)
 }
 
 } // verus!
-E
-;;
-fail)
-# Same functions; six Verus errors in five functions (`count_to` fails its
-# loop invariant twice: before the loop and at the end of the body) and no
-# warning: the result document holds none for the unused `let`.
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+""",
+    # Same functions; six Verus errors in five functions (`count_to` fails its
+    # loop invariant twice: before the loop and at the end of the body) and no
+    # warning: the result document holds none for the unused `let`.
+    "fail": """use vstd::prelude::*;
 
 verus! {
 
@@ -169,11 +169,8 @@ pub proof fn lemma_double_monotone(a: int, b: int)
 }
 
 } // verus!
-E
-;;
-compile)
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+""",
+    "compile": """use vstd::prelude::*;
 
 verus! {
 
@@ -186,12 +183,9 @@ pub fn max(a: u64, b: u64) -> (r: u64)
 }
 
 } // verus!
-E
-;;
-resolve)
-# A Rust name-resolution error (E0425).
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+""",
+    # A Rust name-resolution error (E0425).
+    "resolve": """use vstd::prelude::*;
 
 verus! {
 
@@ -204,12 +198,9 @@ pub fn max(a: u64, b: u64) -> (r: u64)
 }
 
 } // verus!
-E
-;;
-parse)
-# A syntax error inside `verus!`.
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+""",
+    # A syntax error inside `verus!`.
+    "parse": """use vstd::prelude::*;
 
 verus! {
 
@@ -222,12 +213,9 @@ pub fn max(a: u64, b: u64 -> (r: u64)
 }
 
 } // verus!
-E
-;;
-parse-outside)
-# A syntax error outside `verus!`.
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+""",
+    # A syntax error outside `verus!`.
+    "parse-outside": """use vstd::prelude::*;
 
 pub fn broken( -> u64 { 3 }
 
@@ -242,12 +230,9 @@ pub fn max(a: u64, b: u64) -> (r: u64)
 }
 
 } // verus!
-E
-;;
-macro)
-# A macro-expansion error: an unknown macro.
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+""",
+    # A macro-expansion error: an unknown macro.
+    "macro": """use vstd::prelude::*;
 
 verus! {
 
@@ -261,12 +246,9 @@ pub fn max(a: u64, b: u64) -> (r: u64)
 }
 
 } // verus!
-E
-;;
-vir)
-# Compiles as Rust; Verus rejects it (a proof function calls an exec one).
-cat > "$root/alpha/src/lib.rs" <<'E'
-use vstd::prelude::*;
+""",
+    # Compiles as Rust; Verus rejects it (a proof function calls an exec one).
+    "vir": """use vstd::prelude::*;
 
 verus! {
 
@@ -287,7 +269,31 @@ pub proof fn lemma_calls_exec(x: u64)
 }
 
 } // verus!
-E
-;;
-*) echo "unknown variant $variant" >&2; exit 2 ;;
-esac
+""",
+}
+
+
+def write(root: Path, variant: str) -> None:
+    for name in ("alpha", "beta"):
+        (root / name / "src").mkdir(parents=True, exist_ok=True)
+    (root / "Cargo.toml").write_text(WORKSPACE)
+    for name in ("alpha", "beta"):
+        (root / name / "Cargo.toml").write_text(MANIFEST.replace("{name}", name))
+    (root / "beta/src/lib.rs").write_text(BETA)
+    (root / "alpha/src/lib.rs").write_text(ALPHA[variant])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("dir", type=Path)
+    parser.add_argument("variant")
+    args = parser.parse_args(argv)
+    if args.variant not in ALPHA:
+        print(f"unknown variant {args.variant}", file=sys.stderr)
+        return 2
+    write(args.dir, args.variant)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

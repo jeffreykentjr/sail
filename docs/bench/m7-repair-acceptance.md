@@ -148,7 +148,7 @@ and the workspace gate checks that it is up to date.
 ## Other M7 gates
 
 Read latency during active verification is measured separately by
-`scripts/reader-gate.sh` (four clients, 200 reads, p95 below 200 ms, every
+`scripts/reader-gate.py` (four clients, 200 reads, p95 below 200 ms, every
 sample Current); see [M7 validation, gate 5](../validation/m7.md#gate-5-responsive-reads).
 
 Correctness includes comparing cached and fresh lowering from the same compiler

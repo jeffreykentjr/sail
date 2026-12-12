@@ -11,12 +11,12 @@ new-user walkthrough that follows the README. It complements the
 | Status | **Pass**: smoke test passed; every walkthrough step worked; output matched plain Verus |
 | Source | Draft release `v0.1.0-rc.1`, built from `main` `2c42867`; archive `sail-0.1.0-rc.1-aarch64-apple-darwin.tar.gz`, sha256 `d6fe42d4ce0e21650a74769672eea3e01bce9ad6a36059afe77d09bc1497fd66` (matches the release's `.sha256` asset) |
 | Environment | EC2 mac-m4.metal, Apple M4 (4 performance and 6 efficiency cores, 24 GiB), macOS 27.0 (26A428), us-east-1b, a fresh instance (`scripts/perf-host-mac.py`), lane L39, 2026-10-14. The Xcode command line tools come with the image. Before these runs the same instance ran the [performance](../performance.md) and engine checks; their Sail cache and Cargo registry were moved aside first, so Sail started with no cache |
-| Scope | `scripts/release-smoke.sh` on the archive; the README's install and usage steps on a new `cargo verus new` project and on vest (`-p vest_lib`), each in plain, `sail verify` and `--incremental` modes (cold, warm, edit, failing edit, fix, warm); MCP in the Claude Code CLI and from a scripted stdio client; `sail watch`; `sail cache projects`; the bundled repair engine; `--help` |
+| Scope | `scripts/release-smoke.py` on the archive; the README's install and usage steps on a new `cargo verus new` project and on vest (`-p vest_lib`), each in plain, `sail verify` and `--incremental` modes (cold, warm, edit, failing edit, fix, warm); MCP in the Claude Code CLI and from a scripted stdio client; `sail watch`; `sail cache projects`; the bundled repair engine; `--help` |
 | Limits | One run of each step, so times are indicative (the [performance page](../performance.md) has three-round medians from the same machine). Archives were downloaded with `gh` and `scp`, so they had no quarantine attribute; how Gatekeeper treats a browser-downloaded archive (the binaries are ad-hoc signed, not notarized) was not tested |
 
 ## Release smoke test
 
-`scripts/release-smoke.sh` in a new `/tmp` directory with an empty
+`scripts/release-smoke.py` in a new `/tmp` directory with an empty
 `SAIL_CACHE_DIR`, the stock Verus release on `PATH` and Rust 1.98.1: the
 bundled engine was selected, `sail verify` passed on a new project, and
 `repair-check demo::max` was accepted through the bundled engine, in 47 s

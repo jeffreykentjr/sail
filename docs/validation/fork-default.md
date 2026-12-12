@@ -72,7 +72,7 @@ below on the `73dea021` runtime; details in the
 - **Deep tier:** 159 units, 159 same, 0 Different in pass-through, cache
   fill, warm and engine (sharded by project across four hosts).
 - **Release smoke:** both archives, which bundle the `73dea021` runtimes,
-  passed `scripts/release-smoke.sh` with no Verus installed, and a fresh
+  passed `scripts/release-smoke.py` with no Verus installed, and a fresh
   `ubuntu:24.04` container installed and used Sail from the README alone.
 - **Repair benchmark:** one round per catalogue as a regression check:
   HumanEval M7 29.6 s (recorded 30.3 s), Vest 129.4 s (recorded 135.1 s);

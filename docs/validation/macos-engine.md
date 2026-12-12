@@ -154,7 +154,7 @@ Logs: `l39-mac-engine.tgz` `78845938…8b3d`, holding `engine-build.log`
 
 ## Release smoke test (runtime `13a1176c`)
 
-`scripts/release-smoke.sh` on the draft `v0.0.0-preview.3` archives, built by
+`scripts/release-smoke.py` on the draft `v0.0.0-preview.3` archives, built by
 `scripts/release.sh` from `14a5445` (rebased on `main` `8c72b7f`, which
 includes the macOS managed-reuse fix #99), each in a fresh directory with an
 empty `SAIL_CACHE_DIR`, the stock Verus release on `PATH` and Rust 1.98.1. The

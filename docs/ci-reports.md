@@ -30,7 +30,7 @@ reports are written; `code=$?` on a line of its own would never run. The
 step then ends with `sail verify`'s exit code. If a `sail report` call itself
 fails (exit 2, for example because `sail verify` printed no document), the
 step stops there and fails with that code, so a failed verification never
-passes either way. `scripts/test-ci-report-snippet.sh` runs this snippet in
+passes either way. `scripts/test-ci-report-snippet.py` runs this snippet in
 both shells.
 
 | Option | Meaning |
