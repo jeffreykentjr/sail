@@ -10,8 +10,12 @@ corpus/repros/verus-nondeterministic-error-order/repro.sh
 corpus/repros/verus-nondeterministic-trigger-choice/repro.sh
 corpus/repros/verus-timing-json-order/repro.sh
 corpus/repros/z3-nla-rlimit-nondeterminism/repro.sh
-scripts/build-macos-runtime.sh
 scripts/perf-agents.sh
 scripts/perf-loops.sh
 scripts/perf-real.sh
-scripts/release.sh
+
+# Kept on purpose. Both run on an Apple-silicon Mac (EC2 Mac hosts need owner
+# approval), so a port could not be checked against the shell script on the
+# host it targets; they change only with a release candidate.
+scripts/build-macos-runtime.sh  # builds and qualifies the macOS engine runtime on a Mac
+scripts/release.sh              # builds, stages and drafts releases from a Mac
