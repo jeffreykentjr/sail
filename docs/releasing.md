@@ -643,7 +643,7 @@ Verus toolchain must not have `rust-src`
 the absolute paths of their dependency sources (panic locations) and vstd.vir
 those of vstd's, so set `RUSTUP_HOME`, `CARGO_HOME` and `SAIL_CACHE_DIR` to
 directories outside the home directory (for example under `/tmp`) and scan
-the unpacked archive with `scripts/scan-host-paths.sh DIR [TOKEN...]` before
+the unpacked archive with `scripts/scan-host-paths.py DIR [TOKEN...]` before
 publishing it. The scan searches the complete bytes of every file for
 `/Users/`, `/home/` and each token, exits 1 on a hit and 2 when any file
 cannot be enumerated or read; only exit 0 clears the archive.

@@ -154,7 +154,7 @@ GATE_PYTHON = (
     "scripts/test-check-workflows.py",
     "-I tools/test_ai_markers.py",
     "-I tools/check_shell.py",
-    "scripts/test-runtime-scan.sh",
+    "scripts/test-runtime-scan.py",
     "scripts/test-ci-report-snippet.sh",
     # The image's engine installer: corrupt or stale runtimes never install.
     "ci/test-engine-artifact.py",
