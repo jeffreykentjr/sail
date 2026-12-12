@@ -158,6 +158,7 @@ GATE_PYTHON = (
     "scripts/test-ci-report-snippet.py",
     "scripts/test-ci-report-workspace.py",
     "scripts/test-release-smoke.py",
+    "scripts/test-reader-gate.py",
     # The image's engine installer: corrupt or stale runtimes never install.
     "ci/test-engine-artifact.py",
     "ci/test-fetch-cvc5.py",

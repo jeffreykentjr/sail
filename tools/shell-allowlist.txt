@@ -14,5 +14,4 @@ scripts/build-macos-runtime.sh
 scripts/perf-agents.sh
 scripts/perf-loops.sh
 scripts/perf-real.sh
-scripts/reader-gate.sh
 scripts/release.sh

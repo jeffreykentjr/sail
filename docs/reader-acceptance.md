@@ -24,7 +24,7 @@ On a native x86-64 Linux host (ADR 0038), inside the CI image:
 4. Run:
 
    ```sh
-   scripts/reader-gate.sh target/release target/release/examples/job_read_bench WORKSPACE OUT
+   scripts/reader-gate.py target/release target/release/examples/job_read_bench WORKSPACE OUT
    ```
 
    The script starts a private daemon, installs the engine from
