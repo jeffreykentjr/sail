@@ -1,6 +1,5 @@
 # Tracked shell scripts not yet ported. This list only shrinks: port a script
 # (tests pinning its behaviour first), then delete its line. No new shell.
-.githooks/pre-commit
 ci/test-output.sh
 corpus/repros/verus-closure-renumbering/repro.sh
 corpus/repros/verus-ghost-env-dep-info/repro.sh
