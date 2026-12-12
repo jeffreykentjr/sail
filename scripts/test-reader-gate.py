@@ -56,10 +56,20 @@ elif args[0] == "verify":
 elif args[0] == "repair-check":
     number = count("submissions")
     if number == int(os.environ.get("READER_SPAWN_AT", "4")):
-        verifier = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)", "--crate-name",
-                                     "human_eval_verus"], start_new_session=True,
-                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        (state / "verifier").write_text(str(verifier.pid))
+        # A supervisor reaps the stand-in verifier, as the daemon reaps a real
+        # one, so a killed verifier never lingers as a zombie (a container's
+        # PID 1 may not reap orphans).
+        supervisor = ("import subprocess, sys; from pathlib import Path; "
+                      "v = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)', "
+                      "'--crate-' + 'name', 'human_eval_' + 'verus']); "
+                      "Path(sys.argv[1] + '.new').write_text(str(v.pid)); "
+                      "Path(sys.argv[1] + '.new').rename(sys.argv[1]); v.wait()")
+        (state / "verifier.tmp").unlink(missing_ok=True)
+        subprocess.Popen([sys.executable, "-c", supervisor, str(state / "verifier.tmp")], start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        while not (state / "verifier.tmp").exists():
+            time.sleep(0.01)
+        (state / "verifier").write_text((state / "verifier.tmp").read_text())
     print(json.dumps({"id": f"job-{number}"}))
 elif args[:2] == ["jobs", "status"]:
     print(json.dumps({"value": {"state": "running" if count("status-" + args[2]) == 1 else "succeeded"}}))
@@ -182,7 +192,7 @@ class ReaderGate(unittest.TestCase):
         (self.state / "submissions").unlink()
         (self.state / "results").unlink()
         result = self.gate(results, out="out2", READER_SPAWN_AT="3", READER_PROBE_KILLS="1")
-        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("reader-gate: the active verifier finished during the census", result.stderr)
         self.assertEqual(result.stdout, "reader-gate: FAILED\n")
 
