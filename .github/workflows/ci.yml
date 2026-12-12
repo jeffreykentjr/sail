@@ -9,7 +9,7 @@ name: ci
 # inputs change, and then only the cache-saving jobs: branch protection is
 # strict, so the merged tree is the tested PR tree.
 # Jobs after the authorship check run inside the CI image
-# (ci/Dockerfile, ADR 0013), through ci/run.sh, the same steps `ci/local.sh`
+# (ci/Dockerfile, ADR 0013), through ci/run.py, the same steps `ci/local.py`
 # runs locally. CI serves rapid iteration: each job should finish in about
 # four minutes and must stay well under its 10-minute limit. Long, release
 # and acceptance-style runs (standard and deep conformance tiers, `release`,
@@ -160,7 +160,7 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - run: ci/run.sh gate
+      - run: ci/run.py gate
 
   solver-tests:
     # The suites that need the pinned Z3: real-solver replay, cached sessions
@@ -188,7 +188,7 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - run: ci/run.sh solver
+      - run: ci/run.py solver
 
   end-to-end:
     # Preserve the required check name and reject failed, cancelled or skipped
@@ -239,7 +239,7 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - run: ci/run.sh e2e-build target/e2e-bin
+      - run: ci/run.py e2e-build target/e2e-bin
       - if: ${{ needs.no-ai-authorship.outputs.scope == 'full' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -271,7 +271,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e legacy
+      - run: ci/run.py e2e legacy
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
 
@@ -299,7 +299,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e output
+      - run: ci/run.py e2e output
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_E2E_OUTPUT_OUT: ${{ runner.temp }}/e2e-output-evidence
@@ -335,7 +335,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e flags
+      - run: ci/run.py e2e flags
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_E2E_OUTPUT_OUT: ${{ runner.temp }}/e2e-output-evidence
@@ -371,7 +371,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e loader
+      - run: ci/run.py e2e loader
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_E2E_OUTPUT_OUT: ${{ runner.temp }}/e2e-output-evidence
@@ -406,7 +406,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e managed
+      - run: ci/run.py e2e managed
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_MANAGED_ACCEPTANCE_OUT: ${{ runner.temp }}/managed-acceptance
@@ -441,7 +441,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e managed-copies
+      - run: ci/run.py e2e managed-copies
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_MANAGED_ACCEPTANCE_OUT: ${{ runner.temp }}/managed-copies-acceptance
@@ -476,7 +476,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e managed-native
+      - run: ci/run.py e2e managed-native
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_MANAGED_ACCEPTANCE_OUT: ${{ runner.temp }}/managed-native-acceptance
@@ -512,7 +512,7 @@ jobs:
         with:
           name: e2e-bin
           path: target/e2e-bin
-      - run: ci/run.sh e2e scripts
+      - run: ci/run.py e2e scripts
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_MANAGED_ACCEPTANCE_OUT: ${{ runner.temp }}/scripts-acceptance
@@ -553,7 +553,7 @@ jobs:
         with:
           path: ~/.cache/sail/corpus
           key: sail-corpus-${{ hashFiles('corpus/corpus.toml') }}
-      - run: ci/run.sh e2e repair
+      - run: ci/run.py e2e repair
         env:
           SAIL_E2E_PREBUILT: target/e2e-bin/e2e-bin.tar
           SAIL_REPAIR_ACCEPTANCE_OUT: ${{ runner.temp }}/repair-acceptance
@@ -597,7 +597,7 @@ jobs:
       - name: Run conformance
         env:
           SAIL_CONFORMANCE_OUT: ${{ runner.temp }}/conformance-out
-        run: ci/run.sh conformance fast pr
+        run: ci/run.py conformance fast pr
       - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

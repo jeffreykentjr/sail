@@ -9,14 +9,14 @@ prints its own error and preserves the original failing exit code.
 On a native Linux host, run the ordinary check:
 
 ```sh
-ci/local.sh e2e output
+ci/local.py e2e output
 ```
 
 Evidence defaults to `target/e2e-output-evidence`, outside the temporary test
 project. `SAIL_E2E_OUTPUT_OUT` selects another path inside the container; a
 custom path must be on a bind mount to survive container removal. Relative
 paths resolve from the harness caller's working directory before fixture setup.
-With `ci/local.sh`, choose a container path under `/work` (for example,
+With `ci/local.py`, choose a container path under `/work` (for example,
 `/work/target/e2e-output-evidence`); arbitrary host paths outside the bind mount
 are not translated or mounted automatically. This variable
 is removed before invoking either verifier, so the observer destination is not

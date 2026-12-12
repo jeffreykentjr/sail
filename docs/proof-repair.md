@@ -175,14 +175,14 @@ plain Verus and then the engine with a focused function (the first proved
 function of the plain run), and compares the full phase's verdicts and
 diagnostics with the same rules as the other arms, including the ADR 0009
 unstable classification. It also requires a normal, consistent compiler seal.
-`ci/run.sh conformance` runs it after the cache rounds on every tier, using
+`ci/run.py conformance` runs it after the cache rounds on every tier, using
 `SAIL_ENGINE_BUILD`. The PR subset that CI runs (`conformance fast pr`)
 selects the fast tier's `verus-examples` guide units
 (`--tier fast --project verus-examples --filter /guide/`) for every arm,
 including the engine arm; CI cannot skip the engine arm:
 
 ```sh
-ci/local.sh conformance fast pr        # pass-through, cache fill/warm and engine arms
+ci/local.py conformance fast pr        # pass-through, cache fill/warm and engine arms
 sail-conformance engine --tier standard --project vest --engine-build PATH
 ```
 

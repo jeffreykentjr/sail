@@ -59,7 +59,7 @@ The corpus harness prepares the pinned Cargo project and Verus dependency
 patches. Use the normal local conformance command with a new output directory:
 
 ```sh
-ci/local.sh conformance standard --project verismo --filter verismo_tspec
+ci/local.py conformance standard --project verismo --filter verismo_tspec
 ```
 
 This selects ordinary default verification; it is local-only. A new execution

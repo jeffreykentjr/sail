@@ -35,7 +35,7 @@ claude mcp add --transport stdio --scope project sail -- sail mcp  # shared, in 
 ```
 
 `claude mcp list` then shows `sail: sail mcp - ✔ Connected`. The e2e managed
-phase (`ci/test-claude-code.sh`) runs this registration and listing with a
+phase (`ci/test-claude-code.py`) runs this registration and listing with a
 pinned Claude Code CLI.
 
 Any client that takes a JSON server list (`.mcp.json` and similar):

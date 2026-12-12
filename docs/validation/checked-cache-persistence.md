@@ -29,10 +29,10 @@ the successful full `f4d686fc` host gate.
 | Complete root | 65 verified / 113 function entries |
 | Owning cases | Positive plus all nine ordinary failure controls pass; each control produces 64 verified / one failing function, with no resource/VIR refusal |
 | Source guards | All 72 tests pass; all 278 complete programs are unchanged across the inventory lock; native imports/build-script boundary is guarded |
-| Fresh Linux workspace | Normal `ci/local.sh gate`: 1,225 passed, 54 skipped; 210.55 s at `e63ac6aa` |
-| Fresh pinned solver | Normal `ci/local.sh solver`: 51 passed; 18.91 s at `e63ac6aa` |
+| Fresh Linux workspace | Normal `ci/local.py gate`: 1,225 passed, 54 skipped; 210.55 s at `e63ac6aa` |
+| Fresh pinned solver | Normal `ci/local.py solver`: 51 passed; 18.91 s at `e63ac6aa` |
 | Runtime acceptance | Full unchanged E2E plus extra, all four PR-fast/full-fast/standard arms and all 21 standard mutation/cold/revert rows pass |
-| Mac compatibility | Full `ci/run.sh host` at `f4d686fc`: clippy, 1,214 tests pass; 54 skipped |
+| Mac compatibility | Full `ci/run.py host` at `f4d686fc`: clippy, 1,214 tests pass; 54 skipped |
 | Remaining scope | Final-head CI/review and native-host/origin refinement |
 
 The native environment is x86-64 EC2 `c7i.4xlarge` in `us-east-1`, using

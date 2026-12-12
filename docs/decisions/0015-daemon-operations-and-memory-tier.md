@@ -217,7 +217,7 @@ writes still queued. It never changes what is written.
   never wrong).
 
 **Solver-backed tests** (`crates/sail-shim/tests/faults.rs`, part of
-`ci/run.sh solver`, a few seconds each):
+`ci/run.py solver`, a few seconds each):
 - the memory tier never serves what the disk does not hold, under real shim
   sessions;
 - `gc` and `clear` during concurrent sessions only cost misses.

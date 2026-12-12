@@ -4,7 +4,7 @@
 
 Source `d8e62b38`, native c7i.8xlarge in us-east-1, runtime f8589ed4 on
 upstream 7d82994; fork test variant `7d829946…-5c434c1cc6390ee4`.
-`ci/local.sh deep-rvt cache` exits zero.
+`ci/local.py deep-rvt cache` exits zero.
 
 | Arm | Result |
 |---|---|

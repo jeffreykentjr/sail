@@ -22,7 +22,7 @@ runs in this integration.
 
 ## Local Linux gate
 
-`ci/run.sh gate` passed with two build jobs and two test threads on final source
+`ci/run.py gate` passed with two build jobs and two test threads on final source
 `e15a245f`. It ran formatting, full-workspace strict Clippy, nextest, the MCP
 example tests, doctests, rustdoc, layering, dependency policy and benchmark
 page freshness. Nextest reports 998 passing tests and 44 explicit skips.

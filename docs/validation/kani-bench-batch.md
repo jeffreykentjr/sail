@@ -41,7 +41,7 @@ different or infrastructure results. The archive is
 The final feature commit adds this record and the guide link to the
 independently reviewed benchmark source.
 
-The same `ec6f3d9c` source passed `ci/run.sh host` on an Apple M4 EC2
+The same `ec6f3d9c` source passed `ci/run.py host` on an Apple M4 EC2
 Mac in `us-east-2a` (macOS 26.7.3, build `25G342`). Serial nextest
 reported 1,575 passed and 59 skipped. This covers the macOS workspace
 build, lint and non-solver tests. Archive

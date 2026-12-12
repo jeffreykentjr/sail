@@ -5,7 +5,7 @@
 engine still lacks the feature; see [Resolution](#resolution).
 
 **Found:** 2026-10-13, by the deep tier's optional Singular run
-(`ci/local-singular.sh`, [ADR 0021](../../../docs/decisions/0021-optional-singular-source-validation.md))
+(`ci/local-singular.py`, [ADR 0021](../../../docs/decisions/0021-optional-singular-source-validation.md))
 on a native host (rescue lane L25,
 [deep-tier record](../../../docs/validation/deep-tier.md)).
 
@@ -52,7 +52,7 @@ from the plain verifier the arm selected, so it stays `different`.
 
 ## Run it
 
-Inside the Singular image (`ci/local-singular.sh` builds it and the Singular
+Inside the Singular image (`ci/local-singular.py` builds it and the Singular
 source build), from a Sail checkout mounted at `/work`:
 
 ```sh

@@ -1,14 +1,14 @@
 # Deep Verus tests
 
-`ci/local.sh deep-rvt` runs Verus's own `rust_verify_test` suite on a native
+`ci/local.py deep-rvt` runs Verus's own `rust_verify_test` suite on a native
 Linux host. It is a local acceptance gate, never a required CI job. Use
-`ci/run.sh deep-rvt` for a native host run, including macOS.
+`ci/run.py deep-rvt` for a native host run, including macOS.
 
 ```sh
-ci/local.sh deep-rvt
-ci/local.sh deep-rvt cache
-ci/local.sh deep-rvt --filter output_json::
-ci/local.sh deep-rvt --every 10
+ci/local.py deep-rvt
+ci/local.py deep-rvt cache
+ci/local.py deep-rvt --filter output_json::
+ci/local.py deep-rvt --every 10
 ```
 
 The step builds two source variants with the pinned Z3 and toolchain:

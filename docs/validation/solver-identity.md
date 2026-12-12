@@ -124,7 +124,7 @@ final archive SHA-256
 ## Exact-source macOS checkpoint
 
 On 2026-10-17, source `e3322f4f` passed shared macOS arm64
-`ci/run.sh host`: clippy on all targets, 646 tests passed and 35 skipped.
+`ci/run.py host`: clippy on all targets, 646 tests passed and 35 skipped.
 Its actual private CLI also passed the HELLO reproduction: replacing bytes at
 the same path, length and mtime returns the new SHA. The CLI SHA-256 is
 `2f53a554311e0c8e4c2692f1cdba9c0ee37a54f733d725a34e348661889d2d8e`.

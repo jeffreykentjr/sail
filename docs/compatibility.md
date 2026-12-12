@@ -89,7 +89,7 @@ Unknown and explains `no_reuse` (`SAIL3139`). Select a qualified toolchain,
 for example `RUSTUP_TOOLCHAIN=1.99.1 sail verify`, to enable the protocol;
 unset `CARGO` if it explicitly names a different Cargo binary. Missing or
 malformed protocol observations still fail closed rather than identifying a
-different Cargo version. `ci/run.sh cargo-range` reruns the self-test and
+different Cargo version. `ci/run.py cargo-range` reruns the self-test and
 `scripts/cargo-protocol-audit.py` the audit when a new release is qualified.
 
 ## Plain Verus under the secondary release (fast tier)
@@ -114,7 +114,7 @@ targets the primary.
 
 ## Optional Singular validation
 
-The binary releases omit Singular support. Use `ci/local-singular.sh` to build
+The binary releases omit Singular support. Use `ci/local-singular.py` to build
 the pinned commit with `--features=singular` and compare the tagged integer-ring
 examples and memory allocator in pass-through, fill and warm modes. The separate
 image pins the Singular package and uses separate build/cache volumes. No CI

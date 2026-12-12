@@ -31,8 +31,8 @@ where the project commits none (`corpus/kani/`).
   secondary pin has its own staged bundle.
 
 **Harness.** `crates/sail-conformance/src/kani/`, driven by
-`sail-conformance kani run` and wired as `ci/local.sh conformance kani TIER`
-(local-only; `ci/run.sh` refuses it in CI). For each harness and round it
+`sail-conformance kani run` and wired as `ci/local.py conformance kani TIER`
+(local-only; `ci/run.py` refuses it in CI). For each harness and round it
 runs direct, then Sail, then direct again, in one job slot with its own copy
 of the prepared Cargo home, so concurrent Cargo processes never print
 lock-wait lines into each other's output. Every run has a fresh private
@@ -87,7 +87,7 @@ arm infrastructure. None of them is a conformance result.
   pass, so it is reported as blocked until the CLI passes Cargo features.
   `lading_throttle`'s CI argument `--solver cadical` is Kani's default and
   changes nothing.
-- The `ci/local.sh` container has no systemd scopes; the memory-cap case is
+- The `ci/local.py` container has no systemd scopes; the memory-cap case is
   skipped there and says so. Native lanes run it.
 - Not yet covered: harness kinds the decoder refuses (should-panic, stubbing,
   contracts, pinned solvers) run as `no-claim`, with their raw driver output

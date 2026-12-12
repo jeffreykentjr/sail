@@ -525,7 +525,7 @@
   },
   "native_mac_control": {
     "hardware": "EC2 mac2.metal, Apple M1",
-    "gate": "ci/run.sh host",
+    "gate": "ci/run.py host",
     "passed": 1479,
     "skipped": 59
   }

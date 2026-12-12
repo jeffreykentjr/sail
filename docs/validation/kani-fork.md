@@ -149,7 +149,7 @@ Stock across its two real builds: arrayvec 8 of 9, lading 9 of 17, x86_64
 Statuses are equal in every project. Release 2 against itself, build 1
 against build 2: exact on every harness of arrayvec, lading and x86_64.
 
-### Sail against direct: `ci/run.sh conformance kani fast`
+### Sail against direct: `ci/run.py conformance kani fast`
 
 Same host, this branch, `SAIL_KANI_JOBS=12`, three rounds; both arms run
 release 2 from Sail's stage. Sail's claims equal the direct claims in all 78
@@ -365,8 +365,8 @@ Kani's summary for both arms above.
 |---|---|---|---|
 | 1 | 2026-11-28 | Pilot version-bump runs with Kani's regular output failed at once | `--jobs` requires `--output-format=terse`; rerun without `-j` |
 | 2 | 2026-11-28 | Release 2 longest-first run of `s2n-quic-core` failed in 1.9 s | the order file was never written (the generator read the export's `harness_id` under the wrong key); rerun with it |
-| 3 | 2026-11-28 | `ci/run.sh conformance kani fast` stopped before any harness: `Sail's Kani stage: No such file or directory` | conformance looked for stock-era stage names; fixed in this change |
-| 4 | 2026-11-28 | `ci/run.sh conformance kani fast`: every harness round `Different` | kept-target invocation fields (#833); claims and checks equal |
+| 3 | 2026-11-28 | `ci/run.py conformance kani fast` stopped before any harness: `Sail's Kani stage: No such file or directory` | conformance looked for stock-era stage names; fixed in this change |
+| 4 | 2026-11-28 | `ci/run.py conformance kani fast`: every harness round `Different` | kept-target invocation fields (#833); claims and checks equal |
 
 ## Evidence
 

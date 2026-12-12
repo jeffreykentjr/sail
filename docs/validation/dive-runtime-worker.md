@@ -134,7 +134,7 @@ those gates or protected private-dependency CI.
 
 ## Native Linux qualification
 
-Source `b6a370fe` passed the complete native `ci/run.sh gate`, `solver`, all
+Source `b6a370fe` passed the complete native `ci/run.py gate`, `solver`, all
 `e2e` phases plus `extra`, and `conformance fast pr` on a dedicated
 `c7i.4xlarge` in `us-east-1`, using MCP image `b66b86dca7b240b2`.
 The workspace gate passed 895 tests and the solver lane passed 35 tests.

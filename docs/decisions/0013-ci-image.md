@@ -34,14 +34,14 @@ sound and complete for all critical functionality.
 - **Tagging.** The tag is a hash of every input (`ci/image-tag.py`). The
   reusable workflow `image.yml` builds and pushes the image to GHCR only when
   that tag is missing.
-- **`ci/run.sh` is the single definition of every CI step:**
+- **`ci/run.py` is the single definition of every CI step:**
   - `gate`;
   - `solver` (every test that needs the pinned Z3);
   - `e2e` (`sail verify` against `cargo verus verify`);
   - `conformance` (pass-through, then cache-on fill and warm);
   - `bench`.
 
-  Workflows run these steps inside the image. `ci/local.sh <step>` runs the
+  Workflows run these steps inside the image. `ci/local.py <step>` runs the
   same step in the same image locally. On Apple silicon it runs under amd64
   emulation, because Verus publishes no Linux arm64 build.
 - **CI coverage:**
@@ -57,7 +57,7 @@ sound and complete for all critical functionality.
 ## Consequences
 
 - **One environment definition.** A check that passes locally under
-  `ci/local.sh` passes in CI, and the other way round. Adding a corpus
+  `ci/local.py` passes in CI, and the other way round. Adding a corpus
   requirement means changing `ci/Dockerfile`.
 - **Host-native development still works:** `cargo xtask fetch-verus` and the
   host's own toolchain. It is not the reference.
@@ -78,8 +78,8 @@ CI) was cancelled, and CI was reshaped:
   dispatched workflows (`conformance.yml`, `bench.yml`) are removed.
 - **Time limits.** Every job has at most a 10-minute limit; measured testing
   times are 1.2–3.8 minutes.
-- **Guard.** `ci/run.sh` refuses the long steps (other conformance tiers,
-  benchmarks) when `CI=true`. They run through `ci/local.sh`, in the same
+- **Guard.** `ci/run.py` refuses the long steps (other conformance tiers,
+  benchmarks) when `CI=true`. They run through `ci/local.py`, in the same
   image.
 - **Faster image rebuilds.** The image installs prebuilt, digest-checked
   nextest and cargo-deny instead of compiling them, so a pin change rebuilds
@@ -106,7 +106,7 @@ Failure, cancellation, skipping or a missing phase fails the aggregate; its
 negative cases run in the workspace gate. The six protected check names and
 completion guard stay unchanged.
 
-Local `ci/run.sh e2e` continues to execute both complete phases. Explicit
+Local `ci/run.py e2e` continues to execute both complete phases. Explicit
 `legacy` and `managed` selection supports diagnosis. This split changes
 scheduling, not proof deadlines, acceptance assertions or coverage. At revision
 `a518a104`, native Linux legacy and managed jobs completed in 316 and 348 seconds;
@@ -130,7 +130,7 @@ removed, deduplicated, rewritten or shared through new hard links.
 The image workflow publishes both content-tagged targets; managed e2e uses
 `mcp`, while all other required jobs use `core`. The existing default image
 tag remains the complete target; `ci/image-tag.py core` adds `-core` to that
-tag. Local `ci/local.sh e2e managed` and full `e2e` select `mcp`, with every
+tag. Local `ci/local.py e2e managed` and full `e2e` select `mcp`, with every
 other phase selecting `core`. The real client smoke check stays mandatory,
 and missing its executable still fails. Protected checks, seven e2e phases,
 test commands, runtime validation and all timeouts stay unchanged.

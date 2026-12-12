@@ -70,7 +70,7 @@ selected/focused verification cannot pass.
 
 ## CI and evidence
 
-`ci/local.sh proofs` runs the same direct checks in the core CI image. The image
+`ci/local.py proofs` runs the same direct checks in the core CI image. The image
 retains the pinned archive so the proof step needs no network or private source
 credential. It is a local tier, not a CI job (AGENTS.md, Testing tiers); run it
 before merging changes to the proved models or the checker. The workspace gate

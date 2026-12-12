@@ -185,7 +185,7 @@ needs one (see the memory allocator below).
 
 CI runs only the PR subset of the fast tier, as the `Conformance` job in
 `ci.yml`. The whole fast, standard and deep tiers run locally with
-`ci/local.sh conformance <tier>` (ADR 0013). This supersedes the nightly and
+`ci/local.py conformance <tier>` (ADR 0013). This supersedes the nightly and
 dispatch schedule above.
 
 ## Update 2026-10-09: rustc's long-type files

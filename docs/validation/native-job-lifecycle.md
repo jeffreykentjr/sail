@@ -37,15 +37,15 @@ claim, and no corpus pin, example, oracle or timeout changes.
 
 ## Executed controls
 
-At `98042f07`, Linux `ci/local.sh gate` passes 1,323 ordinary tests (53
+At `98042f07`, Linux `ci/local.py gate` passes 1,323 ordinary tests (53
 skipped), doctests, rustdoc, layering and all dependency-policy domains.
 `solver` passes all 50 selected solver fixtures. Full `e2e` completes every
 phase and the local extra cases. PR conformance reports 33 Same, zero Different,
 zero Unstable and zero infrastructure errors in each of its four arms, with
 311 functions per arm. The seven reported drift units remain visible.
 
-Mac `ci/run.sh host` passes clippy and all 1,310 tests (53 skipped), the
-corrected retired-record test passes, and `ci/run.sh extension` passes fmt,
+Mac `ci/run.py host` passes clippy and all 1,310 tests (53 skipped), the
+corrected retired-record test passes, and `ci/run.py extension` passes fmt,
 clippy and all 22 tests at the unchanged private D.I.V.E. pin. Book source,
 build and link checks pass; the optional Node highlighting probe is skipped
 because Node is absent on that host.

@@ -1,7 +1,7 @@
 # macOS performance-host helper and workspace host gate
 
 On 2026-11-29, standalone source `2a5eecff` passed
-`NEXTEST_TEST_THREADS=1 ci/run.sh host` on an EC2 `mac-m4.metal` in
+`NEXTEST_TEST_THREADS=1 ci/run.py host` on an EC2 `mac-m4.metal` in
 `us-east-2a` with arm64 macOS 26.7.3 (25G342), Rust 1.99.0 and
 nextest 0.9.143. Workspace Clippy passed with warnings denied. All 1,558
 selected tests passed and the existing profile skipped 59. The host used

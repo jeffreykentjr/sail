@@ -5,6 +5,8 @@
 
 Polls every 0.1 s, including under slow local amd64 emulation. Exit status:
 0 once SOCKET is a socket, 1 if PID exits first or the timeout (60 s) passes.
+A parent that started the daemon itself imports ``wait`` and passes
+``Popen.poll``-based liveness, since its unreaped child still answers signal 0.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ import os
 import stat
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 
@@ -35,11 +38,11 @@ def is_socket(path: Path) -> bool:
         return False
 
 
-def wait(sock: Path, pid: int, timeout: float) -> str | None:
+def wait(sock: Path, running: Callable[[], bool], timeout: float = 60) -> str | None:
     """None once ``sock`` is ready; otherwise the failure message."""
     deadline = time.monotonic() + timeout
     while True:
-        if not alive(pid):
+        if not running():
             return "daemon exited before its socket became ready"
         if is_socket(sock):
             return None
@@ -54,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("pid", type=int, help="the daemon's process id")
     parser.add_argument("--timeout", type=float, default=60, help="seconds (default 60)")
     args = parser.parse_args(argv)
-    message = wait(args.socket, args.pid, args.timeout)
+    message = wait(args.socket, lambda: alive(args.pid), args.timeout)
     if message is not None:
         print(message, file=sys.stderr)
         return 1

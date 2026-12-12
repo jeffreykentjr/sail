@@ -129,7 +129,7 @@ python3 scripts/check-acceptance-refinements.py \
   --out "$SAIL_REFINEMENT_OUTPUT"
 ```
 
-The output is a new directory outside the checkout. `ci/local.sh refinements`
+The output is a new directory outside the checkout. `ci/local.py refinements`
 uses the same runner in the core CI image. It is a local tier, not a CI job
 (AGENTS.md, Testing tiers); run it before merging changes to the refined
 production bodies. Its native wrapper takes 197 seconds on a Linux host.

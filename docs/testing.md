@@ -1,15 +1,15 @@
 # Testing Sail
 
 The complete gate and testing tiers are defined in [AGENTS.md](../AGENTS.md).
-Run Linux checks on a native EC2 host with `ci/local.sh`; use `ci/run.sh host`
+Run Linux checks on a native EC2 host with `ci/local.py`; use `ci/run.py host`
 for the macOS platform check. Performance measurements require a quiet native
 host, separate from builds and gates.
 
 Local containers use a Cargo target volume per physical checkout (#475).
 Distinct worktrees cannot reuse one another's binaries merely because both are
 mounted at `/work`; normal edits and symlink aliases retain the same checkout's
-warm target. `ci/local.sh target-volume` prints its volume; the optional
-`ci/local-singular.sh target-volume` prints its separate Singular volume.
+warm target. `ci/local.py target-volume` prints its volume; the optional
+`ci/local-singular.py target-volume` prints its separate Singular volume.
 Shared non-target cache volumes are unchanged. Custom Docker qualification
 runners must also isolate prepared snapshots or rebuild the changed packages;
 a clean Git checkout does not establish which binary Cargo executed.
@@ -20,7 +20,7 @@ arm's temporary source, build artifacts and cache before starting the next arm.
 The explicit recorder-transition blocks in `ci/test-output.sh` set
 `SAIL_BACKGROUND_PREPARE=0`, retaining their exact foreground miss/record/hit
 assertions. The ordinary output comparisons retain product defaults. Native
-preparation acceptance uses `ci/qualify-expansion.sh EVIDENCE_DIR` with the actual
+preparation acceptance uses `ci/qualify-expansion.py EVIDENCE_DIR` with the actual
 pinned engine and stock Verus available; it separately requires default-enabled
 new-project preparation, immediate foreground calls, genuine zero-Cargo replay
 and edit invalidation, scheduling-policy versus declared ghost-read changes,
@@ -246,7 +246,7 @@ and leaves checks of the real binary to that package's tests.
 On a fresh Mac, configure the terminal used for validation under System
 Settings → Privacy & Security → Developer Tools, following
 [Nextest's macOS instructions](https://nexte.st/docs/installation/macos/).
-Run `ci/run.sh host` from that terminal. Nextest documents launch scanning
+Run `ci/run.py host` from that terminal. Nextest documents launch scanning
 that can delay executables before their own code runs. Retain failed runs
 and rerun the unchanged gate after configuring the development environment;
 record the actual launch environment with the qualification results.
@@ -280,7 +280,7 @@ cache-saving jobs, and only when dependency, toolchain, corpus or image inputs
 change. `ci/test-completion.py` (part of the workspace gate) checks the scope
 selection and both aggregates.
 
-| `ci/local.sh e2e PHASE` | Scope | Image |
+| `ci/local.py e2e PHASE` | Scope | Image |
 |---|---|---|
 | `legacy` | New projects, cold/warm output parity, JSON, MCP and portfolio | core |
 | `output` | Edit-loop output, compile errors, partial verification, a seeded-mutation smoke, then (same warm targets) unchanged-call replay against stock and misses for edits, restored mtimes, touches, files, binaries, declared variables, dep-info inputs, the lockfile, fingerprints, JSON and partial scope | core |
@@ -306,7 +306,7 @@ without the variable, so its pinned selection is exercised. `ci/stock-toolchain.
 prints it (the caller's `RUSTUP_TOOLCHAIN`, else the engine's pin) and fails
 when the pin lacks `rust-src`, which the CI image installs.
 
-`ci/local.sh e2e` runs the complete union, including both extracted fresh-project
+`ci/local.py e2e` runs the complete union, including both extracted fresh-project
 groups once using the already established managed donor, then the local-only
 `extra` flag/workspace cases. Validate standalone `managed-copies` and
 `managed-native` as well: their independent donor setup is an additional entry
@@ -349,7 +349,7 @@ the [containment record](validation/dependency-store-fail-closed.md).
 
 ## Kani conformance
 
-`ci/local.sh conformance kani fast` (local-only, native Linux x86-64 or macOS arm64) compares
+`ci/local.py conformance kani fast` (local-only, native Linux x86-64 or macOS arm64) compares
 the experimental Kani backend, which runs Sail's Kani fork, with stock Kani run
 twice per harness without Sail (installed on first use with
 `ci/kani-fetch.py --bundle-pin engine/kani/bundle-<linux|macos>.json`; `--stock-runtime
@@ -495,7 +495,7 @@ generator is `sail_verus::mutate`; xtask is its command line.
 recorded oracle and fails unless the result equals the committed catalogue
 byte for byte and the sidecar's generator fields match. It reads the fetched
 sources from the corpus cache (`sail-conformance fetch`), or `--source
-NAME=DIR` per catalogue; `ci/local.sh conformance standard` and `deep` run it
+NAME=DIR` per catalogue; `ci/local.py conformance standard` and `deep` run it
 after fetching. A catalogue whose generator changed must be regenerated and
 settled again before the check passes. In CI, the generator's output is
 pinned by a checked-in fixture crate,
@@ -532,11 +532,11 @@ checked on every run). It runs the original, an unchanged re-run, each mutant
 followed by a revert and a forced re-run, comparing each step's exit code,
 stdout and stderr with stock's as the rest of `ci/test-output.sh` does and
 each step's per-function verdicts (`check_output`); reverts and the forced
-run must get the original's answers. `ci/local.sh conformance standard` ends
+run must get the original's answers. `ci/local.py conformance standard` ends
 with two mutants per class of `human-eval` for one round;
-`ci/local.sh conformance deep` runs every catalogue for one round. Both are
+`ci/local.py conformance deep` runs every catalogue for one round. Both are
 local-only. Timings come only from a native
-host (`ci/run.sh bench mutants NAME ROUNDS`, three rounds for a release).
+host (`ci/run.py bench mutants NAME ROUNDS`, three rounds for a release).
 
 For release-product mutation measurements, pass `--vstd-lock release-out/deps/<bundle>/Cargo.lock` to both `mutants oracle` and
 `mutants run`. Both arms then use the release's registry Verus crate versions;
@@ -598,7 +598,7 @@ acceptance thresholds remain unchanged.
 ### Cargo compiler capture
 
 Build both harness binaries with `cargo build --release -p sail-conformance
---bins`; `ci/run.sh conformance` does this automatically. Cargo units retain
+--bins`; `ci/run.py conformance` does this automatically. Cargo units retain
 an `invocations/` directory beside their exact `stdout.txt` and `stderr.txt`,
 with a `capture-check.json` explaining the aggregate stdout interleaving and
 an independent `capture-errors` health record. Format 3 metadata retains both
@@ -616,7 +616,7 @@ See [ADR 0113](decisions/0113-conformance-invocation-capture.md).
 
 ## Captured mutation-source corpus
 
-The local-only `ci/run.sh source-witness mutation-lexer` entry runs the strict
+The local-only `ci/run.py source-witness mutation-lexer` entry runs the strict
 original/new source-token witness. Its owning acceptance runner supplies
 `SAIL_MUTATION_LEXER_CORPUS`, a newline-separated inventory of captured Rust
 source paths visible to the runner. Missing or empty inputs fail; they are not

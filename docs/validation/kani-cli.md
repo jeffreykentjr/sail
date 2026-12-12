@@ -55,7 +55,7 @@ performance evidence.
 The comparator here is a local script, weaker than the reviewed external
 runner above: it does not check repeated JSON fields or observation-to-check
 bindings. The strict runner on the native Linux lane and default Verus
-conformance (`ci/local.sh conformance fast pr`) on this source remain owed.
+conformance (`ci/local.py conformance fast pr`) on this source remain owed.
 Setup by network download (`sail engine install --backend kani`) was not
 repeated. Raw pair log sha256:
 `3cf3a34a9b40569fd908f8545e2a9c7e4265d15d6fcc15e4c39ae64086eaf8e3`.

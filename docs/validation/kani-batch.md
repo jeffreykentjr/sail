@@ -31,7 +31,7 @@ arrayvec and 40 s2n-quic-core harnesses, with zero Sail refusals. The
 earlier `3e8f2958` arrayvec pairs also agreed. That candidate passed all ten native supervisor integration tests,
 including the delegated memory control. Three fast-tier rounds matched
 stock in all 234 comparisons, with two direct runs per harness. The
-separate fault arm passed all seven cases. Native Mac `ci/run.sh host`
+separate fault arm passed all seven cases. Native Mac `ci/run.py host`
 passed 1,559 tests with 59 skipped using one nextest thread. The serial
 run kept the original assertions after earlier concurrent runs had
 timeouts.

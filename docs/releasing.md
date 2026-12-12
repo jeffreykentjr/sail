@@ -241,8 +241,8 @@ prerequisites do not establish a fresh consumer installation measurement.
 A cancelled recording never installs a dependency bundle or release index.
 The ignored actual-compiler witness entrypoints are separate from the pinned-Z3
 solver suite. Their owning bounded acceptance runner invokes
-`ci/run.sh boundary-witness admission` with `SAIL_ACTUAL_ADMISSION_CONFIG`, or
-`ci/run.sh boundary-witness shapes` with `SAIL_ACTUAL_NATIVE_TUPLES`. These commands
+`ci/run.py boundary-witness admission` with `SAIL_ACTUAL_ADMISSION_CONFIG`, or
+`ci/run.py boundary-witness shapes` with `SAIL_ACTUAL_NATIVE_TUPLES`. These commands
 remain local-only and require the frozen actual inputs; missing inputs fail.
 The ordinary solver step runs the solver, cache and fault-injection tests and
 does not manufacture compiler-witness inputs. Passing that step does not qualify
@@ -360,7 +360,7 @@ resized library) cannot have the proof's identity, so it refuses the proof
 before hashing anything (#286). A matching shape grants nothing; the complete
 identity still decides. A bundle without the field is decided by the identity
 alone.
-The Linux `ci/local.sh release` recipe removes the CI image's bare-metal target
+The Linux `ci/local.py release` recipe removes the CI image's bare-metal target
 inside its disposable container before recording. The shared image and its
 conformance prerequisites remain intact. The factory refuses to record unless
 the verifier toolchain's installed components are exactly the minimal profile
@@ -548,7 +548,7 @@ qualifying the macOS runtime against it).
      existing release `vVERSION`;
    - **Linux:** brings up a native host (lane `$SAIL_RELEASE_LANE`, default
      `release`, reusing it if already up and otherwise tearing it down at the
-     end), syncs the checkout and runs `ci/local.sh release` there. That
+     end), syncs the checkout and runs `ci/local.py release` there. That
      builds the CI image, whose engine is the pinned artifact
      (`engine/verus/artifact-linux.json`, checked by `ci/engine-artifact.py`),
      builds `sail` and `sail-z3` in release mode and stages the tree;
@@ -670,7 +670,7 @@ python3 engine/verus/test-engine.py --engine "$build/verus/source/target-verus/r
   --stock "$stock/verus" --z3 "$stock/z3" --out OUT/source-fixtures
 python3 engine/verus/test-cancel.py --engine "$build/verus/source/target-verus/release/verus" \
   --stock "$stock/verus" --z3 "$stock/z3" --out OUT/cancel-restart
-SAIL_ENGINE_BUILD="$build" ci/run.sh conformance fast pr
+SAIL_ENGINE_BUILD="$build" ci/run.py conformance fast pr
 ```
 
 `test-engine.py` requires the engine to match the plain fork run exactly,

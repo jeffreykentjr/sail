@@ -78,7 +78,7 @@ was written against, with Z3 4.16.0 and Rust 1.98.0.
 Item 4's `rust_verify_test` is in place (ADR 0019):
 - **Build.** `cargo xtask build-verus-source` builds the pinned commit with
   vargo under `<cache>/verus-src-build/<commit>`, with the pinned z3.
-- **Run.** `ci/local.sh deep-rvt` (or `ci/run.sh deep-rvt` on the host)
+- **Run.** `ci/local.py deep-rvt` (or `ci/run.py deep-rvt` on the host)
   compares plain Verus and `sail-z3` test by test. It is local-only.
 - **Singular** uses a separate optional source build and pinned local image
   (ADR 0021). Tagged integer-ring and allocator corpus entries are compared

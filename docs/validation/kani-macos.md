@@ -30,7 +30,7 @@ byte fixtures.
 | `kani_supervise --features kani-fault-injection` | 27 passed, three runs; injected tracking, footprint and lifetime-footprint failures are never clean |
 | `sail-solve` tests matching `kani` and the `mcp` binary; the `SAIL6306` CLI test | 14 passed; 1 passed |
 | `ci/test-kani-{bundle,toolchain,install,fetch}.py` under Python 3.12 | pass, including `renamex_np(RENAME_EXCL)` refusing an existing destination |
-| `ci/run.sh host` | clippy clean; nextest 1,715 passed, 20 failed, 60 skipped. The 13 daemon, shared cache, temporal, symbolic, edit-session and no-reuse failures that also fail in isolation fail at the base commit `cd27d859` too (14 failed there). The other seven pass in isolation: two `receipts` tests (an existing temporary directory), the MCP handshake, the stand-in's sampled-spike unit test (a sample landed inside the spike; the test now accepts that outcome) and two `kani_supervise` tests whose 60 s deadline fired during a macOS exec stall |
+| `ci/run.py host` | clippy clean; nextest 1,715 passed, 20 failed, 60 skipped. The 13 daemon, shared cache, temporal, symbolic, edit-session and no-reuse failures that also fail in isolation fail at the base commit `cd27d859` too (14 failed there). The other seven pass in isolation: two `receipts` tests (an existing temporary directory), the MCP handshake, the stand-in's sampled-spike unit test (a sample landed inside the spike; the test now accepts that outcome) and two `kani_supervise` tests whose 60 s deadline fired during a macOS exec stall |
 
 Under a full workspace run macOS held fresh `exec` calls for up to about
 45 seconds (processes sat at 32 KiB resident before their first
@@ -85,7 +85,7 @@ the same tests clean, so this is a property of the host, not the code.
 `portfolio::tests::guard_kills_group_without_kill_on_path` failed once
 (signal 6 where 9 was expected), observed and unexplained.
 
-Full `ci/run.sh host` at `e75cf8be`: 1,723 passed, 15 failed, none in
+Full `ci/run.py host` at `e75cf8be`: 1,723 passed, 15 failed, none in
 `kani_supervise`; all 15 are the host failures above. Logs:
 `mac-hostgate-13df0253.tar.gz`, sha256
 `3cc74bd0e68a206c9be77f6766baaa5a3ff675a2b8427473cacdc067ffc9a78c`.
@@ -176,7 +176,7 @@ outside the repository.
 | lading_throttle (`--solver cadical`), 3 rounds | **Same 51**, 12,075 checks; report sha256 `823f8347…` |
 | x86_64 (`--all-features`), 3 rounds | **Same 102**, 18,069 checks; report sha256 `5ebb49e0…` |
 | Fault arm | all six cases pass in each of the four runs (none, truncated exit, kill after results, kill before results, hang, Sail deadline); none gives a Sail claim or a state entry. The memory-cap case needs `systemd-run` and does not run on macOS. `fault.json` sha256 `aacf5f82…` |
-| `ci/run.sh host` (at `bca15a35`) | clippy clean; nextest 1,738 run, 1,724 passed, 13 failed, 1 timed out. Eleven failures are the daemon, shared-cache, temporal, symbolic, edit-session and no-reuse tests that also fail at the base. Two `kani_supervise` tests, `a_kill_before_kanis_harness_timeout_stays_a_crash` and `a_chain_holding_the_output_does_not_hold_the_stand_in` (timed out), failed under the full workspace's exec stalls; `kani_supervise` alone then passed 26 of 26 three times. `host.log` sha256 `8d8f60fe…` |
+| `ci/run.py host` (at `bca15a35`) | clippy clean; nextest 1,738 run, 1,724 passed, 13 failed, 1 timed out. Eleven failures are the daemon, shared-cache, temporal, symbolic, edit-session and no-reuse tests that also fail at the base. Two `kani_supervise` tests, `a_kill_before_kanis_harness_timeout_stays_a_crash` and `a_chain_holding_the_output_does_not_hold_the_stand_in` (timed out), failed under the full workspace's exec stalls; `kani_supervise` alone then passed 26 of 26 three times. `host.log` sha256 `8d8f60fe…` |
 
 Timings, `-j 8`, wall seconds. Cold removes targets and replay state before
 the pair; seed is the warm session's first run; warm-unchanged repeats it

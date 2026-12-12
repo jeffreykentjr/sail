@@ -172,11 +172,11 @@ dynamic-library path (`sail_verus::rvt`).
   on infrastructure errors (a test that cannot be run or exceeds
   `SAIL_UNIT_TIMEOUT`).
 
-**Where it runs.** `ci/run.sh deep-rvt [cache] [ARGS...]` builds (or
+**Where it runs.** `ci/run.py deep-rvt [cache] [ARGS...]` builds (or
 reuses) the source build, then runs the suite pass-through; with `cache`
 it then runs it twice more with a fresh cache daemon (fill, warm). It is
 local-only, refused when `CI=true` (ADR 0013), and runs through
-`ci/local.sh` in the CI image or on the host. `ci/run.sh
+`ci/local.py` in the CI image or on the host. `ci/run.py
 build-verus-source` builds only. The CI image is unchanged: the build
 installs `rustc-dev` and `llvm-tools` with rustup when it runs, and running
 the tests needs only the `rustc` component the image already has.
@@ -224,8 +224,8 @@ the complete results below supersede them.
 | Run | Tests | Same | Unstable | Different | Wall |
 |---|---|---|---|---|---|
 | Host, full, Verus's default threads, 2 confirming runs | 4,695 (58 ignored) | 4,682 | 4 | 9, all plain variation (below) | 51 min |
-| Host, full, `ci/run.sh deep-rvt` (one thread, 5 confirming runs) | 4,695 (58 ignored) | 4,687 | 8 | 0 | 32 min |
-| CI image (`ci/local.sh deep-rvt --every 20`, amd64 emulation) | 235 (4 ignored) | 234 | 1 | 0 | 4 min |
+| Host, full, `ci/run.py deep-rvt` (one thread, 5 confirming runs) | 4,695 (58 ignored) | 4,687 | 8 | 0 | 32 min |
+| CI image (`ci/local.py deep-rvt --every 20`, amd64 emulation) | 235 (4 ignored) | 234 | 1 | 0 | 4 min |
 | Host, `deep-rvt cache --every 5`: pass-through | 939 (10 ignored) | 937 | 2 | 0 | 5 min |
 | same, cache daemon fill | 939 | 937 | 2 | 0 | 4 min |
 | same, cache daemon warm (50,948 cache entries) | 939 | 937 | 2 | 0 | 3 min |

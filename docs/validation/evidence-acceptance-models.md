@@ -88,7 +88,7 @@ normal termination. Resource exhaustion and timeouts never qualify controls.
 | macOS arm64 | Native host, pinned stock archive/runtime | 28 | 131.21 s | Pass |
 | Linux x86-64 | EC2 `c7i.4xlarge`, `us-east-1`, cached core CI image | 28 | 277.65 s | Pass |
 
-The Linux `ci/local.sh proofs` wrapper takes 278.10 s, including launch and
+The Linux `ci/local.py proofs` wrapper takes 278.10 s, including launch and
 artifact handling. The slowest verifier case takes 25.10 s. This
 qualifies native packaging and the selected inventory within the fast job's
 10-minute limit; hosted runner qualification is a separate PR check. The

@@ -152,7 +152,7 @@ runs, and cached versus fresh lowering solver input bytes from the same
 compiler input (the owner amendment below). The `sail-conformance engine` arm
 does both on the corpus: the engine's full phase against plain Verus with the
 ADR 0009 comparison, and the same-input oracle on every restored hit; it runs
-with `ci/run.sh conformance` on every tier. Include full regressions after a
+with `ci/run.py conformance` on every tier. Include full regressions after a
 successful focus, late borrow/EXEC
 errors, bitvector failures, recursive obligations, duplicated diagnostics,
 stale span checkpoints, preserved-mtime content edits, aliases/configuration

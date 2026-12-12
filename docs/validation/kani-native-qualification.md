@@ -97,7 +97,7 @@ process (211 ms on run-modes j1). Verdicts matched stock in every sample.
 | No-g++ host (run-modes `solver_minisat`) | `cd27d8593` | 18/18 equal to stock, 0 leftover processes |
 | Delegated-cgroup supervision tests | `cd27d8593`; `52b073ec5` | `kani_supervise` 20/20 and `sail-kani` 46/46, none skipped; then 24/24, and 25/25 with fault injection |
 | Real `sail verify`, run-modes | `cd27d8593` | expected 12/4/1/1; 0 leftovers over 76 records |
-| `ci/local.sh gate` / `solver` / `e2e` | `cd27d8593`; `52b073ec5` | 1717 passed / 56/56 / all phases plus extra; then 1731 / 56/56 / all phases plus extra |
+| `ci/local.py gate` / `solver` / `e2e` | `cd27d8593`; `52b073ec5` | 1717 passed / 56/56 / all phases plus extra; then 1731 / 56/56 / all phases plus extra |
 | MCP agent loop, 3 rounds | `cd27d8593` | 18/18 steps with and without g++. Median ms with g++: cold 444, unchanged 63, edit 384, revert 63 |
 | Two-crate harness identity | `e0d1f5952` | `SAIL6314` naming both crates; 4 verdicts equal to stock |
 | Manifest unwind | `cd27d8593` | verdicts equal stock; an edited manifest runs fresh, a reverted one replays with the matching bound |

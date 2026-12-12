@@ -31,7 +31,7 @@ is accepted by crates.io.
   extension workspace, its lock, `scripts/with-private-dependencies.sh`,
   `docs/private-dependencies.md`, the `extension` and `extension-install`
   steps, `SAIL_RELEASE_TEMPORAL` and the `SAIL_DEPENDENCY_READ_TOKEN`
-  forwarding in `ci/run.sh` and `ci/local.sh` are removed.
+  forwarding in `ci/run.py` and `ci/local.py` are removed.
 - **Simplest graph.** `sail-temporal` and `sail-runtime-worker` disappear as
   packages. The `sail` binary of `sail-solve` passes `sail_dive::backend::Dive`
   to `sail_cli::run_with` itself, and `sail-solve` gains a third binary,

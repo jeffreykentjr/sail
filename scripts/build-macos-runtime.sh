@@ -155,7 +155,7 @@ cmd_published() {
   cargo build --release --locked -q -p sail-solve -p sail-shim
   SAIL_CACHE_DIR="$cache" ./target/release/sail engine status
   SAIL_ENGINE_BUILD="$rt" SAIL_VERUS_BUILD="$rt" SAIL_CONFORMANCE_OUT="${cache%/cache}/conformance" \
-    ci/run.sh conformance fast pr 2>&1 | grep -E '^conformance|^engine conformance|cache entries'
+    ci/run.py conformance fast pr 2>&1 | grep -E '^conformance|^engine conformance|cache entries'
   local new="${cache%/cache}/new" bin="$rt/verus/source/target-verus/release"
   mkdir -p "$new"
   (cd "$new" && PATH="$bin:$PATH" cargo verus new --lib demo >/dev/null \

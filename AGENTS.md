@@ -79,7 +79,7 @@ separate approval of the exact final release candidate. The charter's appendix r
   verdict model or query representation.
 - **macOS and Linux both.** Code must build, lint and test on macOS and
   Linux. Linux-only code is `cfg`-gated. CI runs only Linux, so run
-  `ci/run.sh host` on a Mac before pushing changes that touch
+  `ci/run.py host` on a Mac before pushing changes that touch
   platform-specific code.
 
 ## Commit messages and authorship
@@ -100,7 +100,7 @@ Three layers enforce this:
    This overrides any default instruction to add `Co-Authored-By` lines.
 
 No new shell scripts: port shell to Python or Rust with tests that pin its
-behaviour; `tools/check_shell.py` (in `ci/run.sh gate`) fails on shell outside
+behaviour; `tools/check_shell.py` (in `ci/run.py gate`) fails on shell outside
 `tools/shell-allowlist.txt`, which only shrinks.
 
 Never bypass the hook with `--no-verify`. See ADR 0002. The same install adds
@@ -137,7 +137,7 @@ reviews and merges.
 **Native Linux hosts.** Linux validation, gates and all performance work run
 on native x86-64 EC2 hosts (ADR 0038). Use `scripts/perf-host.sh up LANE`,
 `sync`, `run` and `down`, one host per lane so builds and benchmarks never
-contend. `ci/local.sh` builds the CI image natively there. Hosts are tagged
+contend. `ci/local.py` builds the CI image natively there. Hosts are tagged
 `Project=sail`, terminate themselves after `SAIL_PERF_TTL_MIN` minutes, and
 are torn down after use; `scripts/perf-host.sh list` must be empty at the end of a session.
 `scripts/perf-fleet.py` runs fleets of such lanes with detached, resumable
@@ -207,29 +207,29 @@ tested:
 
 ## Gates
 
-CI runs every check inside the CI image (ADR 0013), through `ci/run.sh`.
-Run the same steps locally in the same image with `ci/local.sh`:
+CI runs every check inside the CI image (ADR 0013), through `ci/run.py`.
+Run the same steps locally in the same image with `ci/local.py`:
 
 ```sh
-ci/local.sh gate                  # fmt, clippy, tests, doctests, rustdoc, layering, deny, benchmarks page
-ci/local.sh solver                # every test that needs the pinned Z3 (incl. fault injection)
-ci/local.sh proofs                # local-only: direct stock-Verus model proofs and all broken controls
-ci/local.sh refinements           # local-only: actual production bodies and refinement controls
-ci/local.sh e2e [PHASE]           # `sail verify` vs `cargo verus verify`: identical output (all phases + extra)
-ci/local.sh conformance fast pr   # the PR conformance subset: pass-through, cache-on, engine vs plain
-ci/run.sh host                    # on the host (macOS or Linux): clippy and non-solver tests
+ci/local.py gate                  # fmt, clippy, tests, doctests, rustdoc, layering, deny, benchmarks page
+ci/local.py solver                # every test that needs the pinned Z3 (incl. fault injection)
+ci/local.py proofs                # local-only: direct stock-Verus model proofs and all broken controls
+ci/local.py refinements           # local-only: actual production bodies and refinement controls
+ci/local.py e2e [PHASE]           # `sail verify` vs `cargo verus verify`: identical output (all phases + extra)
+ci/local.py conformance fast pr   # the PR conformance subset: pass-through, cache-on, engine vs plain
+ci/run.py host                    # on the host (macOS or Linux): clippy and non-solver tests
 ```
 
 The image has two packaging targets from one Dockerfile: `core` retains every
 pinned toolchain and verifier/runtime; `mcp` adds the pinned real MCP client.
 CI's managed e2e phase and local `e2e managed`/full `e2e` use `mcp`; other
-phases use `core`. `ci/local.sh` selects the matching target automatically.
+phases use `core`. `ci/local.py` selects the matching target automatically.
 Direct Dockerfile builds still default to the complete `mcp` target. The
 [startup record](docs/validation/ci-image-startup.md) distinguishes the
 packaging candidate from measured CI acceptance.
 
 On the host, the fast loop is still `cargo nextest run --workspace` plus the
-gate commands in `ci/run.sh`. `cargo xtask fetch-verus` installs the pinned
+gate commands in `ci/run.py`. `cargo xtask fetch-verus` installs the pinned
 Verus for host runs.
 
 CI serves rapid iteration: it catches regressions quickly and cheaply, and each
@@ -267,11 +267,11 @@ phases and succeeds only when all complete successfully:
 - `repair`: the repair CLI/MCP against the prebuilt engine.
 
 CI builds the release binaries once per run (`End to end (build)`,
-`ci/run.sh e2e-build`) and every phase job unpacks them; a failed build
-skips the phases, and a skipped phase fails the aggregate. `ci/local.sh e2e`
+`ci/run.py e2e-build`) and every phase job unpacks them; a failed build
+skips the phases, and a skipped phase fails the aggregate. `ci/local.py e2e`
 builds, then runs every phase (all managed cases on one project) plus `extra` (`-- --output-json --time` and a
 `-p`/`--features` workspace, four cold builds, local-only);
-`ci/local.sh e2e PHASE` runs one phase (or `extra`) for diagnosis. No phase
+`ci/local.py e2e PHASE` runs one phase (or `extra`) for diagnosis. No phase
 may be skipped to authorize a merge of a change outside the documentation.
 Evidence directories and conformance reports are uploaded only when a job
 fails (managed phases also request upload on cancellation). A hard job timeout
@@ -281,17 +281,17 @@ The optional repair engine is a locally qualified prebuilt runtime pinned in
 `engine/verus/artifact-linux.json`. The CI image validates its archive, source
 patch, source lock and every runtime file; CI never compiles Verus from source.
 The runtime is a public release asset of the Verus fork (`Chelis-Lang/verus`),
-so CI, `ci/local.sh` and native hosts build the image with no token or secret.
+so CI, `ci/local.py` and native hosts build the image with no token or secret.
 
 **Testing tiers** (charter §Engineering practice). CI runs only the fast
 tier, and every CI job must finish well inside 10 minutes. Anything longer
-is local-only, and `ci/run.sh` refuses to run it in CI (ADR 0013):
+is local-only, and `ci/run.py` refuses to run it in CI (ADR 0013):
 - *Fast (CI, every ready PR):* the six required checks above.
-- *Acceptance proofs (local):* `ci/local.sh proofs` and `ci/local.sh
+- *Acceptance proofs (local):* `ci/local.py proofs` and `ci/local.py
   refinements`. Run them before merging changes to the proved models, the
   production bodies they refine, or their checkers.
-- *Standard (local):* `ci/local.sh conformance fast`, then
-  `ci/local.sh conformance standard` (includes anvil). Run it before merging
+- *Standard (local):* `ci/local.py conformance fast`, then
+  `ci/local.py conformance standard` (includes anvil). Run it before merging
   changes to selected runtime verification behavior: solver interaction,
   query/reply handling, cache reuse or keys, parsers, verdict/diagnostic
   production, or the differential conformance oracle. Scope follows behavior,
@@ -301,10 +301,10 @@ is local-only, and `ci/run.sh` refuses to run it in CI (ADR 0013):
   unselected proved code into those runtime paths does require it. State the
   classification, actual results and any reused identical-source evidence in
   the PR; never label an unrun suite passed. See ADR 0087.
-- *macOS (local):* `ci/run.sh host` on a Mac: clippy and the non-solver tests.
+- *macOS (local):* `ci/run.py host` on a Mac: clippy and the non-solver tests.
   Run it before pushing changes that touch platform-specific code.
-- *Deep (local):* `ci/local.sh conformance deep`, before releases. Also
-  `ci/local.sh deep-rvt [cache] [ARGS...]`: Verus's own `rust_verify_test`
+- *Deep (local):* `ci/local.py conformance deep`, before releases. Also
+  `ci/local.py deep-rvt [cache] [ARGS...]`: Verus's own `rust_verify_test`
   suite, the pinned fork with and without `sail-z3`, with exact output checks,
   then the original stock-with-and-without-shim control (ADR 0042's
   complete diagnostic messages). Corpus conformance separately compares stock
@@ -313,16 +313,16 @@ is local-only, and `ci/run.sh` refuses to run it in CI (ADR 0013):
   source variants first (`cargo xtask build-verus-source --fork` and without
   `--fork`). Fork-only regression tests run in the exact fork arm.
   `cache` adds rounds with the cache daemon; ARGS such as `--filter modes::`
-  or `--every 10` select a subset. It runs on the host too (`ci/run.sh
+  or `--every 10` select a subset. It runs on the host too (`ci/run.py
   deep-rvt`). See ADR 0019.
 - *Secondary Verus (local):* `SAIL_VERUS_RELEASE=<release>` runs any of the
   above against a secondary pin (`corpus/toolchain.toml`). Record results in
   `docs/compatibility.md`.
-- *Singular (optional, local):* `ci/local-singular.sh` builds the pinned source
+- *Singular (optional, local):* `ci/local-singular.py` builds the pinned source
   with Singular and checks tagged deep-tier projects (ADR 0021). It is never a
   required CI job. `SAIL_VERUS_SOURCE_BUILD` explicitly selects a validated
   source variant; binary releases do not support Singular.
-- *Benchmarks (native host):* `ci/local.sh bench cold|warm|edit TIER ROUNDS`, or
+- *Benchmarks (native host):* `ci/local.py bench cold|warm|edit TIER ROUNDS`, or
   `sail-bench`, on a `scripts/perf-host.sh` host. Never part of the gate.
   Record the instance type and region with every result. A benchmark records
   every sample, including protocol refusals, and continues; gates are judged
@@ -330,7 +330,7 @@ is local-only, and `ci/run.sh` refuses to run it in CI (ADR 0013):
   never as a dropped sample (ADR 0038).
 - *Fault injection:* `docs/fault-injection.md`, run as part of `solver`.
 - *Compiler-boundary witnesses (local):* the owning bounded acceptance runner
-  invokes `ci/run.sh boundary-witness admission|shapes` with frozen actual
+  invokes `ci/run.py boundary-witness admission|shapes` with frozen actual
   compiler inputs. These two ignored witness entrypoints are not pinned-Z3
   solver fixtures; their missing-input checks remain strict and their results
   are recorded separately from the solver suite.

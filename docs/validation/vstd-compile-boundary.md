@@ -17,7 +17,7 @@
 ## Verus 7d82994 bundle on runtime `f8589ed4`
 
 Linux x86-64 bundle for runtime `7d829946…-81186034d2e137a2` (fork
-`f8589ed4`, R3, manifest `576558fc…`), recorded by `ci/local.sh release` at
+`f8589ed4`, R3, manifest `576558fc…`), recorded by `ci/local.py release` at
 `4d933e8e` (candidate/r3-runtime `3d8185cd` plus the #271 toolchain fix,
 cherry-picked) on native EC2 c7i.8xlarge (us-east-1, Ubuntu 24.04, lane `r3l`).
 Proof identity `0391f755…`, bundle manifest `200874fd…`. Status:
@@ -106,7 +106,7 @@ Attempts:
 ## Verus 7d82994 bundle on runtime `64baccbb`
 
 Linux x86-64 bundle for runtime `7d829946…-5fcf72e8d6cc0786` (fork
-`64baccbb`, manifest `cd78756b…`), recorded by `ci/local.sh release` at
+`64baccbb`, manifest `cd78756b…`), recorded by `ci/local.py release` at
 `08134b6e` on native EC2 c7i.8xlarge (us-east-1, Ubuntu 24.04, lane `rq2`).
 `08134b6e` differs from `92f7ed6b` only in documentation and the `SAIL3137`
 note's wording. Proof identity `54c15f1d…`, bundle manifest `b7bf2445…`.
@@ -160,7 +160,7 @@ the owner's.**
   included. This is one consumer host.
 
 - **macOS.** Apple-silicon bundle for runtime `7d829946…-7faa35e5238b9bfc`,
-  recorded by `ci/run.sh release` at `4e4b34f5` on an EC2 mac-m4.metal
+  recorded by `ci/run.py release` at `4e4b34f5` on an EC2 mac-m4.metal
   (us-east-1d, macOS 27.0) in a Rustup home composed like the CI image's
   (default 1.99.0; pinned 1.99.1 minimal with `rust-src`). Proof identity
   `cb4f272f…`, bundle manifest `eeb2309b…`. `libvstd.vir` has 0 local and
@@ -206,7 +206,7 @@ Raw evidence: `rq2-evidence.tgz` sha256
 ## Verus 7d82994 bundle and standard-library paths (VI-0031)
 
 Linux x86-64 bundle for runtime `7d829946…-4ed2dee08bc877ae` (fork `9c0ca7e7`),
-recorded by `ci/local.sh release` (recorder as at `7b9416d7`, Cargo 1.99.1
+recorded by `ci/local.py release` (recorder as at `7b9416d7`, Cargo 1.99.1
 with `rust-src`) on native EC2 hosts in us-east-1: c7i.4xlarge `d17` and
 c7i.8xlarge `rq1`, both Ubuntu 24.04. Both recordings give proof identity
 `4c0b33fa…` and bundle manifest `bab28a85…`. Status: **recorded; first use
@@ -309,7 +309,7 @@ not accepted.**
   compile again (the dependency store stays quarantined, ADR 0053). Rust
   installation is not included. This is one consumer host.
 - **macOS.** Apple-silicon bundle for runtime `7d829946…-8f917633f244b095`
-  (fork `9c0ca7e7`), recorded by `ci/run.sh release` at `a12beb53` on an EC2
+  (fork `9c0ca7e7`), recorded by `ci/run.py release` at `a12beb53` on an EC2
   mac-m4.metal (us-east-1d, macOS 27.0) in a Rustup home composed like the
   CI image's (default 1.99.0; pinned 1.99.1 minimal with `rust-src`). Proof
   identity `0ad080a5…`, bundle manifest `651a0058…`. `libvstd.vir` (sha256
@@ -475,7 +475,7 @@ Cargo and admission-policy files are identical. The four subsequent changed
 files contain documentation, canonical physical-path handling in release smoke,
 and the separation of two external compiler-witness entrypoints from the
 ordinary solver test inventory. Those witnesses still require their original
-external inputs; `ci/run.sh boundary-witness admission|shapes` runs them locally.
+external inputs; `ci/run.py boundary-witness admission|shapes` runs them locally.
 The pinned-Z3 solver inventory retains all 35 original tests.
 
 The Mac evidence is a composition of retained successful components, not a

@@ -136,7 +136,7 @@ managed execution qualifies e051 only.
 ## Native macOS
 
 Actual frozen source `64a49aa5aa43f69b452424dd8c39bc9079d03569`, tree
-`7716977b53a74dae3de955964a43d656877e7541`, passed `ci/run.sh host` on
+`7716977b53a74dae3de955964a43d656877e7541`, passed `ci/run.py host` on
 Apple M4/arm64, macOS 27.0 build 26A428, Rust 1.99.0 and nextest 0.9.143.
 Strict workspace/all-target Clippy and 1,033 tests passed with 44 explicit skips.
 The host gate completed in 144.395 seconds. CLI, shim and native worker binaries

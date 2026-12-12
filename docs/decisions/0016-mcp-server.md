@@ -128,7 +128,7 @@ permitted to depend only on `sail-api` (`xtask/src/layering.rs`).
 - `crates/sail-cli/tests/mcp.rs` drives `sail mcp` over stdio through every
   tool. It uses a stand-in `cargo-verus` that replays the ADR 0014
   attribution fixture. This test is in the fast gate.
-- `ci/run.sh e2e` makes one real `verify` call on the e2e demo project
+- `ci/run.py e2e` makes one real `verify` call on the e2e demo project
   (`examples/check_mcp.rs`). It checks that the call's verdicts equal
   `sail verify --output json`'s, and that its report passes
   `check_output` against Verus's own JSON. This adds seconds.

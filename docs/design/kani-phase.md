@@ -206,7 +206,7 @@ ADR numbers 0152–0156 are taken by the branch stack; new ones start at 0180.
 
 ## Verification
 
-- **W0:** the nine direct-versus-Sail pairs on a native Linux lane; `ci/local.sh conformance fast pr` shows default Verus unchanged.
+- **W0:** the nine direct-versus-Sail pairs on a native Linux lane; `ci/local.py conformance fast pr` shows default Verus unchanged.
 - **Every spike:** a record under `docs/validation/` with host type, region, pins, result against its pass rule, and sha256 of the raw archive.
 - **Every reuse layer:** conformance on every benchmark round; a speedup that coincides with any verdict difference is a bug. Fault arm proves no-claim outcomes are never stored.
 - **Release:** the performance matrix on the quiet pool, alternating arms, against `cargo kani -j N` with a warm target.

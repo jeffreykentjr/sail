@@ -73,7 +73,7 @@ not the project's. A toolchain file pins Cargo as much as rustc.
      `CompileKind` serializes `CompileTarget::name` and the target query adds
      `--target` inline, and `name` equals `rustc_target()` and the argument
      list is identical for every target.
-   - **Real-Cargo self-test** (`ci/run.sh cargo-range`): a one-package
+   - **Real-Cargo self-test** (`ci/run.py cargo-range`): a one-package
      project with hyphenated and non-ASCII features, a `links` key and a
      pre-release version is built by that release, with a wrapper recording
      Cargo's own cfg queries. In development and release profiles, with and
@@ -89,7 +89,7 @@ not the project's. A toolchain file pins Cargo as much as rustc.
    path. Cargo 1.87 and earlier refuse authority (package IDs) and stay on
    the fallback.
 4. Qualifying a new release (for example 1.100) is a code change: run the
-   audit against a qualified tree, run `ci/run.sh cargo-range` with it in
+   audit against a qualified tree, run `ci/run.py cargo-range` with it in
    `SAIL_CARGO_RANGE_TOOLCHAINS`, then add its commit. There is no runtime
    probe: it could only re-confirm an audited commit, and could never extend
    trust to an unaudited one, while adding a first-use build to the run.
@@ -103,7 +103,7 @@ not the project's. A toolchain file pins Cargo as much as rustc.
 - Projects that pin Rust 1.93 through 1.99 (Anvil on 1.98.0) get proof
   receipts and unchanged-call replay. Instant revert's profile (ADR 0050)
   is unchanged and still excludes crates with build scripts. Their output stays byte for byte that of `cargo verus verify` under
-  the same toolchain file (`ci/run.sh e2e cargo-range`).
+  the same toolchain file (`ci/run.py e2e cargo-range`).
 - A wrong derivation would bind a stale receipt, so every table entry carries
   the audit and the self-test; the self-test is local-only because it installs
   toolchains.

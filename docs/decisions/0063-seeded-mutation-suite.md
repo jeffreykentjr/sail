@@ -162,11 +162,11 @@ could not run, and keeps those steps' logs under `failing/`.
 
 ### Tiers
 
-The suite is local-only (ADR 0013): `ci/run.sh conformance standard` runs
+The suite is local-only (ADR 0013): `ci/run.py conformance standard` runs
 two mutants per class of the human-eval catalogue for one round as a
-soundness probe, and `ci/run.sh conformance deep` runs every committed
+soundness probe, and `ci/run.py conformance deep` runs every committed
 catalogue for one round. Timings are taken only on a native host (ADR 0038):
-`ci/run.sh bench mutants NAME ROUNDS` there, three rounds for a release.
+`ci/run.py bench mutants NAME ROUNDS` there, three rounds for a release.
 
 ## Consequences
 

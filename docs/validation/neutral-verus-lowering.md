@@ -42,7 +42,7 @@ retained with both failed attempts. See the
 [lowering specification](https://github.com/Chelis-Lang/sail/blob/archive/neutral-contracts-final/docs/spec/neutral-verus-lowering.md) for the supported
 subset, source-policy admission and the explicit native command.
 
-The corrected lowering source passed native `ci/local.sh gate`, the complete
+The corrected lowering source passed native `ci/local.py gate`, the complete
 solver lane (including this real oracle), full E2E and `conformance fast pr`.
 Conformance found no differing verdicts, unstable units or infrastructure errors;
 resource-limit drift retained the existing comparison policy. This adds no

@@ -12,7 +12,7 @@
 | Correction | Record exact rendered stdout, validate it and stderr before seeding and restore it once on the matching fresh Cargo artifact event. Existing targets remain silent; damaged/missing streams verify normally |
 | Regression coverage | Stream damage/missing entry, ordinary attachment silence, artifact match/duplicate/rebuild filtering, nested verified roots, managed plain-copy output and unchanged silence |
 | Evidence | `rc5-store-output-repro.tgz`, SHA-256 `2623e35ddd10876b5a673e2157ca11ec1741a33ae8542092ded5a10f0d363bbb`, retained outside git |
-| Corrected candidate | Sail `2f7102c4`, version `0.1.0-store-output-candidate`, unchanged fork runtime `73dea021`; `ci/run.sh host`: 615 passed, 35 solver-dependent tests skipped |
+| Corrected candidate | Sail `2f7102c4`, version `0.1.0-store-output-candidate`, unchanged fork runtime `73dea021`; `ci/run.py host`: 615 passed, 35 solver-dependent tests skipped |
 | Live correction | Second project stdout equals fresh stock, including vstd's summary; diagnostic stderr is empty on both sides after excluding Cargo progress; all exit codes are 0. Next unchanged Sail run prints no stdout |
 | Correction evidence | `fixed-store-output-2f7102c4.tgz`, SHA-256 `487349307a9a4e384e9381fdaead48a4bb391743658f0d42e8ba526cd9ffa3e5`, retained outside git |
 

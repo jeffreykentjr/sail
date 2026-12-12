@@ -232,7 +232,7 @@ and plain-Verus variation is classified as Unstable
 | Source | `rescue/m7` `98f6292`, 2026-10-13 (rescue lane L25) |
 | Runtime | CI image `sail-ci:bc8748852984b813` built on each host from the committed inputs; stock Verus `0.2026.10.04.426d8b0`, Z3 4.16.0; engine runtime `engine-runtime-13a1176c-linux` (manifest sha256 `5b866414…7603`); `rust_verify_test` from the source build of the pinned commit `426d8b0`; Singular image adds Singular `1:4.3.2-p10+ds-1.1build1` and a Singular source build of `426d8b0` |
 | Environment | Three native EC2 c7i.8xlarge hosts (32 vCPU), us-east-1, Ubuntu 24.04, kernel 7.0.0-1014-aws, one suite per host, no other load |
-| Scope | `ci/local.sh conformance deep` (fast, standard and deep tiers; the two Singular projects are skipped there because the image has no Singular); `ci/local.sh deep-rvt cache` (all 4,695 tests, Verus's default threads, 10 confirming runs); `ci/local-singular.sh` (the two Singular projects, three units) |
+| Scope | `ci/local.py conformance deep` (fast, standard and deep tiers; the two Singular projects are skipped there because the image has no Singular); `ci/local.py deep-rvt cache` (all 4,695 tests, Verus's default threads, 10 confirming runs); `ci/local-singular.py` (the two Singular projects, three units) |
 | Limits | Correctness only; wall times are not performance evidence. Each Singular step is one run on one host |
 
 ## Summary lines

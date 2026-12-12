@@ -822,7 +822,7 @@ for the preparation on the target lock. No change median is above `main`'s.
 In the rounds where `main` killed nothing, the change's body edit took 37.9 to
 42.9 s and `main`'s 41.8 to 43.9 s.
 
-Gates on the same source: `ci/local.sh solver`, `conformance fast` (147 of 147
+Gates on the same source: `ci/local.py solver`, `conformance fast` (147 of 147
 units same, engine 146 focused units) and `conformance standard` (159 of 159
 same, engine 158) pass at `4560d84a`.
 

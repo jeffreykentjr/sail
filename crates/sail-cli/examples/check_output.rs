@@ -1,4 +1,4 @@
-//! Checks a `sail verify --output json` document (used by `ci/run.sh e2e`).
+//! Checks a `sail verify --output json` document (used by `ci/run.py e2e`).
 //!
 //! ```text
 //! check_output <sail.json> <verus-stdout> [--attribution STATUS] [--source SOURCE]

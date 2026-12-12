@@ -14,7 +14,7 @@ and `crate::compiler::`).
 
 Exit status 0 means every region is identical. A difference is not
 automatically disqualifying: it needs a written argument (ADR 0084 records
-the accepted ones) and the real-Cargo self-test (`ci/run.sh cargo-range`).
+the accepted ones) and the real-Cargo self-test (`ci/run.py cargo-range`).
 """
 
 import argparse

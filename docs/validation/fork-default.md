@@ -12,7 +12,7 @@ runtime currently pinned.
 | Source | Branch `chore/repin-73dea021` (lane L43), 2026-10-15 |
 | Runtime | Fork `73dea021` (pinned; adds VI-0017 `9e32601e` and VI-0007 `bc9cda09` to `13a1176c`): Linux `engine-runtime-73dea021-linux` (archive `71337563…af41`, manifest `4f0d0d3f…ccdd`), macOS `engine-runtime-73dea021-macos` (archive `0819e62f…1fb0`, manifest `a42a7d19…b5c8`); version `0.2026.10.15.73dea02` |
 | Oracle | Stock Verus `0.2026.10.04.426d8b0`, Z3 4.16.0 |
-| Environments | Linux: three EC2 c7i.8xlarge (32 vCPU), us-east-1, Ubuntu 24.04, CI image `sail-ci:3c02e445e25df766` via `ci/local.sh`, one suite per host (`l43`: build, gate, solver, e2e, PR subset; `l43b`: standard tier; `l43c`: fast tier and determinism). macOS: developer Mac (Apple M3, macOS 26.5), shared with other work |
+| Environments | Linux: three EC2 c7i.8xlarge (32 vCPU), us-east-1, Ubuntu 24.04, CI image `sail-ci:3c02e445e25df766` via `ci/local.py`, one suite per host (`l43`: build, gate, solver, e2e, PR subset; `l43b`: standard tier; `l43c`: fast tier and determinism). macOS: developer Mac (Apple M3, macOS 26.5), shared with other work |
 | Limits | Correctness only, one run of each; no performance measurement |
 
 ## Runtime qualification
@@ -40,16 +40,16 @@ The macOS details are in the [macOS engine record](macos-engine.md).
 
 | Check | Result | Evidence (sha256 of the log, kept outside the repository) |
 |---|---|---|
-| `ci/local.sh gate` (Linux) | pass: fmt, clippy, 567 tests passed, doctests, rustdoc, links, layering, deny, benchmarks page | `gate2.log` `7d162835…e709` |
-| `ci/local.sh solver` (Linux) | pass: 35 tests passed | `solver.log` `50ecc5eb…b1b9` |
-| `ci/local.sh e2e` (Linux), all three phases | pass: `sail verify` on the fork byte-identical to stock `cargo verus verify` (exit 101, cold and warm; 20,236 cache entries); MCP agrees with `--output json`; portfolio cold and warm; managed acceptance; Claude Code lists 15 tools; repair CLI/MCP acceptance | `e2e.log` `01e4b52f…7c91b` |
-| `ci/local.sh conformance fast pr` (Linux) | pass-through, cache fill and warm: each 33 units, 33 same, 0 unstable, 0 different, 0 infra errors, 311 functions; 3,442 cache entries; engine arm 33 same, 32 focused units, engine `4f0d0d3f4315` | `conformance-fast-pr.log` `5029113f…1030` |
-| `ci/local.sh conformance fast` (Linux) | pass-through, cache fill and warm: each 147 units, 147 same, 0 unstable, 0 different, 0 infra errors, 3,450 functions, 0 units with rlimit drift; 40,361 cache entries; engine arm 147 same, 146 focused units | `conformance-fast.log` `37fdf40b…209c` |
-| `ci/local.sh conformance standard` (Linux) | pass-through, cache fill and warm: each 159 units, 159 same, 0 unstable, 0 different, 0 infra errors, 12,726 functions, 0 units with rlimit drift; 144,933 cache entries; engine arm 159 same, 158 focused units | `conformance-standard.log` `843e0444…fb57` |
+| `ci/local.py gate` (Linux) | pass: fmt, clippy, 567 tests passed, doctests, rustdoc, links, layering, deny, benchmarks page | `gate2.log` `7d162835…e709` |
+| `ci/local.py solver` (Linux) | pass: 35 tests passed | `solver.log` `50ecc5eb…b1b9` |
+| `ci/local.py e2e` (Linux), all three phases | pass: `sail verify` on the fork byte-identical to stock `cargo verus verify` (exit 101, cold and warm; 20,236 cache entries); MCP agrees with `--output json`; portfolio cold and warm; managed acceptance; Claude Code lists 15 tools; repair CLI/MCP acceptance | `e2e.log` `01e4b52f…7c91b` |
+| `ci/local.py conformance fast pr` (Linux) | pass-through, cache fill and warm: each 33 units, 33 same, 0 unstable, 0 different, 0 infra errors, 311 functions; 3,442 cache entries; engine arm 33 same, 32 focused units, engine `4f0d0d3f4315` | `conformance-fast-pr.log` `5029113f…1030` |
+| `ci/local.py conformance fast` (Linux) | pass-through, cache fill and warm: each 147 units, 147 same, 0 unstable, 0 different, 0 infra errors, 3,450 functions, 0 units with rlimit drift; 40,361 cache entries; engine arm 147 same, 146 focused units | `conformance-fast.log` `37fdf40b…209c` |
+| `ci/local.py conformance standard` (Linux) | pass-through, cache fill and warm: each 159 units, 159 same, 0 unstable, 0 different, 0 infra errors, 12,726 functions, 0 units with rlimit drift; 144,933 cache entries; engine arm 159 same, 158 focused units | `conformance-standard.log` `843e0444…fb57` |
 | `scripts/verus-determinism.py --runs 3`, fast tier direct inputs (Linux) | 153 of 153 inputs (examples and HumanEval) identical over 3 runs in solver input (373 buckets), blanked stdout, stderr and exit code | `determinism-fast.log` `2d0708f8…2bf6` |
-| `ci/run.sh conformance fast pr` (macOS, `SAIL_ENGINE_BUILD` set) | pass-through, fill and warm: 33 same each, 0 unstable, 0 different; 3,442 cache entries; engine arm 33 same, 32 focused units | `mac-conformance-pr.log` `76c3d593…28d3` |
+| `ci/run.py conformance fast pr` (macOS, `SAIL_ENGINE_BUILD` set) | pass-through, fill and warm: 33 same each, 0 unstable, 0 different; 3,442 cache entries; engine arm 33 same, 32 focused units | `mac-conformance-pr.log` `76c3d593…28d3` |
 | `sail-conformance run --tier fast` (macOS, pass-through) | 147 units, 147 same, 0 unstable, 0 different, 0 infra errors; 3,450 functions; 1 unit with rlimit drift | `mac-conf-fast.log` `a5b1d2ba…4009` |
-| `ci/run.sh host` (macOS) | pass: clippy, 556 tests passed | `mac-host.log` `fd229d2e…6f77` |
+| `ci/run.py host` (macOS) | pass: clippy, 556 tests passed | `mac-host.log` `fd229d2e…6f77` |
 
 Raw logs: `l43-repin-73dea021.tar.gz` (sha256 `d4c98410…06f3`).
 
@@ -59,7 +59,7 @@ subset, standard tier (159 of 159 same in each arm) and macOS checks on
 `conf-standard.log` `5e0331d8…9fdc`).
 
 Attempts:
-- `854d86ad`, 2026-10-15, `ci/local.sh gate` (Linux): failed at the link
+- `854d86ad`, 2026-10-15, `ci/local.py gate` (Linux): failed at the link
   check on two anchors this record and the determinism record did not yet
   have; rerun after adding them.
 

@@ -16,12 +16,12 @@ Verus verification keeps its implementation and oracle.
 
 | Gate | Actual result |
 |---|---|
-| `ci/local.sh gate` | Passed; 890 tests passed, plus formatting, Clippy, doctests, rustdoc, layering, dependency and documentation checks |
-| `ci/local.sh solver` | Passed; 38 actual-solver and fault tests passed |
-| `ci/local.sh e2e` | Passed every phase and `extra`, including real MCP client and repair acceptance |
-| `ci/local.sh conformance fast pr` | Pass-through, cold/warm cache and engine arms each compared 33 units and 311 functions: no verdict/diagnostic differences or infrastructure errors; six units retain reported rlimit drift |
+| `ci/local.py gate` | Passed; 890 tests passed, plus formatting, Clippy, doctests, rustdoc, layering, dependency and documentation checks |
+| `ci/local.py solver` | Passed; 38 actual-solver and fault tests passed |
+| `ci/local.py e2e` | Passed every phase and `extra`, including real MCP client and repair acceptance |
+| `ci/local.py conformance fast pr` | Pass-through, cold/warm cache and engine arms each compared 33 units and 311 functions: no verdict/diagnostic differences or infrastructure errors; six units retain reported rlimit drift |
 | Release CLI | Actual pinned readiness, named unsat core, exact warm replay with caller reattribution and forged-answer admission refusal passed |
-| macOS `ci/run.sh host` | Passed all 878 host tests on arm64 macOS 26.5, with two test threads and unchanged assertions and timeouts |
+| macOS `ci/run.py host` | Passed all 878 host tests on arm64 macOS 26.5, with two test threads and unchanged assertions and timeouts |
 
 The runtime's direct pinned-Z3 oracle runs before caching. It compares exact
 stdout for models, values, named unsat cores, enum datatypes, large integers

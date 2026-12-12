@@ -212,7 +212,7 @@ it still has to pass. Packing and installing it locally does not select it.
 
 ## Corpus conformance arm
 
-`sail-conformance engine` (run by `ci/run.sh conformance`) compares this
+`sail-conformance engine` (run by `ci/run.py conformance`) compares this
 runtime's full phase with the stock release on the corpus, on verdicts and
 diagnostics, and requires a normal, consistent compiler seal; see the
 [repair guide](../../docs/proof-repair.md#engine-conformance).
@@ -250,7 +250,7 @@ The [full closure-identity record](../../docs/validation/closure-full-identity.m
 tracks the selected full-identity runtime's platform bindings, measured scope and
 qualification limits.
 
-Fetching needs no token: the CI image build, `ci/local.sh`, native hosts and
+Fetching needs no token: the CI image build, `ci/local.py`, native hosts and
 `ci/engine-artifact.py fetch` download anonymously. `fetch` builds the URL
 from the committed `fork.toml` repository, never from the pin alone, requires
 the release tag to name the pinned fork commit, sends no credential and
@@ -263,7 +263,7 @@ A new fork commit needs a new runtime. Until it is published and pinned the
 committed pin is stale and the CI image build refuses it. Because default
 mode runs the runtime too, a re-pin also needs the conformance tiers to pass
 with Sail on the new runtime against plain stock Verus
-(`ci/local.sh conformance fast`, then `standard`; ADR 0043).
+(`ci/local.py conformance fast`, then `standard`; ADR 0043).
 
 1. On a native Linux x86-64 host, build it with
    `cargo xtask build-verus-engine` and run the qualification steps
