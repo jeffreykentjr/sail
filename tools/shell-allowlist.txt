@@ -19,8 +19,6 @@ scripts/perf-real.sh
 scripts/reader-gate.sh
 scripts/release-smoke.sh
 scripts/release.sh
-scripts/run-frontend-observer-native.sh
-scripts/sail-stop-daemon.sh
 scripts/scan-host-paths.sh
 scripts/test-ci-report-snippet.sh
 scripts/test-runtime-scan.sh

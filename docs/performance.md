@@ -495,7 +495,7 @@ concurrency, and `scripts/perf-real.sh` exercises individual real projects.
 These need the Sail/shim pair, stock Verus, `git`, `perl` and `awk`; set
 `SAIL_PERF_MACHINE` and keep `SAIL_PERF_OUT` outside a Cargo project.
 Each script stops the daemon serving an arm's cache with
-`scripts/sail-stop-daemon.sh`, which asks `sail status --json` for that
+`scripts/sail-stop-daemon.py`, which asks `sail status --json` for that
 cache's actual socket and daemon pid (a long cache path gets a short socket
 under the temporary directory, not under `SAIL_CACHE_DIR`), and also
 stops any daemon bound to a socket inside the cache, such as a `sail@NAME`

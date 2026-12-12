@@ -521,3 +521,44 @@ Raw logs remain outside the repository in the
 | `m11-8b/exp/ironkv/hits0.out` | `6bf376f28f151dce52afbe3a9b55a9f6bbe060a739b34e8cca75d781ef701ed4` |
 | `m11-8a/exp-vest.log` | `6f38eb444f272b159a0853ef3178c1bdf6e500f29306d4b7b0bb9779223ec0b0` |
 | `m11-8b/exp-ironkv.log` | `6c92e2c58c6e1dbe6ee0fcdc39a8b19461adfbcc3fedb413f9fec51915fa13d8` |
+
+## Appendix: the native observer run
+
+The two observer captures above ran on the native host through
+`scripts/run-frontend-observer-native.sh PAYLOAD WORK`, wrapped in
+`timeout --kill-after=60 5400`. The script was retired with no callers; its
+exact steps, with `PAYLOAD` the immutable payload directory and `WORK` a new
+directory:
+
+```text
+test ! -e WORK && mkdir -p WORK
+uname -a >WORK/native-environment.txt
+df -h WORK >>WORK/native-environment.txt
+docker build -f PAYLOAD/ci-context/ci/Dockerfile -t sail-m8-observer-ci PAYLOAD/ci-context >WORK/image-build.log 2>&1
+docker image inspect sail-m8-observer-ci >WORK/image-identity.json
+docker run --name sail-m8-observer-capture --rm --cpus 16 --memory 28g \
+  -v PAYLOAD:/payload:ro -v WORK:/m8 -w /m8 \
+  -v sail-m8-observer-rustup:/opt/rustup -v sail-m8-observer-cargo:/opt/cargo \
+  sail-m8-observer-ci bash -euc '
+    python3 /payload/build-frontend-observer.py \
+      --base-bundle /payload/combined-8a.bundle \
+      --observer-bundle /payload/observer-7812863f.bundle \
+      --z3 /opt/verus/verus-x86-linux/z3 --work /m8/build --install-toolchain
+    for project in vest ironkv; do
+      status=0
+      python3 /payload/capture-frontend-inputs.py --project "$project" \
+        --verus-source /m8/build/verus \
+        --verus-source-commit 7812863f152ed21f0a1b36711ac33130c8f1183b \
+        --runtime /m8/build/build-results/runtime \
+        --runtime-manifest /m8/build/build-results/runtime-files.json \
+        --patcher /payload/patcher \
+        --patcher-sha256 667c9bdecb76d0a09a80e615ad66825d77e323b8dc4be085396e45467b531dfd \
+        --work "/m8/capture-$project" || status=$?
+      printf "%s\n" "$status" >"/m8/capture-$project.exit"
+    done
+    test "$(cat /m8/capture-vest.exit)" = 0
+    test "$(cat /m8/capture-ironkv.exit)" = 0'
+```
+
+On exit it removed the container (`docker rm -f sail-m8-observer-capture`)
+and wrote its own exit status to `WORK/parent.exit` (143 on TERM, 130 on INT).

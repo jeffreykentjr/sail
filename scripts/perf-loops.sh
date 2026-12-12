@@ -207,8 +207,8 @@ stop_daemons() { # MODE, with SAIL_CACHE_DIR set to the cache to release
   # A baseline's daemon is asked through its own binary, whose socket name
   # can differ from the current one.
   case "$1" in
-    sail@*) PATH="$(baseline_dir "${1#sail@}"):$PATH" "$here/sail-stop-daemon.sh" ;;
-    *) "$here/sail-stop-daemon.sh" ;;
+    sail@*) PATH="$(baseline_dir "${1#sail@}"):$PATH" "$here/sail-stop-daemon.py" ;;
+    *) "$here/sail-stop-daemon.py" ;;
   esac
   sleep 1
 }

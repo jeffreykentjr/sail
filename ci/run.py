@@ -180,6 +180,7 @@ GATE_PYTHON = (
     "scripts/test-perf-host-up.py",
     "scripts/test-perf-host-down.py",
     "scripts/test-perf-host-mac.py",
+    "scripts/test-sail-stop-daemon.py",
     "scripts/test-perf-fleet.py",
     "scripts/test-kani-solver-selection.py",
     "scripts/test-check-acceptance-proofs.py",
