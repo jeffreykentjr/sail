@@ -1,6 +1,6 @@
 //! `sail new` against stand-in `cargo-verus` programs. That the real
 //! runtime's project verifies, and matches stock `cargo verus new`, is
-//! checked by the end-to-end tier (`ci/run.sh e2e legacy`).
+//! checked by the end-to-end tier (`ci/run.py e2e legacy`).
 #![cfg(unix)]
 
 use std::os::unix::fs::PermissionsExt as _;

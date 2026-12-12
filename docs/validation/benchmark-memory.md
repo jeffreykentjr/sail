@@ -86,7 +86,7 @@ its instrumentation and source-sync program bytes are unchanged.
 | Environment | Executed scope | Result |
 |---|---|---|
 | Native Linux x86-64, c7i.8xlarge, us-east-1, `ce72c778` | Full image gate, pinned solver, full local E2E including extra, PR conformance | Gate passes; 1,225 workspace tests and 51 solver tests pass; every E2E phase passes; all four conformance arms match 33/33 units, 311 functions, zero unstable/different/infra errors |
-| Native arm64 macOS 27.0, mac-m4.metal, us-east-1b, `ce72c778` | 24 real Git/rsync controls; memory 10, command 16 and report 5 controls; full `ci/run.sh host` | All controls pass; strict Clippy and 1,214 nonignored workspace tests pass, 54 skipped |
+| Native arm64 macOS 27.0, mac-m4.metal, us-east-1b, `ce72c778` | 24 real Git/rsync controls; memory 10, command 16 and report 5 controls; full `ci/run.py host` | All controls pass; strict Clippy and 1,214 nonignored workspace tests pass, 54 skipped |
 | Native Linux, same lane, `a7eac428` | Fresh full image gate, solver, full local E2E including extra and PR conformance | All pass: 1,239 workspace and 51 solver tests; all four arms match 33/33 units and 311 functions, zero unstable/different/infra; 54 workspace skips |
 
 Both platforms use Sail Rust 1.99.0. Solver/E2E/conformance use fork

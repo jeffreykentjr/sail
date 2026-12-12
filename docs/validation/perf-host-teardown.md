@@ -9,7 +9,7 @@ and repeated teardown. Failure cases retain connection state and do not delete
 resources before confirmed termination or absence.
 
 On 2026-10-16, native x86-64 EC2 c7i.4xlarge (16 vCPU), Ubuntu 24.04,
-us-east-1 ran `ci/run.sh gate`: 638 tests passed, 35 tests
+us-east-1 ran `ci/run.py gate`: 638 tests passed, 35 tests
 skipped, and two doctests passed. The separate
 `python3 scripts/test-perf-host-down.py` run passed all 14 controls. All 521
 tracked source files, index and untracked-file checks matched before and after.

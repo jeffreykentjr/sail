@@ -63,7 +63,7 @@ built on a local x86-64 host inside the CI image
 minimal `1.99.1` plus `rust-src`; no US region had Mac capacity.
 `scripts/release.sh package` assembled the four assets on the Mac, and
 `THIRD-PARTY-NOTICES` was current on both platforms. Before the version PR
-(#876), `ci/run.sh gate` passed in the CI image, `ci/run.sh host` passed on
+(#876), `ci/run.py gate` passed in the CI image, `ci/run.py host` passed on
 the Mac (clippy clean, 1740 tests, none failed) and
 `publish-crates.py --dry-run` passed for 17 packages.
 
@@ -106,7 +106,7 @@ release-lane host (c7i.8xlarge, us-east-2) inside the CI image
 (us-east-2) with the pinned Sail toolchain and the verifier's minimal `1.99.1`
 plus `rust-src`. `scripts/release.sh package` assembled the four assets on the
 Mac, and `THIRD-PARTY-NOTICES` was current on both platforms. Before the
-version PR (#862), `ci/local.sh gate` passed on a native host and
+version PR (#862), `ci/local.py gate` passed on a native host and
 `publish-crates.py --dry-run` passed for 17 packages.
 
 | Archive | Bytes | SHA-256 |
@@ -123,7 +123,7 @@ version PR (#862), `ci/local.sh gate` passed on a native host and
 - On each platform, a one-harness project returns `bounded_success` on its first
   run (Linux 7.34 s, macOS 9.47 s) and replays its receipt on an unchanged rerun
   (0.05 s, 0.06 s).
-- `ci/run.sh host` on the Mac at `1f5301bf`: clippy is clean and 15 tests fail.
+- `ci/run.py host` on the Mac at `1f5301bf`: clippy is clean and 15 tests fail.
   All 15 are non-Kani and are the host-environment set recorded in
   [macOS Kani validation](kani-macos.md).
 - [Attestation run 46575923955](https://github.com/Chelis-Lang/sail/actions/runs/46575923955)
@@ -260,16 +260,16 @@ Linux gates ran on native EC2 c7i.8xlarge, us-east-1, one lane per row
 
 | Gate | Result |
 |---|---|
-| `ci/local.sh gate` | Pass: `1209 tests run: 1209 passed, 54 skipped`; fmt, clippy, doctests, rustdoc, `layering ok (20 crates, 3 extension crates)`, deny, benchmarks page |
-| `ci/local.sh solver` | Pass: `51 tests run: 51 passed, 1212 skipped`, fault injection included |
-| `ci/local.sh e2e`, every phase plus `extra` | Pass: identical to `cargo verus verify` (exit 101; 20,247 cache entries); managed acceptance; `claude-code: listed 18 sail tools on protocol 2026-07-28`; real repair CLI/MCP acceptance |
-| `ci/local.sh conformance fast pr` | Pass: every arm 33 same, 0 unstable, 0 different, 0 infra errors; 311 functions; engine 32 focused |
-| `ci/local.sh conformance fast` | Pass: every arm 147 same, 0 unstable, 0 different, 0 infra errors; 3,451 functions; engine 146 focused |
-| `ci/local.sh conformance standard` | Pass: every arm 159 same, 0 unstable, 0 different, 0 infra errors; 13,166 functions; anvil same in every arm; HumanEval mutants 21 of 21 same, 0 false verified |
-| `ci/local.sh conformance deep` | Pass: every arm 159 same, 0 unstable, 0 different, 0 infra errors; 13,166 functions; the two Singular projects skipped (binary releases do not support Singular). Four one-round mutation cohorts below |
-| `ci/local.sh deep-rvt` and `deep-rvt cache` | Pass: every fork arm (direct, cache-fill, cache-warm) 4,902 tests, 4,902 same, 0 unstable, 0 different; all 4,839 nonignored tests pass. Stock control: 0 different; 3 and 4 unstable `output_json` tests (allowed, ADR 0042) and the two known `cargo::cargo_new_*` source-build failures (VI-0018) |
+| `ci/local.py gate` | Pass: `1209 tests run: 1209 passed, 54 skipped`; fmt, clippy, doctests, rustdoc, `layering ok (20 crates, 3 extension crates)`, deny, benchmarks page |
+| `ci/local.py solver` | Pass: `51 tests run: 51 passed, 1212 skipped`, fault injection included |
+| `ci/local.py e2e`, every phase plus `extra` | Pass: identical to `cargo verus verify` (exit 101; 20,247 cache entries); managed acceptance; `claude-code: listed 18 sail tools on protocol 2026-07-28`; real repair CLI/MCP acceptance |
+| `ci/local.py conformance fast pr` | Pass: every arm 33 same, 0 unstable, 0 different, 0 infra errors; 311 functions; engine 32 focused |
+| `ci/local.py conformance fast` | Pass: every arm 147 same, 0 unstable, 0 different, 0 infra errors; 3,451 functions; engine 146 focused |
+| `ci/local.py conformance standard` | Pass: every arm 159 same, 0 unstable, 0 different, 0 infra errors; 13,166 functions; anvil same in every arm; HumanEval mutants 21 of 21 same, 0 false verified |
+| `ci/local.py conformance deep` | Pass: every arm 159 same, 0 unstable, 0 different, 0 infra errors; 13,166 functions; the two Singular projects skipped (binary releases do not support Singular). Four one-round mutation cohorts below |
+| `ci/local.py deep-rvt` and `deep-rvt cache` | Pass: every fork arm (direct, cache-fill, cache-warm) 4,902 tests, 4,902 same, 0 unstable, 0 different; all 4,839 nonignored tests pass. Stock control: 0 different; 3 and 4 unstable `output_json` tests (allowed, ADR 0042) and the two known `cargo::cargo_new_*` source-build failures (VI-0018) |
 | `scripts/verus-determinism.py --runs 3` | Pass: `320 of 320 deterministic over 3 runs` (fast tier direct inputs) |
-| `ci/run.sh host` on macOS | Pass: clippy clean; `1198 tests run: 1198 passed, 54 skipped` |
+| `ci/run.py host` on macOS | Pass: clippy clean; `1198 tests run: 1198 passed, 54 skipped` |
 | Release build and packaging | Pass on both platforms: `THIRD-PARTY-NOTICES is current`; self-check selected the bundled engine; proof record and verify passed; `sail --version` prints `sail 0.1.0-rc.7` |
 | `scripts/release-smoke.sh` on each archive | Pass on both: bundled runtime selected, release proof served, edited verification, repair accepted through the bundled engine |
 | Install and README walkthrough | Pass on both with empty Rust homes and `install.py --version 0.1.0-rc.7 --install-toolchain`: attestation verified, `sail new`, first verify, edit, revert and two unchanged runs. Linux under umask `002` refused the shipped proof (#591, below). MCP `tools/list` reports 18 tools and version `0.1.0-rc.7`, checked with direct JSON-RPC (the real Claude Code client listed 18 tools in the e2e gate) |

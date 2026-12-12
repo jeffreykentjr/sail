@@ -16,19 +16,19 @@ nextest 0.9.143, four build jobs and four test threads on a shared machine.
 Pinned stock Verus `0.2026.10.18.7d82994` with Z3 4.16.0, and Sail's macOS
 fork runtime installed by `sail engine install` into a scratch cache.
 Linux-only assets (cvc5, the Kani bundle's `renameat2`) are unavailable on
-this host. Runs used the step commands of `ci/run.sh` directly on the host,
+this host. Runs used the step commands of `ci/run.py` directly on the host,
 one step at a time, so one failure did not hide later steps.
 
 ## Results
 
 | Check | Result |
 |---|---|
-| `ci/run.sh gate`: fmt, strict Clippy, rustdoc, doctests, layering, `cargo deny`, benchmarks page | Passed |
-| `ci/run.sh gate`: `cargo nextest run --workspace --profile ci` | 1,452 of 1,452 passed, 59 skipped |
-| `ci/run.sh gate`: 37 Python and shell controls | Passed, except four: three host-environment failures that also fail on unchanged `main` (`test-kani-bundle`, `test-perf-mem`, `test-github-action`: Linux-only fixture pin and `renameat2`), and `test-check-acceptance-refinements`, which refuses the temporary patch (below) |
-| `ci/run.sh solver` | 52 of 55 passed; the three cvc5 tests need the Linux-only pinned cvc5 |
-| `ci/run.sh e2e` phases and `extra` | All passed: `legacy`, `output`, `flags`, `loader`, `managed`, `managed-copies`, `managed-native`, `scripts`, `repair` and `extra`, run one phase at a time |
-| `ci/run.sh conformance fast pr` | Passed: pass-through, cache fill, cache warm and engine arms each 33 units, 33 same, 311 functions, 0 different, 0 infrastructure errors; 7 units with reported rlimit drift; 3,450 cache entries |
+| `ci/run.py gate`: fmt, strict Clippy, rustdoc, doctests, layering, `cargo deny`, benchmarks page | Passed |
+| `ci/run.py gate`: `cargo nextest run --workspace --profile ci` | 1,452 of 1,452 passed, 59 skipped |
+| `ci/run.py gate`: 37 Python and shell controls | Passed, except four: three host-environment failures that also fail on unchanged `main` (`test-kani-bundle`, `test-perf-mem`, `test-github-action`: Linux-only fixture pin and `renameat2`), and `test-check-acceptance-refinements`, which refuses the temporary patch (below) |
+| `ci/run.py solver` | 52 of 55 passed; the three cvc5 tests need the Linux-only pinned cvc5 |
+| `ci/run.py e2e` phases and `extra` | All passed: `legacy`, `output`, `flags`, `loader`, `managed`, `managed-copies`, `managed-native`, `scripts`, `repair` and `extra`, run one phase at a time |
+| `ci/run.py conformance fast pr` | Passed: pass-through, cache fill, cache warm and engine arms each 33 units, 33 same, 311 functions, 0 different, 0 infrastructure errors; 7 units with reported rlimit drift; 3,450 cache entries |
 
 ## Temporal behaviour
 

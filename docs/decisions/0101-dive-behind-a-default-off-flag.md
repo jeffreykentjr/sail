@@ -40,11 +40,11 @@ Three facts constrain the shape of that flag:
   explicitly selects `--manifest-path extensions/temporal/Cargo.toml`, or the
   named steps below. No main-workspace crate gains a `dive` feature.
 - **Named, explicit entry points.**
-  - `ci/run.sh extension` (and `ci/local.sh extension`): fmt, clippy and
+  - `ci/run.py extension` (and `ci/local.py extension`): fmt, clippy and
     tests of the extension, with D.I.V.E. access. It remains the required
     local gate for changes to `extensions/`, `sail-runtime::temporal` or the
     `TemporalBackend` interface.
-  - `ci/run.sh extension-install DIR`: builds the extension's release `sail`
+  - `ci/run.py extension-install DIR`: builds the extension's release `sail`
     and worker into `DIR/bin`, stages the worker manifest, and requires the
     installed `sail` to report temporal installed. This is the build Oyster
     and other internal consumers use for native temporal work.
@@ -61,7 +61,7 @@ Three facts constrain the shape of that flag:
 - **No CI lane.** The extension stays a local tier. Sail is public, its CI
   holds no private-dependency credential, and that policy (ADR 0083,
   amended 2026-10-26) is unchanged. A pull request that touches the extension
-  reports its `ci/local.sh extension` result.
+  reports its `ci/local.py extension` result.
 - **The D.I.V.E. pin stays at `1025cd6a` here.** Published `sail-api` 0.2.0
   states that revision as `temporal::DIVE_REVISION`, and consumers check a
   worker's reported revision against it. A pin bump moves the adapter, the

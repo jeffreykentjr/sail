@@ -24,7 +24,7 @@ consumer on one genuine native compiler invocation. This runner supplies it:
      refused.
 
 Usage (natively on Linux or macOS, outside the CI image; a release staged by
-`ci/local.sh release` or `scripts/release.sh stage`, and the witness test
+`ci/local.py release` or `scripts/release.sh stage`, and the witness test
 binary built for this host):
 
     scripts/admission-witness.py --stage STAGE --test-binary BIN --work NEW_DIR

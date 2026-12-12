@@ -66,7 +66,7 @@ establish that every Linux query has deterministic resource counts.
 
 ## Re-recording on fork `f8589ed4` (Linux)
 
-After rebasing onto `main` `1793a129` (runtime `7d829946…-81186034d2e137a2`, fork `f8589ed4`, manifest `576558fc…`), the release was staged twice with `ci/local.sh release` on native EC2 c7i.8xlarge (us-east-1). Both recordings stored the same witness for unit `df8e0dc3…`:
+After rebasing onto `main` `1793a129` (runtime `7d829946…-81186034d2e137a2`, fork `f8589ed4`, manifest `576558fc…`), the release was staged twice with `ci/local.py release` on native EC2 c7i.8xlarge (us-east-1). Both recordings stored the same witness for unit `df8e0dc3…`:
 - recorded/witness rlimit 10/100; solver limits 30,000,000/300,000,000;
 - largest query 12,941,218 against its own limit of 30,000,000;
 - 2,061 queries, 366 solver processes, 0 `unknown`, 0 at or over their limit;

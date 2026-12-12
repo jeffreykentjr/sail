@@ -1,10 +1,10 @@
 # Local emulation stall during plain Verus warm-up
 
 On macOS arm64 with the Linux amd64 CI image under Docker's Rosetta
-emulation, `ci/local.sh e2e` stalled while its initial **plain**
+emulation, `ci/local.py e2e` stalled while its initial **plain**
 `cargo verus verify` verified the fresh project's vstd dependency. No Sail
 solver process had started. The workload is the two-function fixture embedded
-in `ci/run.sh`'s end-to-end step.
+in `ci/run.py`'s end-to-end step.
 
 Evidence captured on 2026-10-09:
 

@@ -156,7 +156,7 @@ input: the actual ordered solver writes, framing and follow-ups. Missing or
 incomplete captures cannot pass. Stock verdict and diagnostic comparisons, and
 the local fast and standard corpus tiers, remain mandatory.
 
-`ci/local.sh e2e` retains managed-phase evidence under
+`ci/local.py e2e` retains managed-phase evidence under
 `target/managed-acceptance` and repair evidence under `target/repair-acceptance`;
 set `SAIL_MANAGED_ACCEPTANCE_OUT` and `SAIL_REPAIR_ACCEPTANCE_OUT` to fresh
 directories for separately archived attempts. All three phases remain required.

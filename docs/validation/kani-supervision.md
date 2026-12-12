@@ -26,10 +26,10 @@ every Sail result document below says memory supervision was delegated.
 
 ### Conformance
 
-`ci/run.sh conformance kani fast` (`SAIL_KANI_JOBS=12`, three rounds; run
+`ci/run.py conformance kani fast` (`SAIL_KANI_JOBS=12`, three rounds; run
 twice, once on each tree, with identical tables), then
 the standard tier one round each:
-`ci/run.sh conformance kani standard --project s2n-quic-core --timeout-ms 3600000`
+`ci/run.py conformance kani standard --project s2n-quic-core --timeout-ms 3600000`
 (`SAIL_KANI_JOBS=8`) and `--project firecracker --timeout-ms 7200000`
 (`SAIL_KANI_JOBS=4`, for its 25 GiB harness).
 
@@ -170,7 +170,7 @@ Sail's probe reported delegation available.
 ### Fault arm
 
 `sail-conformance kani fault --sail target/fault-injection/release/sail`
-(`ci/run.sh conformance kani` builds that binary with `kani-fault-injection`).
+(`ci/run.py conformance kani` builds that binary with `kani-fault-injection`).
 Fixture `corpus/kani/fault-fixture`, memory cap 1536M. "Substituted" counts
 supervision records showing the supervisor ran the faulty `cbmc`.
 
@@ -230,9 +230,9 @@ checks, as in the [batch record](kani-batch.md)), which is B1's widening.
 
 ### Limits
 
-- Not run: the `ci/local.sh` container path, where delegation is usually
+- Not run: the `ci/local.py` container path, where delegation is usually
   unavailable and Sail reports `SAIL6342`; macOS, where the supervisor's
-  rlimit path was neither built nor run (`ci/run.sh host` on a Mac is still due).
+  rlimit path was neither built nor run (`ci/run.py host` on a Mac is still due).
 - The S6 old-output-format timeout path is not reproducible with Kani 0.68.0's
   default output and was not injected.
 - Release archives do not yet ship `sail-kani-supervise`.

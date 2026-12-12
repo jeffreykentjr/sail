@@ -62,13 +62,13 @@ temporal-enabled `sail` must link it, not only its worker.
   `sail-dive`). `cargo xtask check-layering` checks both workspaces from
   unresolved metadata, which needs no private source. No main crate may
   depend on an extension crate.
-- CI: only the new `Temporal extension` job (`ci/run.sh extension`) receives
+- CI: only the new `Temporal extension` job (`ci/run.py extension`) receives
   `SAIL_DEPENDENCY_READ_TOKEN`. Without the token, as on fork pull requests,
   it skips its steps, reports a notice and succeeds. `CI completion` requires
-  its result. `ci/run.sh` applies the credential helper only to the
+  its result. `ci/run.py` applies the credential helper only to the
   `extension` and `release` steps. (Amended 2026-10-26: temporal jobs do not
   ship in 0.1.0, so the job was removed from CI and `CI completion` no longer
-  requires it. `ci/run.sh extension` and `ci/local.sh extension` remain the
+  requires it. `ci/run.py extension` and `ci/local.py extension` remain the
   local tier, run before changes to `extensions/`, `sail-runtime::temporal`
   or the `TemporalBackend` contract; no CI step receives the token.)
 - Release: public archives are built from the main workspace and contain no

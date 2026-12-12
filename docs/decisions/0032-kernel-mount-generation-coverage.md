@@ -38,7 +38,7 @@ The real regression creates a separate private child mount namespace, performs
 bind and unmount before any consumer barrier, and verifies that final contents
 and mountinfo match their originals while all three consumers remain dirty.
 The solver job explicitly runs this fault test with isolated mount privileges;
-`ci/local.sh solver` supplies the same options. Other jobs receive none. The
+`ci/local.py solver` supplies the same options. Other jobs receive none. The
 whole suite retains its existing job timeout. No test mutates a verifier's or
 another project's mount namespace.
 

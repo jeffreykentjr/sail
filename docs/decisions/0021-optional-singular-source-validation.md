@@ -7,7 +7,7 @@
 
 Keep the required CI image and its fast gates unchanged. Add a separate local
 Singular image, extending the same pinned image with Ubuntu's exact Singular
-package version. `ci/local-singular.sh` refuses CI execution. The default
+package version. `ci/local-singular.py` refuses CI execution. The default
 release does not support Singular; validation requires an explicit source build.
 
 `cargo xtask build-verus-source --features=singular` creates a separate build

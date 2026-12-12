@@ -140,5 +140,5 @@
 - **Cache continuity.** Results cached from stock runs stay valid (keys bind
   bytes, not producers) but match fork queries only where the bytes agree.
 - **CI.** The image already validates the runtime and sets
-  `SAIL_ENGINE_BUILD`; `ci/run.sh` passes it as `SAIL_VERUS_BUILD`. No job
+  `SAIL_ENGINE_BUILD`; `ci/run.py` passes it as `SAIL_VERUS_BUILD`. No job
   builds Verus.

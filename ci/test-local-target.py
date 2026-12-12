@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -27,7 +28,7 @@ with open(os.environ['SAIL_LOCAL_TARGET_TEST_LOG'], 'a') as out:
             checkouts = [base / name / "source" for name in ("a", "b")]
             for checkout in checkouts:
                 (checkout / "ci").mkdir(parents=True)
-                for name in ("local.sh", "local-singular.sh", "target-volume.sh"):
+                for name in ("local.py", "local-singular.py"):
                     shutil.copy2(ROOT / "ci" / name, checkout / "ci" / name)
                     os.utime(checkout / "ci" / name, (1_600_000_000, 1_600_000_000))
                 tag = checkout / "ci/image-tag.py"
@@ -40,11 +41,11 @@ with open(os.environ['SAIL_LOCAL_TARGET_TEST_LOG'], 'a') as out:
                        SAIL_LOCAL_TARGET_TEST_LOG=str(log))
             env.pop("CI", None)
             selected = []
-            for wrapper in ("local.sh", "local-singular.sh"):
+            for wrapper in ("local.py", "local-singular.py"):
                 volumes = []
                 for checkout in (*checkouts, checkouts[0], alias):
                     log.write_text("")
-                    subprocess.run(["bash", str(checkout / "ci" / wrapper), "gate"],
+                    subprocess.run([sys.executable, str(checkout / "ci" / wrapper), "gate"],
                                    env=env, check=True, capture_output=True)
                     calls = [json.loads(line) for line in log.read_text().splitlines()]
                     runs = [call for call in calls if call[0] == "run"]
@@ -58,7 +59,7 @@ with open(os.environ['SAIL_LOCAL_TARGET_TEST_LOG'], 'a') as out:
                 self.assertEqual(volumes[0], volumes[2], "same checkout keeps its warm target")
                 self.assertEqual(volumes[0], volumes[3], "physical aliases keep their warm target")
                 for checkout, volume in zip((*checkouts, checkouts[0], alias), volumes):
-                    query = subprocess.run(["bash", str(checkout / "ci" / wrapper),
+                    query = subprocess.run([sys.executable, str(checkout / "ci" / wrapper),
                                             "target-volume"], env=env, check=True,
                                            capture_output=True, text=True).stdout.strip()
                     self.assertEqual(query, volume)

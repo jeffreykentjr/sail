@@ -3,7 +3,7 @@
 //! edits.
 //!
 //! Needs the pinned Verus (`cargo xtask fetch-verus`, or `SAIL_VERUS_HOME`),
-//! so it is ignored by default and runs in `ci/run.sh solver`:
+//! so it is ignored by default and runs in `ci/run.py solver`:
 //! `SAIL_TEST_Z3=<pinned z3> cargo nextest run -p sail-verus --run-ignored all`.
 #![cfg(unix)]
 

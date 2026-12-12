@@ -19,7 +19,7 @@ CBMC 6.11.0, the pinned nightly payload, Sail's staged bundle.
 
 ## Fast tier, three rounds
 
-`ci/run.sh conformance kani fast` with `SAIL_KANI_JOBS=12`: each harness
+`ci/run.py conformance kani fast` with `SAIL_KANI_JOBS=12`: each harness
 runs direct, Sail, direct in every round.
 
 | Project | Harnesses | Verdicts (3 rounds) | Sail claims | Checks compared |
@@ -84,7 +84,7 @@ arms run. They are not a performance claim.
   arguments, `--unwind` only where the corpus sets one, and the oracle is
   stock Kani against Sail's fork bundle.
 - Secondary Kani pins have not been run.
-- The `ci/local.sh` container path was not run. There, the memory-cap case
+- The `ci/local.py` container path was not run. There, the memory-cap case
   is skipped and says so.
 - At the time of this record the direct oracle used Sail's staged copy of the
   original driver, which was then stock Kani.

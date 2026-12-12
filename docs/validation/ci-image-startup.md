@@ -150,7 +150,7 @@ existing pinned SHA-256. No package/version difference was waived.
 |---|---|---:|
 | Workspace gate | 633 passed, 35 skipped; remaining gate checks pass | 46s |
 | Solver | 35 passed | 9s |
-| Actual `ci/local.sh e2e` | Seven phases and local extra pass, including the real pinned MCP client | 388s |
+| Actual `ci/local.py e2e` | Seven phases and local extra pass, including the real pinned MCP client | 388s |
 | PR conformance | Four arms each 33/33 Same, 311 functions; no differences, instability, infrastructure errors, drift or skips | 55s |
 
 These are check durations, not cold-start benchmarks. The local selector
@@ -166,7 +166,7 @@ Qualified Sail/shim/conformance/helper binaries archive SHA-256:
 Verified source, scope and report summary SHA-256:
 `940aeb13cb3f3bbc19603af5a35959645c9741749494715cfc391a2bd6bec8a0`.
 
-The earlier Mac prototype `4154bb39` passed `ci/run.sh host`: strict clippy
+The earlier Mac prototype `4154bb39` passed `ci/run.py host`: strict clippy
 and 622 tests, 35 skipped, with tracked source hashes unchanged. Subsequent
 changes are a workflow environment-variable rename and a rebase onto the
 existing main changes; this is not a claim of a second full Mac run on
@@ -197,9 +197,9 @@ The subsequent current-main checks are recorded below.
 ```sh
 python3 ci/image-tag.py core  # complete input hash, with -core suffix
 python3 ci/image-tag.py mcp   # complete image; also the no-argument default
-ci/local.sh gate              # core; same gate command as CI
-ci/local.sh e2e managed       # mcp; includes the unchanged real client smoke
-ci/local.sh e2e               # mcp; all phases plus the local extra phase
+ci/local.py gate              # core; same gate command as CI
+ci/local.py e2e managed       # mcp; includes the unchanged real client smoke
+ci/local.py e2e               # mcp; all phases plus the local extra phase
 ```
 
 Direct builds without a target still produce the complete image. Both

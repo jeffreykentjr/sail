@@ -208,7 +208,7 @@ release() {
     scripts/perf-host.sh up "$lane"
   fi
   scripts/perf-host.sh sync "$lane"
-  scripts/perf-host.sh run "$lane" env SAIL_RELEASE_OUT=release-out SAIL_VERSION="$version" ci/local.sh release
+  scripts/perf-host.sh run "$lane" env SAIL_RELEASE_OUT=release-out SAIL_VERSION="$version" ci/local.py release
   mkdir -p dist/stage/linux
   scripts/perf-host.sh ssh "$lane" tar -C sail/release-out -cf - . | tar -C dist/stage/linux -xf -
   package dist/stage/linux "sail-$version-x86_64-unknown-linux-gnu"

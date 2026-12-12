@@ -22,7 +22,7 @@ const VERSION: u64 = 1;
 /// target-info cfg query and parser, script output rules and unit-graph
 /// fields match what [`derive`] and the package-environment authority model,
 /// by source audit (`scripts/cargo-protocol-audit.py`) and by the real-Cargo
-/// self-test (`ci/run.sh cargo-range`). Cargo 1.92 and earlier derive
+/// self-test (`ci/run.py cargo-range`). Cargo 1.92 and earlier derive
 /// `CARGO_CFG_DEBUG_ASSERTIONS` by a different code path, so they stay
 /// outside until that path is audited; 1.87 and earlier
 /// report unit-graph package IDs that never match metadata. Identity is the
@@ -1234,12 +1234,12 @@ fn main() {
         Ok(())
     }
 
-    /// `ci/run.sh cargo-range`: every named rustup toolchain's Cargo must be
+    /// `ci/run.py cargo-range`: every named rustup toolchain's Cargo must be
     /// qualified and pass the self-test; every toolchain named as divergent
     /// must be unqualified and fail it (the self-test's own control).
     #[cfg(unix)]
     #[test]
-    #[ignore = "needs the named rustup toolchains; run by ci/run.sh cargo-range"]
+    #[ignore = "needs the named rustup toolchains; run by ci/run.py cargo-range"]
     fn qualified_cargo_range_self_test() -> TestResult {
         let qualified_toolchains = std::env::var("SAIL_CARGO_RANGE_TOOLCHAINS")
             .map_err(|_| "SAIL_CARGO_RANGE_TOOLCHAINS must name the toolchains to qualify")?;

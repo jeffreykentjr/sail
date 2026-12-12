@@ -72,7 +72,7 @@ described as current-head tier runs. The current-head queue also ran a separate
 workspace gate for research source `fee8abff`, with its own target and cache;
 that result does not qualify the research experiment itself.
 
-The shared developer Mac ran `ci/run.sh host` on exact `7b0908bd`: clippy and
+The shared developer Mac ran `ci/run.py host` on exact `7b0908bd`: clippy and
 644 tests pass, with 35 skipped. Source inventories match before and after.
 This is a host correctness check, not a clean-machine performance measurement.
 

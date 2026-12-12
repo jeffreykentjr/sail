@@ -12,7 +12,7 @@ GitHub's cache service or a fresh runner's stage authentication.
 The action restores the latest trusted publication of the pull request's
 base branch (ADR 0190), so an ordinary pull-request rerun is eligible
 whenever its closure matches that publication. `scripts/test-kani-cache-action.py`,
-run by `ci/run.sh gate`, checks the action helper's input validation,
+run by `ci/run.py gate`, checks the action helper's input validation,
 protected-push gating, secret handling and the cache key and restore
 prefixes in `action.yml`. These are local controls; the action has not
 run on GitHub. The `cache-matched-key` output used by the restore step is

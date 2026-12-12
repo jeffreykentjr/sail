@@ -41,9 +41,9 @@ credited to the earlier 1,225-test Linux execution.
 | Combined proof registry | 95 fresh cases across parser/command/persistence, plus 183 historical cases reused only after complete-program, raw-result and runtime comparison; 278 distinct cases, not 278 fresh calls |
 | Abstract models | All 35 complete programs and raw results match the actual `838706f0` executions; reused, not rerun here |
 | Source guards | All 72 tests pass; all 278 generated programs remain byte-identical across the inventory lock; independent raw discovery/source audit passes |
-| Fresh Linux workspace | Normal `ci/local.sh gate`: 1,225 passed, 54 skipped; 210.55 s at `e63ac6aa` |
-| Fresh pinned solver | Normal `ci/local.sh solver`: 51 passed; 18.91 s at `e63ac6aa` |
-| Mac compatibility | Full `ci/run.sh host` passes at `f4d686fc`: 1,214 passed, 54 skipped; no filtered or retried cases |
+| Fresh Linux workspace | Normal `ci/local.py gate`: 1,225 passed, 54 skipped; 210.55 s at `e63ac6aa` |
+| Fresh pinned solver | Normal `ci/local.py solver`: 51 passed; 18.91 s at `e63ac6aa` |
+| Mac compatibility | Full `ci/run.py host` passes at `f4d686fc`: 1,214 passed, 54 skipped; no filtered or retried cases |
 | Remaining scope | Final-head CI/review; native-host/origin refinement and the full service theorem remain open |
 
 Original proof/checkpoint environment: native x86-64 EC2 `c7i.4xlarge`, `us-east-1`, Ubuntu 24.04;
@@ -59,7 +59,7 @@ Complete actual tool/runtime maps are unchanged before and after the checks.
 
 ## Mac host compatibility
 
-The full native arm64 `ci/run.sh host` passes at `f4d686fc` on macOS,
+The full native arm64 `ci/run.py host` passes at `f4d686fc` on macOS,
 Rust/Cargo 1.99.0, with one Cargo job, serial nextest and nice 19. Clippy,
 1,214 tests pass; 54 configured ignored tests remain skipped.
 The test stage takes 142.90 s; the full gate takes 231.47 s. Actual source
@@ -103,10 +103,10 @@ fresh native runs, not new formal refinement or model executions.
 
 | Normal command | Result | Seconds |
 |---|---|---:|
-| `ci/local.sh e2e` | Every phase plus extra passes | 1,013.98 |
-| `ci/local.sh conformance fast pr` | Four arms, each 33 units / 311 functions, all same | 105.86 |
-| `ci/local.sh conformance fast` | Four arms, each 147 units / 3,451 functions, all same | 476.61 |
-| `ci/local.sh conformance standard` | Four arms, each 159 units / 13,166 functions, all same; all 18 mutations plus cold/revert/forced-revert agree | 5,386.21 |
+| `ci/local.py e2e` | Every phase plus extra passes | 1,013.98 |
+| `ci/local.py conformance fast pr` | Four arms, each 33 units / 311 functions, all same | 105.86 |
+| `ci/local.py conformance fast` | Four arms, each 147 units / 3,451 functions, all same | 476.61 |
+| `ci/local.py conformance standard` | Four arms, each 159 units / 13,166 functions, all same; all 18 mutations plus cold/revert/forced-revert agree | 5,386.21 |
 
 Every arm has zero skipped projects, unstable units, verdict/diagnostic
 differences and infrastructure errors. Recorded rlimit-count drift remains in
@@ -211,10 +211,10 @@ actual cost report SHA256 is
 Normal reproduction runs every registered case:
 
 ```sh
-ci/local.sh proofs
-ci/local.sh refinements
-ci/local.sh gate
-ci/local.sh solver
+ci/local.py proofs
+ci/local.py refinements
+ci/local.py gate
+ci/local.py solver
 ```
 
 Resource refusals, malformed output, changed inventories and narrowed scope

@@ -2,7 +2,7 @@
 # The e2e `output` phase (ADR 0046): `sail verify`'s output against plain
 # stock `cargo verus verify` under the toolchain Sail selects for its Cargo
 # (`RUSTUP_TOOLCHAIN`, ADR 0058), byte for byte, across the edit loop and the
-# flags that change Verus's or Cargo's output. Run by `ci/run.sh e2e output`
+# flags that change Verus's or Cargo's output. Run by `ci/run.py e2e output`
 # inside the CI image, with Sail's Verus selected (SAIL_VERUS_BUILD) and
 # stock `cargo verus` on PATH.
 #
@@ -10,7 +10,7 @@
 #
 # `loop`: combined output, passing proofs, an unchanged re-run, a compile
 # error, partial verification and a seeded-mutation smoke; with `noop`
-# (`ci/run.sh` always passes it), then unchanged-call replay (ADR 0082) and
+# (`ci/run.py` always passes it), then unchanged-call replay (ADR 0082) and
 # every change that must miss it, on the same warm targets. `loader`: a loader
 # variable. `flags`: the
 # setups verified without proof reuse. `extra`: `-- --output-json --time` and
@@ -20,7 +20,7 @@
 # each must be installed. Every cold build verifies vstd (one to two
 # minutes on a two-CPU CI runner), so CI runs `loop`, `loader` and `flags` as
 # separate jobs with two each, run at once; `extra`, which needs six, is
-# local-only (`ci/local.sh e2e extra`).
+# local-only (`ci/local.py e2e extra`).
 set -euo pipefail
 sail="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 part="${2:?usage: ci/test-output.sh SAIL loop [noop]|loader|flags|extra|cargo-range}"

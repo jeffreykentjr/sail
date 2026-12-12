@@ -144,7 +144,7 @@
    its Sail side, Verus run as `sail verify` runs it: Sail's Verus, `sail-z3`
    and the logging flags the managed driver adds
    (`adapter::OBSERVATION_LOG_FLAGS`, one constant for both), with no daemon,
-   then with the cache filling and warm (`ci/run.sh conformance`). The bare
+   then with the cache filling and warm (`ci/run.py conformance`). The bare
    shim stays available as `--sail-arm shim`, test infrastructure for
    telling a logging-flag difference from anything else, like
    `--sail-verus stock` for the fork (ADR 0043). The corpus's fast tier is

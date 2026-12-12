@@ -93,8 +93,8 @@ entry, solver input, runtime pin, comparison or acceptance assertion changes.
 The managed-harness extension at `1655edb5` retains each verification's
 stdout/stderr before writing its completion record, including a background
 stock result whose caller is interrupted by another verification's timeout.
-On 2026-10-17, native c7i.4xlarge in us-east-1 passed `ci/local.sh gate`
-(655 tests, 35 solver tests skipped, 2 doctests) and `ci/local.sh e2e managed`
+On 2026-10-17, native c7i.4xlarge in us-east-1 passed `ci/local.py gate`
+(655 tests, 35 solver tests skipped, 2 doctests) and `ci/local.py e2e managed`
 (43 verification calls and the actual MCP client exposing 15 tools).
 The native log SHA-256 is
 `77cd34398182ee5dc2868974308b4894fa5fd3ac9730e73691594924d38fe016`.

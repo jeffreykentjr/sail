@@ -62,7 +62,7 @@ observed in these examples only. Native output manifest SHA-256:
 
 ## Gates
 
-Two native `ci/local.sh gate` runs passed during preparation. The final run
+Two native `ci/local.py gate` runs passed during preparation. The final run
 included the package-relative-link regression test, fmt, strict Clippy, 1,303
 nextest tests, doctests, rustdoc, layering, dependency policy and generated
 benchmark-page freshness. The documented commands and model-generated artifacts

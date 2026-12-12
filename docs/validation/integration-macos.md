@@ -16,7 +16,7 @@ No model provider was invoked.
 
 | Check | Observed result |
 |---|---|
-| `ci/run.sh host` | Strict workspace/all-target Clippy and 1,018 nextest tests passed; 44 explicit skips; exit zero in 122.008 seconds. |
+| `ci/run.py host` | Strict workspace/all-target Clippy and 1,018 nextest tests passed; 44 explicit skips; exit zero in 122.008 seconds. |
 | Build and stage installed Sail, shim and worker | Passed; Mach-O arm64 binaries and manifest bytes independently matched. |
 | Actual installed native transport matrix | Passed with fresh cache and socket, including holds, refutation, valid/forged traces, stopped/sampled exploration, unsupported input, deadline, cancellation and restored capacity. |
 | Serialized process/shared-service controls | All 11 passed. |

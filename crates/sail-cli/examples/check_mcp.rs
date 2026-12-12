@@ -1,4 +1,4 @@
-//! Drives `sail mcp` through one `verify` tool call (used by `ci/run.sh e2e`).
+//! Drives `sail mcp` through one `verify` tool call (used by `ci/run.py e2e`).
 //!
 //! ```text
 //! check_mcp <sail> <project-dir> <sail.json> <out.json>

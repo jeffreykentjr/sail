@@ -107,7 +107,7 @@ Two constraints shape the harness:
 ## Update 2026-10-08
 
 `bench.yml` is removed: benchmarks are local-only. Reference numbers come
-from `ci/local.sh bench <workload> <tier> <rounds>` on a Linux x86-64 machine
+from `ci/local.py bench <workload> <tier> <rounds>` on a Linux x86-64 machine
 (ADR 0013).
 
 ## Update 2026-10-08: per-tier counters (ADR 0015)

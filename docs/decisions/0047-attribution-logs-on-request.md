@@ -184,7 +184,7 @@ before proposing the change to the owner.
 
 On this Mac (Apple silicon, shared with other lanes, load average 47–92 at
 the time) no timing was meaningful; macOS was checked for correctness only
-(`ci/run.sh host`).
+(`ci/run.py host`).
 
 ## Consequences
 

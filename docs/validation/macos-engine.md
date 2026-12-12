@@ -54,7 +54,7 @@ All logs: `r3-evidence.tgz` `5166d8ea…6568`.
 | Runtime | `cargo xtask build-verus-engine`, pinned in `engine/verus/artifact-macos.json`: variant `7d829946231d6413a398f6e4160cdfe951261dad-7faa35e5238b9bfc`, manifest sha256 `4392062ae1674fb473818d3bb730b4a2d2dba831dd2e9dddf98c5c57a8ed91fe`, archive sha256 `9f9381d53e1478aaae589d7d00399d01f5fee4e56daf81d9e4cde03e5dda69c2` (fork prerelease `engine-runtime-64baccbb-macos`; the anonymous download matches), Verus Rust toolchain 1.99.1 without `rust-src`, no Verus features; stock Verus `0.2026.10.18.7d82994` (arm64-macos) and its Z3 4.16.0 |
 | Build roots | `RUSTUP_HOME`, `CARGO_HOME` and `SAIL_CACHE_DIR` under `/tmp/sail-engine-64baccbb`. vstd.vir names the standard library only by `/rustc/58cf8f9c…` (10,215 spans, 0 under `rustlib/src/rust`). A strings scan of every archive file found no `/Users/` or `/home/` path, IP address, account id or host name (one false positive: `Z3 4.16.0.0` in the pinned Z3) |
 | Environment | EC2 mac-m4.metal, Apple M4 (10 cores, 24 GiB), macOS 27.0 (26A428), us-east-1d, a fresh instance |
-| Scope | As for `9c0ca7e7` below: build with vstd verification; `test-engine.py`; `test-cancel.py`; the fork's library tests and every `sail_vi*` test plus `basic` on a fresh clone; `scripts/verus-determinism.py --runs 3` over 320 fast-tier inputs; `ci/run.sh conformance fast pr` on the runtime fetched from the release; `cargo verus new` |
+| Scope | As for `9c0ca7e7` below: build with vstd verification; `test-engine.py`; `test-cancel.py`; the fork's library tests and every `sail_vi*` test plus `basic` on a fresh clone; `scripts/verus-determinism.py --runs 3` over 320 fast-tier inputs; `ci/run.py conformance fast pr` on the runtime fetched from the release; `cargo verus new` |
 | Limits | Correctness only, one run of each (determinism: 3); no performance measurement |
 
 ### Results (`64baccbb`)
@@ -81,7 +81,7 @@ All logs: `mac64-evidence.tgz` `c6b3839c…18de`.
 | Runtime | `cargo xtask build-verus-engine`, pinned in `engine/verus/artifact-macos.json`: variant `7d829946231d6413a398f6e4160cdfe951261dad-8f917633f244b095`, manifest sha256 `5a6114d3cbf0028e42cb182e0810b6a07ccbd10076b09be3b5b63c0e05016758`, archive sha256 `3b771f41a602de8c0d1f31c622e8bf507320c6c9343f5c0e097328361a44ff4b` (fork prerelease `engine-runtime-9c0ca7e7-macos`; the anonymous download matches), Verus Rust toolchain 1.99.1 without `rust-src` ([VI-0031](../verus-issues/VI-0031-rust-src-std-paths.md)), no Verus features; stock Verus `0.2026.10.18.7d82994` (arm64-macos) and its Z3 4.16.0 |
 | Build roots | `RUSTUP_HOME`, `CARGO_HOME` and `SAIL_CACHE_DIR` under `/tmp/sail-engine-9c0ca7e7`, so no home-directory path is compiled into the runtime (panic locations and vstd spans name the build roots). vstd.vir names the standard library only by `/rustc/58cf8f9c…` (10,215 spans, as in the release's vstd.vir). A strings scan of every archive file found no `/Users/` or `/home/` path, IP address, account id or host name (one false positive: `Z3 4.16.0.0` in the pinned Z3) |
 | Environment | EC2 mac-m4.metal, Apple M4 (10 cores, 24 GiB), macOS 27.0 (26A428), us-east-1d, a fresh instance with rustup, Homebrew Python 3.12 and this checkout added |
-| Scope | Engine build with vstd verification; `test-engine.py` (11 fixtures, three arms); `test-cancel.py`; the fork's `rust_verify`, `vir` and `air` library tests and every `sail_vi*` test plus `basic`, on a fresh clone of the fork commit; `scripts/verus-determinism.py --runs 3` over the fast tier's direct inputs; `ci/run.sh conformance fast pr` with `SAIL_ENGINE_BUILD` set to the runtime fetched from the release (`ci/engine-artifact.py fetch`); `cargo verus new` with the runtime |
+| Scope | Engine build with vstd verification; `test-engine.py` (11 fixtures, three arms); `test-cancel.py`; the fork's `rust_verify`, `vir` and `air` library tests and every `sail_vi*` test plus `basic`, on a fresh clone of the fork commit; `scripts/verus-determinism.py --runs 3` over the fast tier's direct inputs; `ci/run.py conformance fast pr` with `SAIL_ENGINE_BUILD` set to the runtime fetched from the release (`ci/engine-artifact.py fetch`); `cargo verus new` with the runtime |
 | Limits | Correctness only, one run of each (determinism: 3); no performance measurement. The fast PR subset (33 guide units) for the conformance arms |
 
 ### Results (`9c0ca7e7`)
@@ -109,7 +109,7 @@ fork `73dea021`:
 | Source | Sail `chore/repin-73dea021` (lane L43), 2026-10-15; fork commit `73dea02112d730e7ab52f58158012d440fb89512` on upstream `426d8b0` |
 | Runtime | `cargo xtask build-verus-engine` (writes Verus's toolchain manifest, VI-0018), pinned in `engine/verus/artifact-macos.json` (archive sha256 `0819e62f…1fb0`, fork prerelease `engine-runtime-73dea021-macos`), variant `426d8b01e7ffb910a36c15e1f870ff985bb61eef-c1eeaec18522f7e7`, manifest sha256 `a42a7d1914332d3e3c10f53c8fab40eb6f4da39093b71c8f39d999eaf3d0b5c8`, version `0.2026.10.15.73dea02`, Verus Rust toolchain 1.98.1, no Verus features; stock Verus `0.2026.10.04.426d8b0` (arm64-macos) and its Z3 4.16.0 |
 | Environment | Developer Mac, Apple M3, macOS 26.5, shared with other lanes (load average about 10–23) |
-| Scope | Engine build with vstd verification; `test-engine.py` (11 fixtures); `test-cancel.py`; `ci/run.sh conformance fast pr` on the host with `SAIL_ENGINE_BUILD` and `SAIL_VERUS_BUILD` set to the build (pass-through, cache fill and warm, engine arm); `cargo verus new` with the runtime |
+| Scope | Engine build with vstd verification; `test-engine.py` (11 fixtures); `test-cancel.py`; `ci/run.py conformance fast pr` on the host with `SAIL_ENGINE_BUILD` and `SAIL_VERUS_BUILD` set to the build (pass-through, cache fill and warm, engine arm); `cargo verus new` with the runtime |
 | Limits | Correctness only, one run of each; no performance measurement. The fast PR subset (33 guide units) for the engine arm; the full fast tier pass-through is in the [fork-default record](fork-default.md) |
 
 ## Results
@@ -138,7 +138,7 @@ archive digest and every runtime file checked):
 | Status | **Pass** |
 | Source | Sail `main` `9339deb`, 2026-10-14 (lane L39); runtime `13a1176c` (manifest `c95d5f9a686d…`) |
 | Environment | EC2 mac-m4.metal, Apple M4 (4 performance and 6 efficiency cores, 24 GiB), macOS 27.0 (26A428), us-east-1b, a fresh instance with only rustup, the stock Verus release and this checkout added; load average 4–7 during the checks (the checks' own work; about 1.5 from macOS services when idle) |
-| Scope | Engine source build with vstd verification; `test-engine.py`; `test-cancel.py`; `ci/run.sh conformance fast pr` with `SAIL_ENGINE_BUILD` set to the fetched pinned runtime. One run of each, correctness only |
+| Scope | Engine source build with vstd verification; `test-engine.py`; `test-cancel.py`; `ci/run.py conformance fast pr` with `SAIL_ENGINE_BUILD` set to the fetched pinned runtime. One run of each, correctness only |
 
 | Check | Result |
 |---|---|

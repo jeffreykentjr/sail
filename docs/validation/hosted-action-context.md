@@ -23,7 +23,7 @@ metadata stays explicitly unavailable and cannot authorize proof reuse.
 Both hosted arms upload their own context record, including on check failure.
 
 Native checks ran on c7i.4xlarge, us-west-2, Linux x86-64. The full local
-`ci/local.sh gate` passes, including all 1,393 workspace tests, clippy, docs,
+`ci/local.py gate` passes, including all 1,393 workspace tests, clippy, docs,
 layering and dependency policy. Book source/build/link checks pass. The
 wrapper's final optional bytecode-file write fails on a root-owned generated
 cache directory; this is a setup failure after those completed checks, not a

@@ -12,10 +12,10 @@ shadow lowerer.
 The complete native commands passed:
 
 ```sh
-ci/local.sh gate
-ci/local.sh solver
-ci/local.sh e2e
-ci/local.sh conformance fast pr
+ci/local.py gate
+ci/local.py solver
+ci/local.py e2e
+ci/local.py conformance fast pr
 ```
 
 The solver lane passed every selected real-solver test. The full E2E lane

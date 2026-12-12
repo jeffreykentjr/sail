@@ -83,7 +83,7 @@ with the direct one, so every compared harness below is also an argv check.
 
 ## Fast tier, three rounds
 
-`ci/run.sh conformance kani fast` (`SAIL_KANI_JOBS=8`, default three rounds):
+`ci/run.py conformance kani fast` (`SAIL_KANI_JOBS=8`, default three rounds):
 each harness runs stock Kani twice and Sail once per round.
 
 | Project | Harnesses | Verdicts (all rounds) | Sail claims | Checks compared | CI args (both arms) |
@@ -155,7 +155,7 @@ multiset.
   bundle became the runtime: it copies Sail's runtime from the pre-fork name
   `kani/original-0.68.0-linux-x86_64` (and its stage from
   `kani/stage-0.68.0-linux-x86_64`), which `sail engine install` no longer
-  creates. `ci/run.sh conformance kani fast` therefore ends with
+  creates. `ci/run.py conformance kani fast` therefore ends with
   `error[SAIL6321]: cp -a …/kani/original-0.68.0-linux-x86_64 failed` after
   the run passes. Its direct side now copies the stock oracle stage. The
   fault arm was not changed here.
@@ -164,7 +164,7 @@ multiset.
 
 - Kani's default unwind applies wherever the corpus sets no
   `default_unwind`; only arrayvec (6) and lading (12) set one, as before.
-- Secondary Kani pins and the `ci/local.sh` container path were not run.
+- Secondary Kani pins and the `ci/local.py` container path were not run.
 - Generated harnesses (`autoharness`), concrete playback and every Kani
   option not listed above remain refused.
 
@@ -207,5 +207,5 @@ core 1, platform 1 and the Firecracker groups. Host time about 3 h 50 min.
   stopped for the six-group rerun.
 - 2026-11-28, platform 1: `address_inverse_pair_test` `unstable` on the
   same minute-format time; rejudged 6 of 6 `same`.
-- 2026-11-28, fast 5: 234 of 234 `same`. `ci/run.sh conformance kani fast`
+- 2026-11-28, fast 5: 234 of 234 `same`. `ci/run.py conformance kani fast`
   then failed in the fault arm (`error[SAIL6321]: cp -a …`), see above.

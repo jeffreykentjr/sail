@@ -41,12 +41,12 @@ source and validated runtime/image checks before and after every stage.
 
 | Gate | Actual result at `7c1bb7c5` |
 |---|---|
-| `ci/local.sh gate` | PASS: 76 source-checker tests; 1,239 workspace tests, 54 skipped; fmt, strict Clippy, doctests, rustdoc, layering, deny and generated benchmark check; 218.76 s |
-| `ci/local.sh solver` | PASS: all 51 pinned-Z3 tests; 19.05 s |
-| `ci/local.sh e2e` | PASS: full normal phases, including local extra and real MCP/repair checks; 1,049.40 s |
-| `ci/local.sh conformance fast` | PASS: four arms, each 147 same/147 units and 3,451 functions; 146 engine-focused units; 514.35 s |
-| `ci/local.sh conformance standard` | PASS: four arms, each 159 same/159 units and 13,166 functions; 158 engine-focused units; normal 18 mutants plus cold/revert/revert-forced controls, all 21 rows match |
-| Native arm64 Mac `ci/run.sh host` | PASS: strict Clippy across all targets, 1,228 tests, 54 skipped; 271.59 s |
+| `ci/local.py gate` | PASS: 76 source-checker tests; 1,239 workspace tests, 54 skipped; fmt, strict Clippy, doctests, rustdoc, layering, deny and generated benchmark check; 218.76 s |
+| `ci/local.py solver` | PASS: all 51 pinned-Z3 tests; 19.05 s |
+| `ci/local.py e2e` | PASS: full normal phases, including local extra and real MCP/repair checks; 1,049.40 s |
+| `ci/local.py conformance fast` | PASS: four arms, each 147 same/147 units and 3,451 functions; 146 engine-focused units; 514.35 s |
+| `ci/local.py conformance standard` | PASS: four arms, each 159 same/159 units and 13,166 functions; 158 engine-focused units; normal 18 mutants plus cold/revert/revert-forced controls, all 21 rows match |
+| Native arm64 Mac `ci/run.py host` | PASS: strict Clippy across all targets, 1,228 tests, 54 skipped; 271.59 s |
 
 All corpus arms report zero unstable, different, infrastructure-error or
 skipped-project results. Fast and standard each report resource

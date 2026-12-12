@@ -79,10 +79,10 @@ The sequential normal commands pass on native x86-64 Linux, c7i.4xlarge,
 
 | Command | Actual result |
 |---|---|
-| `ci/local.sh gate` | Complete gate passes, including strict Clippy, 1,209 tests passed and 54 skipped, doctests, rustdoc, layering and dependency checks; all 23 sync controls pass natively |
-| `ci/local.sh solver` | 51 pinned-Z3 tests pass |
-| `ci/local.sh e2e` | Full unchanged end-to-end gate, including local extra cases, passes |
-| `ci/local.sh conformance fast pr` | Pass-through, cache-fill, cache-warm and engine each report 33/33 same, 311 functions, zero unstable/different/infra; engine has 32 focused units |
+| `ci/local.py gate` | Complete gate passes, including strict Clippy, 1,209 tests passed and 54 skipped, doctests, rustdoc, layering and dependency checks; all 23 sync controls pass natively |
+| `ci/local.py solver` | 51 pinned-Z3 tests pass |
+| `ci/local.py e2e` | Full unchanged end-to-end gate, including local extra cases, passes |
+| `ci/local.py conformance fast pr` | Pass-through, cache-fill, cache-warm and engine each report 33/33 same, 311 functions, zero unstable/different/infra; engine has 32 focused units |
 
 Every source/index/HEAD/mode check before and after each command and at closure
 passes. The archive retains canonical Git bundles, exact input inventories,
@@ -108,7 +108,7 @@ CI and merge review remain separate gates.
 
 ## Mac host qualification at `d8c2cd21`
 
-The unchanged `ci/run.sh host` passes on native arm64 macOS with
+The unchanged `ci/run.py host` passes on native arm64 macOS with
 Rust 1.99.0: full workspace Clippy across all targets, then 1,214 nonignored
 tests passed and 54 skipped. The total elapsed time is 251.298 seconds;
 nextest reports 138.996 seconds. This host command does not run doctests.

@@ -26,7 +26,7 @@ Qualification uses native x86-64 Linux on c7i.4xlarge in us-east-1, the current
 `0.2026.10.18.7d82994` with its Rust 1.99.1. Each refinement call retains the
 full function/VC inventory, default 120-second/one-thread settings and
 `--no-cheating`, with final source/runtime/archive/Rust guards. The native gate
-uses actual `ci/local.sh`, its checkout-specific target volume and no global
+uses actual `ci/local.py`, its checkout-specific target volume and no global
 `CARGO_TARGET_DIR`. Core image ID starts `5a6b6db857d0`; MCP starts
 `9dd02bdf2422`, with the complete core layer prefix preserved.
 
@@ -47,7 +47,7 @@ are not retained after the normal E2E container exits; its complete log remains.
 | 2026-10-27 | `16afedff` | First whole discovery | E0433 for missing cache_bucket/cache_counted/cache_slots imports in relocated witnesses; zero verified VCs and zero credit; later roots and original final runtime guard unrun. Raw commands/compiled files remain; a separate final source audit supplies no runtime credit |
 | 2026-10-27 | `978096fe` | Corrected whole discovery | Import-only correction; all three complete roots pass with actual query 282/464, inputs 54/91 and authority 174/303 inventories; all prior main and retained cache functions remain; final identities pass |
 | 2026-10-27 | `c0957b92` | First native aggregate | Workspace/solver/models pass. Nondefault contract evidence path beneath the checkout triggers the fixture's correct SAIL3140 Cargo-configuration refusal; full E2E fails and PR conformance is unrun. This aggregate remains incomplete |
-| 2026-10-27 | `c0957b92` | Normal-path continuation | Only unfinished full E2E and PR conformance run, both pass; normal `ci/local.sh` temporary contract path restored. Earlier completed gates are reused by exact source and target identity; the first aggregate is not renamed PASS |
+| 2026-10-27 | `c0957b92` | Normal-path continuation | Only unfinished full E2E and PR conformance run, both pass; normal `ci/local.py` temporary contract path restored. Earlier completed gates are reused by exact source and target identity; the first aggregate is not renamed PASS |
 
 The inventory lock retains the former query function/count set as required
 minima, then records the actually observed complete enlarged root. No count is
