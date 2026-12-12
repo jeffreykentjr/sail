@@ -15,5 +15,4 @@ scripts/perf-agents.sh
 scripts/perf-loops.sh
 scripts/perf-real.sh
 scripts/reader-gate.sh
-scripts/release-smoke.sh
 scripts/release.sh

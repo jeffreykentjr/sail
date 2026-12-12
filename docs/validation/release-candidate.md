@@ -74,7 +74,7 @@ the Mac (clippy clean, 1740 tests, none failed) and
 
 - Both staged trees pass the stage self-check: `sail --version` and `sail mcp`
   report `0.4.1`, and `sail engine status` selects the bundled engine.
-- `scripts/release-smoke.sh` passes on both: Linux in a fresh Ubuntu 24.04
+- `scripts/release-smoke.py` passes on both: Linux in a fresh Ubuntu 24.04
   container and macOS in a fresh directory, each with only rustup, `1.99.1`
   and `rust-src` and no `cargo-verus`. Both serve the shipped vstd proof on
   the first verify and accept `repair-check` through the bundled engine.
@@ -116,7 +116,7 @@ version PR (#862), `ci/local.py gate` passed on a native host and
 
 - Both staged trees pass the stage self-check: `sail --version` and `sail mcp`
   report `0.4.0`, and `sail engine status` selects the bundled engine.
-- `scripts/release-smoke.sh` passes on both, with only rustup, `1.99.1` and
+- `scripts/release-smoke.py` passes on both, with only rustup, `1.99.1` and
   `rust-src` available and no `cargo-verus`.
 - `sail engine install --backend kani` authenticates `sail-kani-0.68.0-2`
   (Linux) and `sail-kani-0.68.0-4` (macOS).
@@ -158,7 +158,7 @@ assembled the four assets on the Mac, and `THIRD-PARTY-NOTICES` was current.
 | `sail-0.3.1-x86_64-unknown-linux-gnu.tar.gz` | `ab1fbb2dde49681bb8ecfd24f2f4f62e03df68567712ab893f0445fb61f18128` |
 | `sail-0.3.1-aarch64-apple-darwin.tar.gz` | `fbc2a8e3ab17d9197f2c23a2acf9f2c85e280433591f6cb09a9802fd18ad5fa5` |
 
-- `scripts/release-smoke.sh` passes on both archives: Linux on a fresh
+- `scripts/release-smoke.py` passes on both archives: Linux on a fresh
   release-smoke host with only rustup, `1.99.1` and `rust-src`; macOS in a
   fresh directory with only that toolchain on `PATH` and no `cargo-verus`.
   Both select the bundled runtime, verify the new and edited project and
@@ -196,7 +196,7 @@ toolchain had extra components; the factory refused it as designed.
 | `sail-0.3.0-x86_64-unknown-linux-gnu.tar.gz` | `257fc181b118950292e0c7fcc23e61d0531dce9c95191ab50f695e595e7d251a` |
 | `sail-0.3.0-aarch64-apple-darwin.tar.gz` | `cac2ba73defbb6ca46c68efbc09e84725a467ecf1993d8e8cbf7edb47aaaf51f` |
 
-- `scripts/release-smoke.sh` passes on both archives: Linux on a fresh
+- `scripts/release-smoke.py` passes on both archives: Linux on a fresh
   release-lane host with only rustup, `1.99.1` and `rust-src`; macOS in a fresh
   directory with only that toolchain on `PATH` and no `cargo-verus`.
 - [Attestation run 44551940890](https://github.com/Chelis-Lang/sail/actions/runs/44551940890)
@@ -227,7 +227,7 @@ and the separate native published-consumer results.
 
 The 0.1.0 archives were rebuilt from `b56889f1` with the rc.7 procedure,
 then attested (workflow run 40796280564) and verified before the release was
-published. Both platforms passed `release-smoke.sh` and the install walkthrough.
+published. Both platforms passed `release-smoke.py` and the install walkthrough.
 The Linux walkthrough ran under umask 002 and served the shipped vstd proof on
 the first verify (10.9 s, against 29.5 s for rc.7 with #591).
 
@@ -271,7 +271,7 @@ Linux gates ran on native EC2 c7i.8xlarge, us-east-1, one lane per row
 | `scripts/verus-determinism.py --runs 3` | Pass: `320 of 320 deterministic over 3 runs` (fast tier direct inputs) |
 | `ci/run.py host` on macOS | Pass: clippy clean; `1198 tests run: 1198 passed, 54 skipped` |
 | Release build and packaging | Pass on both platforms: `THIRD-PARTY-NOTICES is current`; self-check selected the bundled engine; proof record and verify passed; `sail --version` prints `sail 0.1.0-rc.7` |
-| `scripts/release-smoke.sh` on each archive | Pass on both: bundled runtime selected, release proof served, edited verification, repair accepted through the bundled engine |
+| `scripts/release-smoke.py` on each archive | Pass on both: bundled runtime selected, release proof served, edited verification, repair accepted through the bundled engine |
 | Install and README walkthrough | Pass on both with empty Rust homes and `install.py --version 0.1.0-rc.7 --install-toolchain`: attestation verified, `sail new`, first verify, edit, revert and two unchanged runs. Linux under umask `002` refused the shipped proof (#591, below). MCP `tools/list` reports 18 tools and version `0.1.0-rc.7`, checked with direct JSON-RPC (the real Claude Code client listed 18 tools in the e2e gate) |
 
 Deep-tier mutation cohorts, one round each (Comparisons, Same, Unstable,
@@ -294,7 +294,7 @@ daemon per round. These speedups come from a host that ran only the deep tier.
   they were 0775 against the indexed 0755, so the shipped vstd proof was
   refused with a `SAIL3138` note that blamed the toolchain or Verus, and the
   first Linux verify took 29.5 s instead of serving the proof. Verdicts were
-  correct. macOS (umask 022), `release-smoke.sh` and plain `tar` extraction
+  correct. macOS (umask 022), `release-smoke.py` and plain `tar` extraction
   were unaffected. Fixed on main by #593 (`f7970dea`), after the candidate
   commit; the archives do not contain the installer.
 - macOS Vest revert outliers: two of six performance rounds missed the fast
