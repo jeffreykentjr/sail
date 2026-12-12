@@ -154,7 +154,7 @@ start_daemon() {
   ./target/release/sail serve --socket "$sock" --cache "$cache" --idle-timeout 0 &
   daemon=$!
   trap 'kill "$daemon" 2>/dev/null || true' EXIT
-  bash "$PWD/ci/wait-daemon.sh" "$sock" "$daemon"
+  python3 "$PWD/ci/wait-daemon.py" "$sock" "$daemon"
 }
 
 case "$step" in
@@ -189,7 +189,13 @@ case "$step" in
   gate)
     python3 scripts/crate-resources.py check
     python3 scripts/test-publish-crates.py
-    bash ci/test-completion.sh
+    python3 ci/test-completion.py
+    python3 ci/test-image-tag.py
+    python3 ci/test-wait-daemon.py
+    python3 ci/test-pin-action-rustup.py
+    python3 ci/test-github-action-archive.py
+    python3 ci/test-smoke-dive-image.py
+    python3 scripts/test-check-workflows.py
     python3 -I tools/test_ai_markers.py
     python3 -I tools/check_shell.py
     bash scripts/test-runtime-scan.sh

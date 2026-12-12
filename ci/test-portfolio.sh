@@ -20,7 +20,7 @@ export VERUS_Z3_PATH="$SAIL_TEST_Z3"
 "$sail_portfolio_root/target/release/sail" serve --socket "$SAIL_DAEMON_SOCKET" \
   --cache "$SAIL_CACHE_DIR" --idle-timeout 0 >"$sail_portfolio_work/daemon.log" 2>&1 &
 sail_portfolio_daemon=$!
-bash "$sail_portfolio_root/ci/wait-daemon.sh" "$SAIL_DAEMON_SOCKET" "$sail_portfolio_daemon" || {
+python3 "$sail_portfolio_root/ci/wait-daemon.py" "$SAIL_DAEMON_SOCKET" "$sail_portfolio_daemon" || {
   cat "$sail_portfolio_work/daemon.log" >&2
   exit 1
 }

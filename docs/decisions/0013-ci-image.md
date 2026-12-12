@@ -31,7 +31,7 @@ sound and complete for all critical functionality.
   - OpenSSL, cmake, ninja and GNU time.
 
   It sets `SAIL_VERUS_HOME` and `SAIL_TEST_Z3`.
-- **Tagging.** The tag is a hash of every input (`ci/image-tag.sh`). The
+- **Tagging.** The tag is a hash of every input (`ci/image-tag.py`). The
   reusable workflow `image.yml` builds and pushes the image to GHCR only when
   that tag is missing.
 - **`ci/run.sh` is the single definition of every CI step:**
@@ -129,7 +129,7 @@ removed, deduplicated, rewritten or shared through new hard links.
 
 The image workflow publishes both content-tagged targets; managed e2e uses
 `mcp`, while all other required jobs use `core`. The existing default image
-tag remains the complete target; `ci/image-tag.sh core` adds `-core` to that
+tag remains the complete target; `ci/image-tag.py core` adds `-core` to that
 tag. Local `ci/local.sh e2e managed` and full `e2e` select `mcp`, with every
 other phase selecting `core`. The real client smoke check stays mandatory,
 and missing its executable still fails. Protected checks, seven e2e phases,

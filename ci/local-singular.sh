@@ -12,8 +12,8 @@ if [ "${CI:-}" = true ]; then
   echo "Singular validation is local-only (ADR 0013)" >&2
   exit 2
 fi
-base="sail-ci:$(ci/image-tag.sh)"
-image="sail-singular:$(ci/image-tag.sh)"
+base="sail-ci:$(python3 ci/image-tag.py)"
+image="sail-singular:$(python3 ci/image-tag.py)"
 if ! docker image inspect "$base" >/dev/null 2>&1; then
   docker buildx build --platform linux/amd64 -f ci/Dockerfile -t "$base" --load .
 fi

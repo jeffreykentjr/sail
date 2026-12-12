@@ -30,8 +30,8 @@ with open(os.environ['SAIL_LOCAL_TARGET_TEST_LOG'], 'a') as out:
                 for name in ("local.sh", "local-singular.sh", "target-volume.sh"):
                     shutil.copy2(ROOT / "ci" / name, checkout / "ci" / name)
                     os.utime(checkout / "ci" / name, (1_600_000_000, 1_600_000_000))
-                tag = checkout / "ci/image-tag.sh"
-                tag.write_text("#!/usr/bin/env bash\necho fixture-image\n")
+                tag = checkout / "ci/image-tag.py"
+                tag.write_text("print('fixture-image')\n")
                 tag.chmod(0o755)
             alias = base / "alias"
             alias.symlink_to(checkouts[0], target_is_directory=True)

@@ -25,7 +25,7 @@ sail_image_target=core
 if [ "${1:-}" = e2e ]; then
   case "${2:-full}" in full|managed) sail_image_target=mcp ;; esac
 fi
-image="sail-ci:$(ci/image-tag.sh "$sail_image_target")"
+image="sail-ci:$(python3 ci/image-tag.py "$sail_image_target")"
 if ! docker image inspect "$image" >/dev/null 2>&1; then
   docker buildx build --platform linux/amd64 -f ci/Dockerfile \
     --target "$sail_image_target" -t "$image" --load .
