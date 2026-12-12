@@ -135,16 +135,16 @@ their own branches, never in sibling checkouts beside the repository. The lead
 reviews and merges.
 
 **Native Linux hosts.** Linux validation, gates and all performance work run
-on native x86-64 EC2 hosts (ADR 0038). Use `scripts/perf-host.sh up LANE`,
+on native x86-64 EC2 hosts (ADR 0038). Use `scripts/perf-host.py up LANE`,
 `sync`, `run` and `down`, one host per lane so builds and benchmarks never
 contend. `ci/local.py` builds the CI image natively there. Hosts are tagged
 `Project=sail`, terminate themselves after `SAIL_PERF_TTL_MIN` minutes, and
-are torn down after use; `scripts/perf-host.sh list` must be empty at the end of a session.
+are torn down after use; `scripts/perf-host.py list` must be empty at the end of a session.
 `scripts/perf-fleet.py` runs fleets of such lanes with detached, resumable
 jobs (ADR 0191); `perf-fleet.py down FLEET` tears a fleet down.
 The local emulated container is for quick correctness checks only; never
 measure performance under emulation. Clean macOS numbers come from an EC2 Mac
-host (`scripts/perf-host-mac.sh`), which needs the owner's approval: Apple's
+host (`scripts/perf-host-mac.py`), which needs the owner's approval: Apple's
 licence bills a Mac dedicated host for at least 24 hours, so `up` schedules
 its release on the AWS side and `down` terminates the instance at once.
 
@@ -323,7 +323,7 @@ is local-only, and `ci/run.py` refuses to run it in CI (ADR 0013):
   required CI job. `SAIL_VERUS_SOURCE_BUILD` explicitly selects a validated
   source variant; binary releases do not support Singular.
 - *Benchmarks (native host):* `ci/local.py bench cold|warm|edit TIER ROUNDS`, or
-  `sail-bench`, on a `scripts/perf-host.sh` host. Never part of the gate.
+  `sail-bench`, on a `scripts/perf-host.py` host. Never part of the gate.
   Record the instance type and region with every result. A benchmark records
   every sample, including protocol refusals, and continues; gates are judged
   when the report is generated and a refused sample counts as a failure,

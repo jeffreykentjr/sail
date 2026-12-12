@@ -8,7 +8,7 @@
 Kani work is memory-bound throughput with a small amount of timed A/B
 (`docs/design/kani-phase.md` §7, ADR 0180). Harnesses reach about 10 GB, history
 replays and corpus runs need several hosts at once, and a release claim needs
-quiet timing hosts. `scripts/perf-host.sh` (ADR 0038) gives one tagged lane with
+quiet timing hosts. `scripts/perf-host.py` (ADR 0038) gives one tagged lane with
 TTL self-termination and verified teardown, but its `run` is a blocking ssh, it
 has no per-job isolation and it runs one host at a time.
 
@@ -26,9 +26,9 @@ covers EC2, EventBridge Scheduler, STS, SSM, pricing and `sail-*` IAM roles.
 
 ## Decision
 
-Add `scripts/perf-fleet.py` beside `perf-host.sh`. Fleet lanes are ordinary
-`perf-host.sh` lanes named `FLEET-1..FLEET-N`, so every lane keeps the same
-tags, recorded region, TTL watchdog and verified `down`. `perf-host.sh` keeps
+Add `scripts/perf-fleet.py` beside `perf-host.py`. Fleet lanes are ordinary
+`perf-host.py` lanes named `FLEET-1..FLEET-N`, so every lane keeps the same
+tags, recorded region, TTL watchdog and verified `down`. `perf-host.py` keeps
 its interface and gains three opt-ins: `SAIL_PERF_MARKET=spot` (a one-time
 spot request that terminates on interruption), `SAIL_PERF_SSH_CONFIG` (for
 example `/dev/null`, so no PATH wrapper is needed) and `time` and `numactl`
@@ -54,7 +54,7 @@ in the host image. `down` also removes the lane's helper directory.
   servicequotas permission the quota is unknown: the check uses
   `--vcpu-limit` or `SAIL_FLEET_VCPU_LIMIT` when given, otherwise it warns
   and proceeds, and a launch refused for `VcpuLimitExceeded` still cleans up
-  through `perf-host.sh`.
+  through `perf-host.py`.
 - **Resumable runs.** `run FLEET JOBS.jsonl --results DIR` takes items
   `{"id", "cmd"}`. An item's result key is its id plus a digest of its
   command, so an edited command never reuses a result. Items are sharded

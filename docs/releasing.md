@@ -444,7 +444,7 @@ and then compares file stats (ADR 0043).
 ## Procedure
 
 Prerequisites: an Apple-silicon Mac with this repository, `gh` signed in with
-access to `jeffreykentjr/sail`, AWS credentials for `scripts/perf-host.sh`,
+access to `jeffreykentjr/sail`, AWS credentials for `scripts/perf-host.py`,
 `rustup`, and the pinned stock Verus (`cargo xtask fetch-verus`, for
 qualifying the macOS runtime against it).
 
@@ -572,7 +572,7 @@ qualifying the macOS runtime against it).
    Every archive carries the runtime; there is no engine-less archive, since
    Sail runs no other Verus.
 5. Smoke-test each archive on a machine with only the user prerequisites
-   (Linux: a fresh `scripts/perf-host.sh` host; macOS: a fresh directory),
+   (Linux: a fresh `scripts/perf-host.py` host; macOS: a fresh directory),
    with no `cargo-verus` on `PATH`:
 
    ```sh
@@ -643,7 +643,7 @@ Verus toolchain must not have `rust-src`
 the absolute paths of their dependency sources (panic locations) and vstd.vir
 those of vstd's, so set `RUSTUP_HOME`, `CARGO_HOME` and `SAIL_CACHE_DIR` to
 directories outside the home directory (for example under `/tmp`) and scan
-the unpacked archive with `scripts/scan-host-paths.sh DIR [TOKEN...]` before
+the unpacked archive with `scripts/scan-host-paths.py DIR [TOKEN...]` before
 publishing it. The scan searches the complete bytes of every file for
 `/Users/`, `/home/` and each token, exits 1 on a hit and 2 when any file
 cannot be enumerated or read; only exit 0 clears the archive.

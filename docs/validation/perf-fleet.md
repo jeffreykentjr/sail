@@ -11,8 +11,8 @@ out-of-memory kill as `oom` and timeouts as `timeout`, never `ok`.
 
 | | |
 |---|---|
-| Hosts | `kani-fleet-1..3`, `c7i.2xlarge` (8 vCPU, no swap), spot, us-east-2a, Ubuntu 24.04 from `perf-host.sh`, systemd cgroup v2, 2026-11-28 10:52–11:22 UTC, 3 × 0.5 host-hours |
-| Tooling | `scripts/perf-fleet.py` sha256 `e1d06e81…5461c`, `scripts/perf-host.sh` sha256 `40109f1d…71d6e`, unchanged from the first gate run to the last |
+| Hosts | `kani-fleet-1..3`, `c7i.2xlarge` (8 vCPU, no swap), spot, us-east-2a, Ubuntu 24.04 from `perf-host.py`, systemd cgroup v2, 2026-11-28 10:52–11:22 UTC, 3 × 0.5 host-hours |
+| Tooling | `scripts/perf-fleet.py` sha256 `e1d06e81…5461c`, `scripts/perf-host.py` sha256 `40109f1d…71d6e`, unchanged from the first gate run to the last |
 | Workload | serde-rs/json, the 60 first-parent commits of `master` from `2a5b8531` (2025-08-18) to `f51fa15a` (2026-11-15). The bare clone was shipped once to all three lanes and verified on each by sha256 (`1e039e99…b9efed`, 22 files) |
 | Toolchain | Rust 1.99.0 via rustup, installed by each lane's `--setup` |
 
@@ -120,7 +120,7 @@ phase and all 33 comparisons in each Verus fast PR arm. Archive SHA-256
 ## Teardown
 
 `perf-fleet.py down kani-fleet` reported `kani-fleet-1`, `-2` and `-3` down
-and `fleet kani-fleet down: 3 lane(s), none listed`. `perf-host.sh list`
+and `fleet kani-fleet down: 3 lane(s), none listed`. `perf-host.py list`
 afterwards showed no `kani-fleet` lane, and no `kani-fleet` state remained
 under `~/.sail-perf`.
 

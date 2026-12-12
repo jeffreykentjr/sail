@@ -99,7 +99,7 @@ else:
     print("unexpected fake aws call: %s" % args, file=sys.stderr); sys.exit(99)
 '''
 
-# A fake perf-host.sh: `up` honours SAIL_PERF_MARKET and can refuse spot.
+# A fake perf-host.py: `up` honours SAIL_PERF_MARKET and can refuse spot.
 FAKE_PERF_HOST = r'''#!/bin/bash
 sub=$1; lane=$2; dir=$SAIL_PERF_STATE_DIR
 case "$sub" in
@@ -126,14 +126,14 @@ class Fleet:
         for name in ("hosts", "dead", "dead-ids"):
             (self.root / name).mkdir()
         tools = {"ssh": FAKE_SSH, "systemd-run": FAKE_SYSTEMD_RUN, "systemctl": FAKE_SYSTEMCTL,
-                 "aws": FAKE_AWS, "sudo": '#!/bin/sh\nexec "$@"\n', "perf-host.sh": FAKE_PERF_HOST,
+                 "aws": FAKE_AWS, "sudo": '#!/bin/sh\nexec "$@"\n', "perf-host.py": FAKE_PERF_HOST,
                  "shutdown": '#!/bin/sh\necho "$@" >>"$HOME/shutdown.log"\n'}
         for name, text in tools.items():
             path = self.bin / name
             path.write_text(text)
             path.chmod(0o755)
         self.env = dict(os.environ, PATH=f"{self.bin}:{os.environ['PATH']}", SAIL_PERF_STATE_DIR=str(self.state),
-                        SAIL_FAKE_ROOT=str(self.root), SAIL_FLEET_PERF_HOST=str(self.bin / "perf-host.sh"),
+                        SAIL_FAKE_ROOT=str(self.root), SAIL_FLEET_PERF_HOST=str(self.bin / "perf-host.py"),
                         AWS_REGION="us-east-2")
 
     def lane(self, name):

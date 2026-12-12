@@ -127,7 +127,7 @@ counts and Current/accepted status, and cache served/solved counts.
 ## Running
 
 Reference numbers come from native x86-64 Linux: an EC2 host from
-`scripts/perf-host.sh`, running the CI image. Build M6 `sail` and `sail-z3`
+`scripts/perf-host.py`, running the CI image. Build M6 `sail` and `sail-z3`
 from `rescue/m6-baseline` (`26f124f`) in a separate source tree, for example
 from `git archive 26f124f`. Then run:
 

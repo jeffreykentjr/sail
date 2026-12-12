@@ -103,7 +103,7 @@ Each spike is a few hours of agent time on native EC2, writes one record under `
 
 ## 7. Measurement infrastructure
 
-Kani work is memory-bound throughput (harnesses up to about 10 GB) with a small amount of timed A/B. Build on Sail's `scripts/perf-host.sh` lifecycle (tags, TTL self-termination, tested teardown, `list` must be empty) and graft on what D.I.V.E.'s runs proved:
+Kani work is memory-bound throughput (harnesses up to about 10 GB) with a small amount of timed A/B. Build on Sail's `scripts/perf-host.py` lifecycle (tags, TTL self-termination, tested teardown, `list` must be empty) and graft on what D.I.V.E.'s runs proved:
 
 - **Detached jobs:** `systemd-run` units with a completion marker, so runs survive disconnects (Sail's `run` is a blocking ssh today).
 - **Per-harness isolation:** a cgroup per job (`MemoryMax` about 12 GiB, swap off), `timeout --kill-after`, exit code and `/usr/bin/time` files; tolerate jobs that die without output.
@@ -201,7 +201,7 @@ ADR numbers 0152–0156 are taken by the branch stack; new ones start at 0180.
 - `crates/sail-conformance/src/lib.rs` (`Verdict`, `classify`), `crates/sail-bench/src/{cold,warm,edit}.rs`
 - `crates/sail-api/src/output.rs` (`EvidenceTierName`), `crates/sail-api/src/runtime.rs` (`Input`)
 - `xtask/src/layering.rs` (new edges from `sail-kani`)
-- `scripts/perf-host.sh`; the D.I.V.E. repository's `scripts/aws/` and `scripts/perf/scale/` as the job-model reference
+- `scripts/perf-host.py`; the D.I.V.E. repository's `scripts/aws/` and `scripts/perf/scale/` as the job-model reference
 - `docs/decisions/0128-kani-bounded-observations.md`, `docs/ROADMAP.md`, `docs/divergences.md`
 
 ## Verification
@@ -210,4 +210,4 @@ ADR numbers 0152–0156 are taken by the branch stack; new ones start at 0180.
 - **Every spike:** a record under `docs/validation/` with host type, region, pins, result against its pass rule, and sha256 of the raw archive.
 - **Every reuse layer:** conformance on every benchmark round; a speedup that coincides with any verdict difference is a bug. Fault arm proves no-claim outcomes are never stored.
 - **Release:** the performance matrix on the quiet pool, alternating arms, against `cargo kani -j N` with a warm target.
-- **End of every session:** `scripts/perf-host.sh list` is empty.
+- **End of every session:** `scripts/perf-host.py list` is empty.

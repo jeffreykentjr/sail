@@ -21,7 +21,7 @@
 #   4. scripts/verus-determinism.py --runs 3 over the fast tier's direct inputs,
 #      with ADR 0097's explicit consumed-resource classification;
 #   5. ci/engine-artifact.py pack --platform macos, which rewrites
-#      engine/verus/artifact-macos.json, and scripts/scan-host-paths.sh over
+#      engine/verus/artifact-macos.json, and scripts/scan-host-paths.py over
 #      the complete bytes of every archive file for /Users/ and /home/ paths
 #      and for SAIL_SCAN_TOKENS (space separated, for example the host name);
 #      a hit, or any file the scan cannot read, fails the build.
@@ -137,7 +137,7 @@ cmd_build() {
   read -r -a tokens <<<"${SAIL_SCAN_TOKENS:-}"
   rm -rf "$scan" && mkdir -p "$scan"
   tar -xzf "$q/engine-runtime.tar.gz" -C "$scan" || die "cannot unpack the archive for the scan"
-  scripts/scan-host-paths.sh --stock-builtin-namespace macos "$scan" ${tokens[@]+"${tokens[@]}"} || status=$?
+  scripts/scan-host-paths.py --stock-builtin-namespace macos "$scan" ${tokens[@]+"${tokens[@]}"} || status=$?
   case "$status" in
     0) ;;
     1) die "the archive names host paths or tokens; do not publish it" ;;

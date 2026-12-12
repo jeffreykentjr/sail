@@ -16,7 +16,7 @@
 # 0.1.0 or 0.1.0-rc.1); the binaries are built with SAIL_VERSION=VERSION so
 # `sail --version` reports it exactly. Run on an Apple-silicon Mac with a clean checkout
 # of a commit already on origin. The Linux build runs on a native x86-64 host
-# (scripts/perf-host.sh, lane $SAIL_RELEASE_LANE, default `release`), inside
+# (scripts/perf-host.py, lane $SAIL_RELEASE_LANE, default `release`), inside
 # the CI image, whose engine runtime is the pinned artifact
 # (engine/verus/artifact-linux.json). The macOS engine is the pinned runtime
 # in engine/verus/artifact-macos.json (built locally from the pinned fork
@@ -204,13 +204,13 @@ release() {
     # A host this script starts is torn down however it exits. The trap
     # outlives this function, so it carries the lane's value, not the local.
     # shellcheck disable=SC2064
-    trap "scripts/perf-host.sh down $lane" EXIT
-    scripts/perf-host.sh up "$lane"
+    trap "scripts/perf-host.py down $lane" EXIT
+    scripts/perf-host.py up "$lane"
   fi
-  scripts/perf-host.sh sync "$lane"
-  scripts/perf-host.sh run "$lane" env SAIL_RELEASE_OUT=release-out SAIL_VERSION="$version" ci/local.py release
+  scripts/perf-host.py sync "$lane"
+  scripts/perf-host.py run "$lane" env SAIL_RELEASE_OUT=release-out SAIL_VERSION="$version" ci/local.py release
   mkdir -p dist/stage/linux
-  scripts/perf-host.sh ssh "$lane" tar -C sail/release-out -cf - . | tar -C dist/stage/linux -xf -
+  scripts/perf-host.py ssh "$lane" tar -C sail/release-out -cf - . | tar -C dist/stage/linux -xf -
   package dist/stage/linux "sail-$version-x86_64-unknown-linux-gnu"
 
   # macOS: build and stage here.

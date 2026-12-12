@@ -42,5 +42,5 @@ try:
  for n,p in enumerate((work/'cache').glob('projects/*/*/runs/*/result.json')):(out/f'managed-{n}.json').write_bytes(p.read_bytes())
 finally:
  e=dict(env,SAIL_CACHE_DIR=str(work/'cache'))
- subprocess.run([str(P(__file__).resolve().parents[3]/'scripts/sail-stop-daemon.sh')],env=e,capture_output=True)
+ subprocess.run([str(P(__file__).resolve().parents[3]/'scripts/sail-stop-daemon.py')],env=e,capture_output=True)
  shutil.rmtree(work)

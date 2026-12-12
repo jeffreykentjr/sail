@@ -65,7 +65,7 @@ If the cost-split or history-replay spike fails, Kani ships as a qualified
 uncached backend with integrity supervision and the release's weight moves to
 mutation testing. Follow-up ADRs 0181 to 0191 are listed in the design
 document. Kani performance work needs a multi-node measurement method built on
-`scripts/perf-host.sh`. The decoder's CaDiCaL-only and proof-only admissions
+`scripts/perf-host.py`. The decoder's CaDiCaL-only and proof-only admissions
 must widen before any real-project claim. No command, MCP tool or JSON field
 is advertised until its gate passes (ADR 0174).
 

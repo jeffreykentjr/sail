@@ -12,7 +12,7 @@ read. Status and results are in
 
 On a native x86-64 Linux host (ADR 0038), inside the CI image:
 
-1. `scripts/perf-host.sh up LANE`, `sync LANE`; build the image on the host
+1. `scripts/perf-host.py up LANE`, `sync LANE`; build the image on the host
    (`ci/local.py` builds it on first use; no token is needed).
 2. In a container from the image, build the product and the probe:
    `cargo build --release --locked -p sail-solve -p sail-shim --bins --example job_read_bench`.
@@ -36,7 +36,7 @@ On a native x86-64 Linux host (ADR 0038), inside the CI image:
    runs the probe. The probe prints p50/p95/p99 per operation, writes every
    sample to `OUT/samples.json`, and exits nonzero unless the gate passes. The
    script also fails if the active verifier finished during the reads.
-5. `scripts/perf-host.sh down LANE`.
+5. `scripts/perf-host.py down LANE`.
 
 A run takes a few minutes on a `c7i.4xlarge`; most of it is setup.
 

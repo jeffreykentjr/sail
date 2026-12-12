@@ -284,7 +284,7 @@ the command, driver log, Kani metadata, per-process traces with zstd CBMC
 output, per-harness tables, L1 and L2 hashes and comparisons. It also holds
 the goto binaries and text dumps of the 11 harnesses classified above, and
 tool hashes. The host was terminated after the copy, and
-`scripts/perf-host.sh list` shows no `kani-s8` instance.
+`scripts/perf-host.py list` shows no `kani-s8` instance.
 
 Documentation changed: this record only. No command, MCP tool or released
 behaviour changes, so the user guides and the consumer skill are unchanged.

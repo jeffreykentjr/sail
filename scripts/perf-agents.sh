@@ -89,7 +89,7 @@ export SAIL_CACHE_DIR="$out/c"
 mkdir -p "$SAIL_CACHE_DIR"
 
 stop_daemon() {
-  "$here/sail-stop-daemon.sh"
+  "$here/sail-stop-daemon.py"
   sleep 1
 }
 

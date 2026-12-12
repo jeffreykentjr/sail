@@ -871,7 +871,7 @@ PY
     cleanup_shim
     unset SAIL_DAEMON_SOCKET
   else
-    "$here/sail-stop-daemon.sh"
+    "$here/sail-stop-daemon.py"
   fi
   sleep 1
   unset SAIL_CACHE_DIR
