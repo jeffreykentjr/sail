@@ -8,7 +8,7 @@ regenerates them.
 ## Where the documents come from
 
 Sail 0.2.0 at `b0c6b3a5` with its pinned Verus (fork runtime `a0e11cff`,
-Verus `0.2026.10.18.7d82994`), Linux x86-64, 2026-11-09. `make-workspace.sh
+Verus `0.2026.10.18.7d82994`), Linux x86-64, 2026-11-09. `make-workspace.py
 DIR VARIANT` writes the two-member workspace (`alpha`, `beta`) that was
 verified at `repo/proofs`, so the workspace is a subdirectory of the
 repository `repo`. `vir-error.json` comes from a later build of the same

@@ -89,7 +89,7 @@ class RunTests(unittest.TestCase):
             shutil.copy2(ROOT / name, self.checkout / name)
         fake = FAKE.format(python=sys.executable, recorded=repr(RECORDED_ENV))
         # Shell callees still run with bash; their fakes log like the rest.
-        for name in ("scripts/test-ci-report-snippet.sh", "ci/test-output.sh",
+        for name in ("ci/test-output.sh",
                      "scripts/release.sh", "ci/test-claude-code.sh"):
             (self.checkout / name).write_text(f'exec "{self.base}/tools/bash-log" "{name}" "$@"\n')
         (self.checkout / "docs/benchmarks.md").write_text("benchmarks\n")

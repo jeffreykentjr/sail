@@ -10,7 +10,6 @@ corpus/repros/verus-nondeterministic-error-order/repro.sh
 corpus/repros/verus-nondeterministic-trigger-choice/repro.sh
 corpus/repros/verus-timing-json-order/repro.sh
 corpus/repros/z3-nla-rlimit-nondeterminism/repro.sh
-crates/sail-cli/tests/fixtures/ci-report/make-workspace.sh
 scripts/build-macos-runtime.sh
 scripts/perf-agents.sh
 scripts/perf-loops.sh
@@ -18,4 +17,3 @@ scripts/perf-real.sh
 scripts/reader-gate.sh
 scripts/release-smoke.sh
 scripts/release.sh
-scripts/test-ci-report-snippet.sh

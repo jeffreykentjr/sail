@@ -529,13 +529,13 @@ fn provisional_functions_are_counted_apart() {
 #[test]
 fn the_documented_ci_snippet_reports_a_failing_verification() {
     let script =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scripts/test-ci-report-snippet.sh");
-    let output = Command::new("bash")
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scripts/test-ci-report-snippet.py");
+    let output = Command::new("python3")
         .arg(&script)
         .env("SAIL_BIN", env!("CARGO_BIN_EXE_sail"))
         .stdin(Stdio::null())
         .output()
-        .unwrap_or_else(|e| unreachable!("bash: {e}"));
+        .unwrap_or_else(|e| unreachable!("python3: {e}"));
     assert!(
         output.status.success(),
         "{}{}",
