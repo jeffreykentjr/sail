@@ -15,7 +15,7 @@ The owner also set the direction beyond M7: rank work by agent authoring-loop la
 
 ## Decision
 
-1. **Reference hosts.** Performance and Linux validation run on native x86-64 Linux EC2 hosts launched with `scripts/perf-host.sh`. Hosts are tagged `Project=sail`, terminate themselves, and are torn down after use. This is the charter's reference platform (ADR 0010), and it replaces the emulated local container for performance work. The ADR 0027 note that permitted emulation is superseded. Every result records the instance type and region.
+1. **Reference hosts.** Performance and Linux validation run on native x86-64 Linux EC2 hosts launched with `scripts/perf-host.py`. Hosts are tagged `Project=sail`, terminate themselves, and are torn down after use. This is the charter's reference platform (ADR 0010), and it replaces the emulated local container for performance work. The ADR 0027 note that permitted emulation is superseded. Every result records the instance type and region.
 2. **Benchmarks record, then judge.** A benchmark run keeps every sample with its refusal code and continues. Gates are applied when the report is generated, and no gate is weakened: an M7 sample that violates the protocol is a failing sample, never a dropped one. "Median" in the M7 speed gate means, per catalogue, the median over at least three rounds of the whole-loop total, with arm order alternating each round. Per-cycle medians are also reported.
 3. **Interactive-engine conditions.** Repair results from the engine's full phase stay authoritative, because requiring a stock re-run would remove the speed goal. In exchange:
    - output names the engine in provenance;

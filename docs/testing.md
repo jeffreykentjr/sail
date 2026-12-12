@@ -92,11 +92,11 @@ Secondary releases always use the selected Sail cache.
 Both native host helpers support primary Git checkouts and linked worktrees:
 
 ```sh
-scripts/perf-host.sh sync LANE
-scripts/perf-host.sh run LANE git status --short
+scripts/perf-host.py sync LANE
+scripts/perf-host.py run LANE git status --short
 ```
 
-For an already approved Mac host, use `scripts/perf-host-mac.sh sync LANE`;
+For an already approved Mac host, use `scripts/perf-host-mac.py sync LANE`;
 its `ec2-user` transport and host allocation policy are unchanged.
 `SAIL_PERF_SSH_CONFIG` passes an alternate SSH config file to the Mac helper,
 including paths containing spaces. See the [Mac host validation
@@ -141,7 +141,7 @@ the owned `sail-sync.lock` on the host. Check that no sync is running before
 removing that lock and retrying. Full local Git merge-operation state is not
 exported; unmerged index stages and actual conflict files are preserved.
 
-`scripts/perf-host.sh up LANE [INSTANCE_TYPE]` asks EC2 for the instance type's
+`scripts/perf-host.py up LANE [INSTANCE_TYPE]` asks EC2 for the instance type's
 architecture and launches the matching Ubuntu 24.04 image: amd64 by default,
 arm64 for a Graviton type such as `c7g.4xlarge`. Any other architecture is
 refused before anything is created. `up` launches in `AWS_REGION` (default
@@ -155,7 +155,7 @@ An `up` that fails before an instance exists, for example on
 `VcpuLimitExceeded`, deletes the key pair, security group and local files that
 run created and leaves nothing behind. If that cleanup fails, or the instance
 was launched but never became ready, the lane's state is retained and
-`scripts/perf-host.sh down LANE` removes the rest.
+`scripts/perf-host.py down LANE` removes the rest.
 
 `SAIL_PERF_MARKET=spot` makes `up` request a one-time spot instance that
 terminates on interruption; the lane records `market=spot`. A refused spot
@@ -174,7 +174,7 @@ against a fake AWS CLI. All three are included in the workspace gate. See the
 
 ### Perf fleets
 
-`scripts/perf-fleet.py` (ADR 0191) runs many `perf-host.sh` lanes as one fleet,
+`scripts/perf-fleet.py` (ADR 0191) runs many `perf-host.py` lanes as one fleet,
 named `FLEET-1` to `FLEET-N`. Set `AWS_REGION` explicitly; prefer a region other
 than `us-east-1`.
 

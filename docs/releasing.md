@@ -444,7 +444,7 @@ and then compares file stats (ADR 0043).
 ## Procedure
 
 Prerequisites: an Apple-silicon Mac with this repository, `gh` signed in with
-access to `jeffreykentjr/sail`, AWS credentials for `scripts/perf-host.sh`,
+access to `jeffreykentjr/sail`, AWS credentials for `scripts/perf-host.py`,
 `rustup`, and the pinned stock Verus (`cargo xtask fetch-verus`, for
 qualifying the macOS runtime against it).
 
@@ -572,7 +572,7 @@ qualifying the macOS runtime against it).
    Every archive carries the runtime; there is no engine-less archive, since
    Sail runs no other Verus.
 5. Smoke-test each archive on a machine with only the user prerequisites
-   (Linux: a fresh `scripts/perf-host.sh` host; macOS: a fresh directory),
+   (Linux: a fresh `scripts/perf-host.py` host; macOS: a fresh directory),
    with no `cargo-verus` on `PATH`:
 
    ```sh

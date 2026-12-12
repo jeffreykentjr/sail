@@ -479,8 +479,8 @@ checks. Missing or incompatible cohorts remain failures.
 
 ## Running comparisons
 
-Use a native EC2 Linux lane through `scripts/perf-host.sh`, or an approved EC2
-Mac day through `scripts/perf-host-mac.sh`. Keep builds and other work off the
+Use a native EC2 Linux lane through `scripts/perf-host.py`, or an approved EC2
+Mac day through `scripts/perf-host-mac.py`. Keep builds and other work off the
 machine during timings. Describe the actual hardware, region and load; never
 measure under emulation. Tear down owned hosts when finished.
 

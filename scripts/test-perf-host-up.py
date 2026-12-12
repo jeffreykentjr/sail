@@ -4,10 +4,11 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).with_name("perf-host.sh")
+SCRIPT = Path(__file__).with_name("perf-host.py")
 
 # Every call is logged with the lane state file as it stood at that moment, so
 # a test can tell what was recorded before a given AWS operation ran.
@@ -94,9 +95,9 @@ class Host:
         if region:
             env["AWS_REGION"] = region
         env.update(extra or {})
-        env.update(PATH=f"{self.bin}:{env['PATH']}", SAIL_PERF_STATE_DIR=str(self.state),
+        env.update(PATH=f"{self.bin}:{env['PATH']}", SAIL_PERF_STATE_DIR=str(self.state), SAIL_PERF_POLL_SECONDS="0",
                    SAIL_FAKE_AWS_CALLS=str(self.calls), SAIL_FAKE_AWS_RESPONSES=str(self.responses))
-        result = subprocess.run(["bash", str(SCRIPT), *command], env=env,
+        result = subprocess.run([sys.executable, str(SCRIPT), *command], env=env,
                                 text=True, capture_output=True, timeout=120)
         calls = [json.loads(line) for line in self.calls.read_text().splitlines()] if self.calls.exists() else []
         return result, calls

@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -45,8 +46,8 @@ sys.exit(row.get('status',0))
             env = dict(os.environ)
             env.update(PATH=f"{root}:{env['PATH']}", SAIL_PERF_STATE_DIR=str(state),
                        SAIL_FAKE_AWS_CALLS=str(calls), SAIL_FAKE_AWS_RESPONSES=str(fixture))
-            script = os.environ.get("SAIL_PERF_HOST_SCRIPT", str(Path(__file__).with_name("perf-host.sh")))
-            result = subprocess.run(["bash", script, "down", "fixture"], env=env,
+            script = os.environ.get("SAIL_PERF_HOST_SCRIPT", str(Path(__file__).with_name("perf-host.py")))
+            result = subprocess.run([sys.executable, script, "down", "fixture"], env=env,
                                     text=True, capture_output=True, timeout=10)
             observed = [json.loads(line) for line in calls.read_text().splitlines()] if calls.exists() else []
             return result, observed, {name: (state / name).exists() for name in names}

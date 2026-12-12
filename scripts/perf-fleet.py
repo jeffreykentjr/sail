@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fleets of native EC2 perf hosts with detached, resumable jobs (ADR 0191).
 
-Lanes are ordinary `scripts/perf-host.sh` lanes named FLEET-1..FLEET-N, so
+Lanes are ordinary `scripts/perf-host.py` lanes named FLEET-1..FLEET-N, so
 they keep its tags, TTL self-termination, recorded region and verified
 teardown. This tool adds what long throughput runs need:
 
@@ -71,7 +71,7 @@ def state_dir():
 
 
 def perf_host():
-    return os.environ.get("SAIL_FLEET_PERF_HOST", str(HERE / "perf-host.sh"))
+    return os.environ.get("SAIL_FLEET_PERF_HOST", str(HERE / "perf-host.py"))
 
 
 def check_name(kind, value):
@@ -350,7 +350,7 @@ def up_lane(lane, instance_type, market):
     for attempt in markets:
         env = host_env()
         env["SAIL_PERF_MARKET"] = attempt
-        result = subprocess.run(["bash", perf_host(), "up", lane, instance_type], env=env,
+        result = subprocess.run([perf_host(), "up", lane, instance_type], env=env,
                                 capture_output=True, text=True)
         log.append(f"[{lane} {attempt}] {result.stdout}{result.stderr}".rstrip())
         if result.returncode == 0:
@@ -393,7 +393,7 @@ def cmd_up(args):
 
 
 def running_rows(fleet=None):
-    result = subprocess.run(["bash", perf_host(), "list"], env=host_env(), capture_output=True, text=True)
+    result = subprocess.run([perf_host(), "list"], env=host_env(), capture_output=True, text=True)
     if result.returncode != 0:
         fail(f"list failed: {result.stderr.strip()}")
     rows = [line.split("\t") for line in result.stdout.splitlines() if line.strip()]
@@ -420,7 +420,7 @@ def cmd_down(args):
     fleet = check_name("fleet", args.fleet)
     lanes = fleet_lanes(fleet)
     results = parallel(lanes, lambda lane: subprocess.run(
-        ["bash", perf_host(), "down", lane], env=host_env(), capture_output=True, text=True))
+        [perf_host(), "down", lane], env=host_env(), capture_output=True, text=True))
     failed = 0
     for lane in lanes:
         result = results[lane]

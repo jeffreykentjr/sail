@@ -470,7 +470,7 @@ raise SystemExit(subprocess.run(command,cwd=env['HOME'],env=env).returncode)
         state.mkdir()
         (state / "fixture.env").write_text("addr=fixture-host\n")
         os.environ.update(SAIL_PERF_STATE_DIR=str(state), PATH=str(self.base) + os.pathsep + os.environ["PATH"])
-        result = subprocess.run(["bash", str(ROOT / "perf-host.sh"), "sync", "fixture"],
+        result = subprocess.run([sys.executable, str(ROOT / "perf-host.py"), "sync", "fixture"],
                                 cwd=self.source, text=True, capture_output=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assert_same_git_state(self.source, self.remote / "sail")
@@ -488,7 +488,7 @@ raise SystemExit(subprocess.run(command,cwd=env['HOME'],env=env).returncode)
                    PATH=str(self.base) + os.pathsep + os.environ["PATH"])
         for command in [("sync", "fixture"), ("run", "fixture", "true"),
                         ("ssh", "fixture", "true")]:
-            result = subprocess.run(["bash", str(ROOT / "perf-host-mac.sh"), *command],
+            result = subprocess.run([sys.executable, str(ROOT / "perf-host-mac.py"), *command],
                                     cwd=self.source, env=env, text=True, capture_output=True, timeout=120)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assert_same_git_state(self.source, self.remote / "sail")
