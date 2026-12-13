@@ -19,10 +19,10 @@ threads and prints each module's errors when it finishes, so the order of
 the two errors in stderr depends on which thread finishes first:
 
 ```
-$ ./repro.sh <install dir> 12 8
+$ ./repro.py <install dir> 12 8
    5 5c4830ab92eccedf
    7 6972dbd642b5312c
-$ ./repro.sh <install dir> 12 1
+$ ./repro.py <install dir> 12 1
   12 6972dbd642b5312c
 ```
 

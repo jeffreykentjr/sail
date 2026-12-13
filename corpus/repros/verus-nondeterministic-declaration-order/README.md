@@ -15,7 +15,7 @@ with identical input sends Z3 different bytes. Six runs produced two
 distinct sets of solver input streams:
 
 ```
-$ ./repro.sh <install dir> <verus source> 6
+$ ./repro.py <install dir> <verus source> 6
    2 b8edd9ab7cb9ed04
    4 cfef10d8e514f8b5
 ```

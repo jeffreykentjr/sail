@@ -5,7 +5,7 @@
 - **Verus:** `0.2026.10.18.7d82994` (pinned stock) and fork `36d65c3f`.
 - **Found:** 2026-10-26, issue #386.
 - **Reproduction:** [verus-ghost-env-dep-info](../../corpus/repros/verus-ghost-env-dep-info/)
-  (`repro.sh CARGO_VERUS`).
+  (`repro.py CARGO_VERUS`).
 - **Impact on Sail:** a receipt bound only the variables the final dep-info
   declares, so a proof established with a ghost-only variable set was reused
   as Current after the variable was removed, while a fresh verification

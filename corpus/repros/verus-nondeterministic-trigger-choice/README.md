@@ -18,7 +18,7 @@ runs: the sixth `Distance.dist` pattern is `(x, y)` in some runs and `(x, z)`
 in others.
 
 ```
-$ ./repro.sh <install dir> <verus source> 12
+$ ./repro.py <install dir> <verus source> 12
       2 115912cea21a0774 xy yx xy xy xy xy xz
       1 333238af51bbd487 xy yx xy xy xy xy xz
       2 3a6b261dcbceecee xy yx xy xy xy xy xz
@@ -60,7 +60,7 @@ in one process.
 ## Run it
 
 ```sh
-./repro.sh <verus-install-dir> <verus-source-dir> [runs]
+./repro.py <verus-install-dir> <verus-source-dir> [runs]
 ```
 
 `<verus-install-dir>` contains `verus` and `z3` (or set `VERUS_Z3_PATH`).

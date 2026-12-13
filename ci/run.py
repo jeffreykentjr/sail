@@ -180,6 +180,7 @@ GATE_PYTHON = (
     "scripts/test-perf-real.py",
     "scripts/test-perf-loops.py",
     "scripts/test-perf-corpus.py",
+    "corpus/repros/test-repro-ports.py",
     "scripts/test-perf-real-report.py",
     "scripts/test-perf-host-sync.py",
     "scripts/test-perf-host-up.py",

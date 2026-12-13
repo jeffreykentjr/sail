@@ -2,7 +2,7 @@
 
 `lib.rs` has two ghost-only reads: `include!("value.rs")` inside a `proof fn`,
 and `ghost.rs`, a module declared under `#[cfg(verus_keep_ghost)]`.
-`repro.sh CARGO_VERUS [SAIL] [WORK_DIR]` takes each file in turn. It creates a
+`repro.py CARGO_VERUS [SAIL] [WORK_DIR]` takes each file in turn. It creates a
 crate with `cargo verus new --lib` and verifies it, then edits the file so the
 proof fails and verifies again, in the same target and in a new one. With
 SAIL, it also runs `SAIL verify --output json` before and after the edit, with

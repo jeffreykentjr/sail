@@ -5,7 +5,7 @@
 - **Verus:** `0.2026.10.18.7d82994` (pinned stock) and fork `36d65c3f`.
 - **Found:** 2026-10-26, issue #439, while fixing #386.
 - **Reproduction:** [verus-ghost-file-dep-info](../../corpus/repros/verus-ghost-file-dep-info/)
-  (`repro.sh CARGO_VERUS [SAIL]`).
+  (`repro.py CARGO_VERUS [SAIL]`).
 - **Impact on Sail:** a receipt's per-target input revision counts the files
   the dep-info declares, so after a file included only by a proof was edited
   so the proof fails, Sail reused the old receipt as Current.

@@ -1,0 +1,1768 @@
+{
+ "closure_differs": {
+  "calls": [
+   {
+    "args": [
+     "repro.rs",
+     "--log",
+     "smt",
+     "--log-dir",
+     "logs"
+    ],
+    "cwd": "<WORK>/before",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "repro.rs",
+     "--log",
+     "smt",
+     "--log-dir",
+     "logs"
+    ],
+    "cwd": "<WORK>/after",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 1,
+  "stdout": [
+   "m2 differs:",
+   "< (declare-fun anonymous_closure_237 () Int)",
+   "> (declare-fun anonymous_closure_262 () Int)"
+  ]
+ },
+ "closure_identical": {
+  "calls": [
+   {
+    "args": [
+     "repro.rs",
+     "--log",
+     "smt",
+     "--log-dir",
+     "logs"
+    ],
+    "cwd": "<WORK>/before",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "repro.rs",
+     "--log",
+     "smt",
+     "--log-dir",
+     "logs"
+    ],
+    "cwd": "<WORK>/after",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "m2 identical"
+  ]
+ },
+ "closure_verus_fails": {
+  "calls": [
+   {
+    "args": [
+     "repro.rs",
+     "--log",
+     "smt",
+     "--log-dir",
+     "logs"
+    ],
+    "cwd": "<WORK>/before",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 3,
+  "stdout": []
+ },
+ "declaration_order": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      1 8ab706054e29087a",
+   "      2 de15b20694fefead"
+  ]
+ },
+ "declaration_order_default": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/syntax.rs"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<WORK>/z3"
+    },
+    "stdin_bytes": 60,
+    "tool": "z3"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      3 8ab706054e29087a",
+   "      3 de15b20694fefead"
+  ]
+ },
+ "error_order_default": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "8",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      8 4144656676552b7d",
+   "      4 e7b94e4f59f45602"
+  ]
+ },
+ "error_order_one_thread": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "1",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "1",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "1",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--num-threads",
+     "1",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      4 4144656676552b7d"
+  ]
+ },
+ "ghost_env": {
+  "calls": [
+   {
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "ghost_env"
+    ],
+    "cwd": "<TMP>/work",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/target"
+    ],
+    "cwd": "<TMP>/work/ghost_env",
+    "env": {
+     "ORDINARY_PROOF_FLAG": "7"
+    },
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/target"
+    ],
+    "cwd": "<TMP>/work/ghost_env",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/fresh"
+    ],
+    "cwd": "<TMP>/work/ghost_env",
+    "env": {},
+    "tool": "cargo-verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "1. flag present, new target:",
+   "   exit 0, assertion failures: 0",
+   "   final dep-info environment:",
+   "     # env-dep:CARGO_PKG_NAME=ghost_env",
+   "     # env-dep:CARGO_MANIFEST_DIR=/x",
+   "2. flag removed, same target:",
+   "   exit 0, assertion failures: 0",
+   "3. flag removed, new target:",
+   "   exit 1, assertion failures: 2"
+  ]
+ },
+ "ghost_env_new_fails": {
+  "calls": [
+   {
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "ghost_env"
+    ],
+    "cwd": "<TMP>/work",
+    "env": {},
+    "tool": "cargo-verus"
+   }
+  ],
+  "returncode": 1,
+  "stdout": []
+ },
+ "ghost_file_plain": {
+  "calls": [
+   {
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "ghost_files"
+    ],
+    "cwd": "<TMP>/work/value.rs",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/value.rs/target"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/value.rs/target"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/value.rs/fresh"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "ghost_files"
+    ],
+    "cwd": "<TMP>/work/ghost.rs",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/ghost.rs/target"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/ghost.rs/target"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/ghost.rs/fresh"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "== value.rs",
+   "   plain, original:            exit 0, errors 0",
+   "   final dep-info names value.rs: 1",
+   "   plain, edited, same target: exit 0, errors 0",
+   "   plain, edited, new target:  exit 1, errors 1",
+   "== ghost.rs",
+   "   plain, original:            exit 0, errors 0",
+   "   final dep-info names ghost.rs: 0",
+   "   plain, edited, same target: exit 0, errors 0",
+   "   plain, edited, new target:  exit 1, errors 1"
+  ]
+ },
+ "ghost_file_sail": {
+  "calls": [
+   {
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "ghost_files"
+    ],
+    "cwd": "<TMP>/work/value.rs",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/value.rs/target"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verify",
+     "--output",
+     "json"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {
+     "SAIL_CACHE_DIR": "<TMP>/work/value.rs/cache"
+    },
+    "tool": "sail"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/value.rs/target"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/value.rs/fresh"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verify",
+     "--output",
+     "json"
+    ],
+    "cwd": "<TMP>/work/value.rs/ghost_files",
+    "env": {
+     "SAIL_CACHE_DIR": "<TMP>/work/value.rs/cache"
+    },
+    "tool": "sail"
+   },
+   {
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "ghost_files"
+    ],
+    "cwd": "<TMP>/work/ghost.rs",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/ghost.rs/target"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verify",
+     "--output",
+     "json"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {
+     "SAIL_CACHE_DIR": "<TMP>/work/ghost.rs/cache"
+    },
+    "tool": "sail"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/ghost.rs/target"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verus",
+     "verify",
+     "--target-dir",
+     "<TMP>/work/ghost.rs/fresh"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {},
+    "tool": "cargo-verus"
+   },
+   {
+    "args": [
+     "verify",
+     "--output",
+     "json"
+    ],
+    "cwd": "<TMP>/work/ghost.rs/ghost_files",
+    "env": {
+     "SAIL_CACHE_DIR": "<TMP>/work/ghost.rs/cache"
+    },
+    "tool": "sail"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "== value.rs",
+   "   plain, original:            exit 0, errors 0",
+   "   final dep-info names value.rs: 1",
+   "   sail, original:             exit 0, currentness fresh reused False complete True verifier_invocations 1",
+   "   plain, edited, same target: exit 0, errors 0",
+   "   plain, edited, new target:  exit 1, errors 1",
+   "   sail, edited:               exit 1, currentness current reused True complete False verifier_invocations 0",
+   "== ghost.rs",
+   "   plain, original:            exit 0, errors 0",
+   "   final dep-info names ghost.rs: 0",
+   "   sail, original:             exit 0, currentness fresh reused False complete True verifier_invocations 1",
+   "   plain, edited, same target: exit 0, errors 0",
+   "   plain, edited, new target:  exit 1, errors 1",
+   "   sail, edited:               exit 1, currentness current reused True complete False verifier_invocations 0"
+  ]
+ },
+ "macro_differs": {
+  "calls": [
+   {
+    "Cargo.toml": "[package]\nname = \"vi_macro_profile\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nvstd = { path = \"<TMP>/source/vstd\", default-features = false, features = [\"std\"] }\nverus_builtin = { path = \"<TMP>/source/builtin\" }\nverus_builtin_macros = { path = \"<TMP>/source/builtin_macros\" }\n\n[package.metadata.verus]\nverify = true\n\n[profile.dev.build-override]\nopt-level = 0\n",
+    "args": [
+     "verus",
+     "verify",
+     "-p",
+     "vi_macro_profile",
+     "--",
+     "--log",
+     "smt",
+     "--log-dir",
+     "<TMP>/work/o0/log"
+    ],
+    "cwd": "<TMP>/work/o0/proj",
+    "env": {
+     "CARGO_TARGET_DIR": "<TMP>/work/o0/target",
+     "VERUS_Z3_PATH": "<TMP>/source/z3"
+    },
+    "tool": "cargo-verus"
+   },
+   {
+    "Cargo.toml": "[package]\nname = \"vi_macro_profile\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nvstd = { path = \"<TMP>/source/vstd\", default-features = false, features = [\"std\"] }\nverus_builtin = { path = \"<TMP>/source/builtin\" }\nverus_builtin_macros = { path = \"<TMP>/source/builtin_macros\" }\n\n[package.metadata.verus]\nverify = true\n\n[profile.dev.build-override]\nopt-level = 3\n",
+    "args": [
+     "verus",
+     "verify",
+     "-p",
+     "vi_macro_profile",
+     "--",
+     "--log",
+     "smt",
+     "--log-dir",
+     "<TMP>/work/o3/log"
+    ],
+    "cwd": "<TMP>/work/o3/proj",
+    "env": {
+     "CARGO_TARGET_DIR": "<TMP>/work/o3/target",
+     "VERUS_Z3_PATH": "<TMP>/source/z3"
+    },
+    "tool": "cargo-verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "verification results:: 3 verified, 0 errors (opt 0)",
+   "verification results:: 3 verified, 0 errors (opt 3)",
+   "Files <TMP>/work/o0/log/vi_macro_profile/root.smt2 and <TMP>/work/o3/log/vi_macro_profile/root.smt2 differ",
+   "9c9",
+   "< (declare-fun closure_opt0 () Int)",
+   "---",
+   "> (declare-fun closure_opt3 () Int)"
+  ]
+ },
+ "macro_identical": {
+  "calls": [
+   {
+    "Cargo.toml": "[package]\nname = \"vi_macro_profile\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nvstd = { path = \"<TMP>/source/vstd\", default-features = false, features = [\"std\"] }\nverus_builtin = { path = \"<TMP>/source/builtin\" }\nverus_builtin_macros = { path = \"<TMP>/source/builtin_macros\" }\n\n[package.metadata.verus]\nverify = true\n\n[profile.dev.build-override]\nopt-level = 0\n",
+    "args": [
+     "verus",
+     "verify",
+     "-p",
+     "vi_macro_profile",
+     "--",
+     "--log",
+     "smt",
+     "--log-dir",
+     "<TMP>/work/o0/log"
+    ],
+    "cwd": "<TMP>/work/o0/proj",
+    "env": {
+     "CARGO_TARGET_DIR": "<TMP>/work/o0/target",
+     "VERUS_Z3_PATH": "<TMP>/source/z3"
+    },
+    "tool": "cargo-verus"
+   },
+   {
+    "Cargo.toml": "[package]\nname = \"vi_macro_profile\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nvstd = { path = \"<TMP>/source/vstd\", default-features = false, features = [\"std\"] }\nverus_builtin = { path = \"<TMP>/source/builtin\" }\nverus_builtin_macros = { path = \"<TMP>/source/builtin_macros\" }\n\n[package.metadata.verus]\nverify = true\n\n[profile.dev.build-override]\nopt-level = 3\n",
+    "args": [
+     "verus",
+     "verify",
+     "-p",
+     "vi_macro_profile",
+     "--",
+     "--log",
+     "smt",
+     "--log-dir",
+     "<TMP>/work/o3/log"
+    ],
+    "cwd": "<TMP>/work/o3/proj",
+    "env": {
+     "CARGO_TARGET_DIR": "<TMP>/work/o3/target",
+     "VERUS_Z3_PATH": "<TMP>/source/z3"
+    },
+    "tool": "cargo-verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "verification results:: 3 verified, 0 errors (opt 0)",
+   "verification results:: 3 verified, 0 errors (opt 3)",
+   "SMT logs identical"
+  ]
+ },
+ "macro_no_results": {
+  "calls": [
+   {
+    "Cargo.toml": "[package]\nname = \"vi_macro_profile\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nvstd = { path = \"<TMP>/source/vstd\", default-features = false, features = [\"std\"] }\nverus_builtin = { path = \"<TMP>/source/builtin\" }\nverus_builtin_macros = { path = \"<TMP>/source/builtin_macros\" }\n\n[package.metadata.verus]\nverify = true\n\n[profile.dev.build-override]\nopt-level = 0\n",
+    "args": [
+     "verus",
+     "verify",
+     "-p",
+     "vi_macro_profile",
+     "--",
+     "--log",
+     "smt",
+     "--log-dir",
+     "<TMP>/work/o0/log"
+    ],
+    "cwd": "<TMP>/work/o0/proj",
+    "env": {
+     "CARGO_TARGET_DIR": "<TMP>/work/o0/target",
+     "VERUS_Z3_PATH": "<TMP>/source/z3"
+    },
+    "tool": "cargo-verus"
+   }
+  ],
+  "returncode": 1,
+  "stdout": []
+ },
+ "timing_order": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      1 339416a37f37cc4e",
+   "      1 68dd216bc0bb5011",
+   "      1 c8ac08015905f8b1",
+   "      1 e20b7305ba012c65"
+  ]
+ },
+ "timing_order_bad": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 1,
+  "stdout": [
+   "      1 e20b7305ba012c65",
+   "      1 e3b0c44298fc1c14"
+  ]
+ },
+ "timing_order_default": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "--output-json",
+     "--time",
+     "test.rs"
+    ],
+    "cwd": "<WORK>",
+    "env": {},
+    "tool": "verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      1 094edd99966884f4",
+   "      2 339416a37f37cc4e",
+   "      2 68dd216bc0bb5011",
+   "      1 b2a5460aa24dd022",
+   "      2 c8ac08015905f8b1",
+   "      2 e20b7305ba012c65"
+  ]
+ },
+ "trigger_choice": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/1",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<TMP>/install/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/2",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<TMP>/install/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/3",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<TMP>/install/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/4",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<TMP>/install/z3"
+    },
+    "tool": "verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      2 a4fd3d6eddc7a0a0 xy xy xy xy",
+   "      2 c14248385c55a8e8 xy xz xy xz"
+  ]
+ },
+ "trigger_choice_fails": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/1",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<TMP>/install/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/2",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<TMP>/install/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/3",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "<TMP>/install/z3"
+    },
+    "tool": "verus"
+   }
+  ],
+  "returncode": 1,
+  "stdout": [
+   "      1 a4fd3d6eddc7a0a0 xy xy xy xy",
+   "      1 c14248385c55a8e8 xy xz xy xz"
+  ]
+ },
+ "trigger_choice_z3": {
+  "calls": [
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/1",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "/opt/z3"
+    },
+    "tool": "verus"
+   },
+   {
+    "args": [
+     "--crate-type=lib",
+     "<TMP>/vsrc/examples/guide/traits.rs",
+     "--log-dir",
+     "<WORK>/2",
+     "--log",
+     "smt-transcript"
+    ],
+    "cwd": "<TMP>",
+    "env": {
+     "VERUS_Z3_PATH": "/opt/z3"
+    },
+    "tool": "verus"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      1 a4fd3d6eddc7a0a0 xy xy xy xy",
+   "      1 c14248385c55a8e8 xy xz xy xz"
+  ]
+ },
+ "z3_fails": {
+  "calls": [
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   }
+  ],
+  "returncode": 1,
+  "stdout": []
+ },
+ "z3_no_rlimit": {
+  "calls": [
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   }
+  ],
+  "returncode": 1,
+  "stdout": []
+ },
+ "z3_rlimit": {
+  "calls": [
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      2 rlimit-counts: 1000 1050 | answers: unknown sat",
+   "      1 rlimit-counts: 1000 1050 | answers: unknown unsat",
+   "      2 rlimit-counts: 1007 1057 | answers: unknown sat",
+   "      1 rlimit-counts: 1007 1057 | answers: unknown unsat"
+  ]
+ },
+ "z3_rlimit_default": {
+  "calls": [
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   },
+   {
+    "args": [
+     "-smt2",
+     "-in"
+    ],
+    "cwd": "<TMP>",
+    "env": {},
+    "stdin_bytes": 53623,
+    "tool": "z3"
+   }
+  ],
+  "returncode": 0,
+  "stdout": [
+   "      6 rlimit-counts: 1000 1050 | answers: unknown sat",
+   "      4 rlimit-counts: 1000 1050 | answers: unknown unsat",
+   "      7 rlimit-counts: 1007 1057 | answers: unknown sat",
+   "      3 rlimit-counts: 1007 1057 | answers: unknown unsat"
+  ]
+ }
+}
