@@ -37,7 +37,7 @@ With release `0.2026.10.04.426d8b0`, the `times-ms` object of
   lists are sorted by elapsed time, which varies, and ties fall back to
   `HashMap` order.
 
-`repro.sh` gave 10 different name orders in 10 runs.
+`repro.py` gave 10 different name orders in 10 runs.
 
 **Impact:** byte comparisons of `--output-json` output see spurious
 differences even when the times are masked.
