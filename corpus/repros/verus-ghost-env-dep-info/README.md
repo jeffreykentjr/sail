@@ -1,7 +1,7 @@
 # Ghost-only environment reads are missing from the final dep-info
 
 `lib.rs` reads `ORDINARY_PROOF_FLAG` with `option_env!` only inside a
-`proof fn`. `repro.sh CARGO_VERUS [WORK_DIR]` creates a crate with
+`proof fn`. `repro.py CARGO_VERUS [WORK_DIR]` creates a crate with
 `cargo verus new --lib`, verifies it with the flag set, prints the final
 dep-info's environment declarations, then verifies with the flag removed in
 the same target and in a new one.

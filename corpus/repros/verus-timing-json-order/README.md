@@ -10,11 +10,11 @@
 `test.rs` has eight functions in the root module and two in each of three
 submodules. With `--output-json --time`, the `times-ms` report lists modules
 by elapsed time and each module's `function-breakdown` in `HashMap` order.
-`repro.sh` prints one digest per run of the *names* in those lists (the
+`repro.py` prints one digest per run of the *names* in those lists (the
 times are left out):
 
 ```
-$ ./repro.sh <install dir> 10
+$ ./repro.py <install dir> 10
    1 15e81c1a8341e778
    1 19fcad6fed8b5cec
    ... (10 distinct orders in 10 runs, stock release, macOS arm64)

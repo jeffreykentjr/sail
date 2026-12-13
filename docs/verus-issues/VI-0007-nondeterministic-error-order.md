@@ -49,7 +49,7 @@ verdicts and the set of errors are unaffected.
 deterministic order (for example module order), or document that the order
 is unspecified with more than one thread.
 
-**Reproduction:** `repro.sh <install dir> 12 8` next to `test.rs` counts
+**Reproduction:** `repro.py <install dir> 12 8` next to `test.rs` counts
 distinct stderr outputs over 12 runs.
 
 ## Sail fork

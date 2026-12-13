@@ -43,7 +43,7 @@ byte-identical SMT logs for `-C metadata=aaa` and `-C metadata=bbb`, the fork
 
 ## Reproduction
 
-`repro.sh <built Verus source dir>` verifies the one-crate `lib.rs` (one
+`repro.py <built Verus source dir>` verifies the one-crate `lib.rs` (one
 closure, one trait impl) with `cargo verus verify` twice, with the
 proc-macro crates at opt-level 0 and 3, and compares the `--log smt` trees.
 On fork `9c0ca7e7` (local Linux x86-64, 2026-10-20) the crate's

@@ -28,7 +28,7 @@ so is the answer (`unsat`). The `rlimit-count` reported after the check is
 not:
 
 ```
-$ ./repro.sh <pinned z3> 20
+$ ./repro.py <pinned z3> 20
    5 rlimit-counts: 26688 26706 41645 | answers: unsat
   15 rlimit-counts: 26688 26706 41647 | answers: unsat
 ```

@@ -27,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GOLDEN = HERE / "testdata/repro-ports.json"
 RECORD = os.environ.get("REPRO_TEST_RECORD") == "1"
-IMPL = os.environ.get("REPRO_TEST_IMPL", "sh")
+IMPL = os.environ.get("REPRO_TEST_IMPL", "py")
 LOG_ENV = "ORDINARY_PROOF_FLAG,SAIL_CACHE_DIR,VERUS_Z3_PATH,CARGO_TARGET_DIR"
 
 

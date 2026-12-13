@@ -9,12 +9,12 @@
 ## What happens
 
 `before.rs` and `after.rs` differ only by one empty function added to module
-`m1`. Module `m2`, which has one closure, is identical in both. `repro.sh`
+`m1`. Module `m2`, which has one closure, is identical in both. `repro.py`
 verifies each with `--log smt` and compares `m2.smt2` without its `;;`
 comment lines:
 
 ```
-$ ./repro.sh <stock install dir>
+$ ./repro.py <stock install dir>
 m2 differs:
 < (declare-sort anonymous_closure%9. 0)
 > (declare-sort anonymous_closure%10. 0)
