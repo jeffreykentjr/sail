@@ -150,7 +150,7 @@ def run(args, entries):
     if args.frozen_candidate and (args.frozen_candidate != source["head"] or source["status"]):
         raise ValueError("frozen candidate must equal the full clean source HEAD")
     input_paths = [Path(value["path"]) for value in binaries.values()]
-    input_paths += [CATALOGUE, ROOT / "scripts/perf-corpus.py", ROOT / "scripts/perf-real.sh"]
+    input_paths += [CATALOGUE, ROOT / "scripts/perf-corpus.py", ROOT / "scripts/perf-real.py"]
     input_paths += [ROOT / "corpus" / name for name in
                     ("corpus.toml", "performance-candidates.toml", "toolchain.toml")]
     if args.sail_verus_build:
@@ -215,7 +215,7 @@ def run(args, entries):
                         timing_env["RUSTUP_TOOLCHAIN"] = pins["verus"]["rust_toolchain"]
                     if env.get("SAIL_VERUS_HOME"):
                         timing_env["SAIL_PERF_STOCK_HOME"] = env["SAIL_VERUS_HOME"]
-                    outcome = execute([str(ROOT / "scripts/perf-real.sh"), "run",
+                    outcome = execute([str(ROOT / "scripts/perf-real.py"), "run",
                                        entry["managed"], rounds], directory / "managed.log", timing_env)
                     record["commands"].append(outcome)
                     record["timing_scope"] = "managed-cold-unchanged-comment-only"

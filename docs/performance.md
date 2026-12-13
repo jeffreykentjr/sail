@@ -231,7 +231,7 @@ To repeat a project's measurement, put the installed `bin/`, stock Verus and
 RUSTUP_TOOLCHAIN=1.99.1 SAIL_PERF_VSTD=registry SAIL_PERF_VERUS_TIMES=0 \
 SAIL_PERF_EDITS="body-early fail fix" SAIL_PERF_REVERT="body-early fix" \
 SAIL_PERF_NOOPS=0 SAIL_PERF_UNCHANGED=2 SAIL_PERF_NOREPLAY=1 \
-  scripts/perf-real.sh run vest 6    # vest also takes SAIL_PERF_VERUS_ARGS="--rlimit 100"
+  scripts/perf-real.py run vest 6    # vest also takes SAIL_PERF_VERUS_ARGS="--rlimit 100"
 ```
 
 For Anvil, leave `RUSTUP_TOOLCHAIN` unset so that its own toolchain file
@@ -489,10 +489,10 @@ of such lanes through `scripts/perf-fleet.py`; timed rows for a release claim
 use its quiet bare-metal profile. See
 [perf fleets](testing.md#perf-fleets).
 
-For narrower investigations, `scripts/perf-loops.sh demo|vest ROUNDS` measures
-the ordinary CLI loop, `scripts/perf-agents.sh vest AGENTS ROUNDS` measures
-concurrency, and `scripts/perf-real.sh` exercises individual real projects.
-These need the Sail/shim pair, stock Verus, `git`, `perl` and `awk`; set
+For narrower investigations, `scripts/perf-loops.py demo|vest ROUNDS` measures
+the ordinary CLI loop, `scripts/perf-agents.py vest AGENTS ROUNDS` measures
+concurrency, and `scripts/perf-real.py` exercises individual real projects.
+These need the Sail/shim pair, stock Verus, and `git`; set
 `SAIL_PERF_MACHINE` and keep `SAIL_PERF_OUT` outside a Cargo project.
 Each script stops the daemon serving an arm's cache with
 `scripts/sail-stop-daemon.py`, which asks `sail status --json` for that

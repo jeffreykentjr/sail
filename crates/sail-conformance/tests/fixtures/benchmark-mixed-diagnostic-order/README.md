@@ -3,7 +3,7 @@
 Complete diagnostic blocks extracted, in original order, from the first
 IronKV failing-edit block of the native `d18961a1` / fork `4cd6bd5f` matrix
 (c7i.8xlarge, us-east-1, 2026-11-01). The pinned corpus and edit recipe are
-`corpus/corpus.toml` and `scripts/perf-real.sh`'s IronKV `fail` edit.
+`corpus/corpus.toml` and `scripts/perf-real.py`'s IronKV `fail` edit.
 
 Both arms exit 101 and print the same assertion error, three recommendation
 warnings, locations and 312-verified/one-error summary. The stock arm prints

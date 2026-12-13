@@ -27,7 +27,7 @@ and edit invalidation, scheduling-policy versus declared ghost-read changes,
 exact focused replay and independent whole-target verification afterward.
 Oversized private output declines capture.
 
-`scripts/perf-real.sh` records `SAIL_PERF_BACKGROUND_PREPARE=0|1` when supplied;
+`scripts/perf-real.py` records `SAIL_PERF_BACKGROUND_PREPARE=0|1` when supplied;
 unset retains the product default. Use the explicit off control to isolate
 full-path cost, and compare default-enabled immediate and delayed calls separately.
 A diagnostic run does not qualify a performance selection.
@@ -38,7 +38,7 @@ change. Without this setting the arm retains its explicit development runtime
 override. The stock arm, selectors, output checks and report classifications
 are unchanged.
 
-`scripts/perf-real.sh` wraps each measured command with `python3 -I
+`scripts/perf-real.py` wraps each measured command with `python3 -I
 scripts/perf-mem.py`. Each `rN/MODE.PHASE.memory.json` records process-tree
 peak RSS, largest accounted child high-water RSS and separate daemon peak RSS,
 in KiB. Tree and daemon peaks sample every 50 ms; shared pages are counted per

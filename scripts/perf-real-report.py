@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables for scripts/perf-real.sh.
+"""Tables for scripts/perf-real.py.
 
     perf-real-report.py OUT_DIR          timing, cache and time-breakdown tables
     perf-real-report.py --det DET_DIR    SMT-log comparison of a `det` run

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frozen incidental edits for perf-real.sh; never rewrites fetched sources.
+"""Frozen incidental edits for perf-real.py; never rewrites fetched sources.
 
 `check CORPUS` validates all source pins and edit round trips without Verus.
 `list PROJECT` emits perf-real edit records. `apply PROJECT ID PRISTINE COPY`

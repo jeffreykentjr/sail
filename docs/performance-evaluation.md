@@ -80,7 +80,7 @@ manifest or runner changes during the run. Git warnings or failed source
 inventory also refuse capture. An exit of zero says the requested
 comparisons and captures completed.
 
-Managed workloads use `perf-real.sh`: cold, first and second unchanged calls,
+Managed workloads use `perf-real.py`: cold, first and second unchanged calls,
 an unchanged call with replay disabled and a comment edit. Direct units use
 `sail-bench cold` and `warm`, each with the existing per-run comparator and a
 validated fork on the Sail side. Direct warm results measure query-cache
@@ -94,7 +94,7 @@ identity and can invalidate a shipped vstd profile. Keep those environments
 and their cold results separate.
 
 The existing targeted body/failure/fix/revert recipes remain available in
-`perf-real.sh`. The new managed roots currently have no qualified targeted
+`perf-real.py`. The new managed roots currently have no qualified targeted
 edit catalogue; their comment-only captures do not establish real-edit,
 specification-edit or failure/fix acceptance. Feature variants likewise need
 explicit same-argument stock controls. Keep those coverage gaps visible.

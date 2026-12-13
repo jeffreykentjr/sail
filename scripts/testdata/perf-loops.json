@@ -1,0 +1,3974 @@
+{
+ "agents-bad-number": {
+  "exit": 2,
+  "stdout": [],
+  "stderr": [
+   "AGENTS and ROUNDS must be numbers"
+  ],
+  "tree": null,
+  "calls": []
+ },
+ "agents-demo": {
+  "exit": 0,
+  "stdout": [
+   "setting up 3 copies",
+   "project: demo; agents: 3; rounds: 2; output: <root>/out",
+   "machine: test machine; <host>",
+   "load average",
+   "warm-up (serial): one job per copy",
+   "  round 1 serial     N s, 3/3 jobs completed",
+   "warm-up (default): one job per copy",
+   "  round 1 default    N s, 3/3 jobs completed",
+   "  round 2 default    N s, 3/3 jobs completed",
+   "  round 2 serial     N s, 3/3 jobs completed",
+   "load average",
+   "",
+   "| Daemon | 3 agents finish, median (min-max) s |",
+   "|---|---:|",
+   "| one job at a time (`SAIL_JOB_WORKERS=1`) | N (N-N) |",
+   "| default workers | N (N-N) |",
+   "",
+   "Speedup of the default over one at a time: Nx"
+  ],
+  "stderr": [],
+  "tree": {
+   "a1/": null,
+   "a1/Cargo.toml": [
+    "[package]",
+    "name = \"a1\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "a1/src/": null,
+   "a1/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub fn f() {}",
+    "",
+    "} // verus!",
+    "// perf-agents round 1 arm serial",
+    "// perf-agents round 1 arm default",
+    "// perf-agents round 2 arm default",
+    "// perf-agents round 2 arm serial"
+   ],
+   "a2/": null,
+   "a2/Cargo.toml": [
+    "[package]",
+    "name = \"a2\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "a2/src/": null,
+   "a2/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub fn f() {}",
+    "",
+    "} // verus!",
+    "// perf-agents round 1 arm serial",
+    "// perf-agents round 1 arm default",
+    "// perf-agents round 2 arm default",
+    "// perf-agents round 2 arm serial"
+   ],
+   "a3/": null,
+   "a3/Cargo.toml": [
+    "[package]",
+    "name = \"a3\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "a3/src/": null,
+   "a3/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub fn f() {}",
+    "",
+    "} // verus!",
+    "// perf-agents round 1 arm serial",
+    "// perf-agents round 1 arm default",
+    "// perf-agents round 2 arm default",
+    "// perf-agents round 2 arm serial"
+   ],
+   "c/": null,
+   "c/fake-running": [],
+   "c/fake-stats.json": [
+    "{\"hellos\": 18, \"gets\": 54, \"hits\": 36, \"puts\": 18}"
+   ],
+   "c/fake-stats.lock": [],
+   "c/jobs/": null,
+   "c/jobs/a1-1": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a1-1.status": [
+    "job a1-1: Completed"
+   ],
+   "c/jobs/a1-2": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a1-2.status": [
+    "job a1-2: Completed"
+   ],
+   "c/jobs/a1-3": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a1-3.status": [
+    "job a1-3: Completed"
+   ],
+   "c/jobs/a1-4": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a1-4.status": [
+    "job a1-4: Completed"
+   ],
+   "c/jobs/a1-5": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a1-5.status": [
+    "job a1-5: Completed"
+   ],
+   "c/jobs/a1-6": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a1-6.status": [
+    "job a1-6: Completed"
+   ],
+   "c/jobs/a2-1": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a2-1.status": [
+    "job a2-1: Completed"
+   ],
+   "c/jobs/a2-2": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a2-2.status": [
+    "job a2-2: Completed"
+   ],
+   "c/jobs/a2-3": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a2-3.status": [
+    "job a2-3: Completed"
+   ],
+   "c/jobs/a2-4": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a2-4.status": [
+    "job a2-4: Completed"
+   ],
+   "c/jobs/a2-5": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a2-5.status": [
+    "job a2-5: Completed"
+   ],
+   "c/jobs/a2-6": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a2-6.status": [
+    "job a2-6: Completed"
+   ],
+   "c/jobs/a3-1": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a3-1.status": [
+    "job a3-1: Completed"
+   ],
+   "c/jobs/a3-2": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a3-2.status": [
+    "job a3-2: Completed"
+   ],
+   "c/jobs/a3-3": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a3-3.status": [
+    "job a3-3: Completed"
+   ],
+   "c/jobs/a3-4": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a3-4.status": [
+    "job a3-4: Completed"
+   ],
+   "c/jobs/a3-5": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a3-5.status": [
+    "job a3-5: Completed"
+   ],
+   "c/jobs/a3-6": [
+    "{\"status\": \"verified\"}"
+   ],
+   "c/jobs/a3-6.status": [
+    "job a3-6: Completed"
+   ],
+   "header.txt": [
+    "project: demo; agents: 3; rounds: 2; output: <root>/out",
+    "machine: test machine; <host>",
+    "load average",
+    "load average"
+   ],
+   "r1-default-a1.end": [
+    "N"
+   ],
+   "r1-default-a1.log": [
+    "{\"status\": \"verified\"}",
+    "job a1-4: Completed"
+   ],
+   "r1-default-a2.end": [
+    "N"
+   ],
+   "r1-default-a2.log": [
+    "{\"status\": \"verified\"}",
+    "job a2-4: Completed"
+   ],
+   "r1-default-a3.end": [
+    "N"
+   ],
+   "r1-default-a3.log": [
+    "{\"status\": \"verified\"}",
+    "job a3-4: Completed"
+   ],
+   "r1-serial-a1.end": [
+    "N"
+   ],
+   "r1-serial-a1.log": [
+    "{\"status\": \"verified\"}",
+    "job a1-2: Completed"
+   ],
+   "r1-serial-a2.end": [
+    "N"
+   ],
+   "r1-serial-a2.log": [
+    "{\"status\": \"verified\"}",
+    "job a2-2: Completed"
+   ],
+   "r1-serial-a3.end": [
+    "N"
+   ],
+   "r1-serial-a3.log": [
+    "{\"status\": \"verified\"}",
+    "job a3-2: Completed"
+   ],
+   "r2-default-a1.end": [
+    "N"
+   ],
+   "r2-default-a1.log": [
+    "{\"status\": \"verified\"}",
+    "job a1-5: Completed"
+   ],
+   "r2-default-a2.end": [
+    "N"
+   ],
+   "r2-default-a2.log": [
+    "{\"status\": \"verified\"}",
+    "job a2-5: Completed"
+   ],
+   "r2-default-a3.end": [
+    "N"
+   ],
+   "r2-default-a3.log": [
+    "{\"status\": \"verified\"}",
+    "job a3-5: Completed"
+   ],
+   "r2-serial-a1.end": [
+    "N"
+   ],
+   "r2-serial-a1.log": [
+    "{\"status\": \"verified\"}",
+    "job a1-6: Completed"
+   ],
+   "r2-serial-a2.end": [
+    "N"
+   ],
+   "r2-serial-a2.log": [
+    "{\"status\": \"verified\"}",
+    "job a2-6: Completed"
+   ],
+   "r2-serial-a3.end": [
+    "N"
+   ],
+   "r2-serial-a3.log": [
+    "{\"status\": \"verified\"}",
+    "job a3-6: Completed"
+   ],
+   "results.tsv": [
+    [
+     "1",
+     "serial",
+     "T",
+     "3"
+    ],
+    [
+     "1",
+     "default",
+     "T",
+     "3"
+    ],
+    [
+     "2",
+     "default",
+     "T",
+     "3"
+    ],
+    [
+     "2",
+     "serial",
+     "T",
+     "3"
+    ]
+   ],
+   "table.md": [
+    "| Daemon | 3 agents finish, median (min-max) s |",
+    "|---|---:|",
+    "| one job at a time (`SAIL_JOB_WORKERS=1`) | N (N-N) |",
+    "| default workers | N (N-N) |",
+    "",
+    "Speedup of the default over one at a time: Nx"
+   ],
+   "warmup-default-a1.log": [
+    "{\"status\": \"verified\"}",
+    "job a1-3: Completed"
+   ],
+   "warmup-default-a2.log": [
+    "{\"status\": \"verified\"}",
+    "job a2-3: Completed"
+   ],
+   "warmup-default-a3.log": [
+    "{\"status\": \"verified\"}",
+    "job a3-3: Completed"
+   ],
+   "warmup-serial-a1.log": [
+    "{\"status\": \"verified\"}",
+    "job a1-1: Completed"
+   ],
+   "warmup-serial-a2.log": [
+    "{\"status\": \"verified\"}",
+    "job a2-1: Completed"
+   ],
+   "warmup-serial-a3.log": [
+    "{\"status\": \"verified\"}",
+    "job a3-1: Completed"
+   ]
+  },
+  "calls": [
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a1-1",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a2153d48cf2145a5"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a1-2",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a1-3",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a1-4",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "f80f210eebdce26d"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a1-5",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b31a9db72bb24cbd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a1-6",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f06cb65793ca534"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a2-1",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a2153d48cf2145a5"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a2-2",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a2-3",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a2-4",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "f80f210eebdce26d"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a2-5",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b31a9db72bb24cbd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a2-6",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f06cb65793ca534"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a3-1",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a2153d48cf2145a5"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a3-2",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a3-3",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a3-4",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "f80f210eebdce26d"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a3-5",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b31a9db72bb24cbd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "logs",
+     "a3-6",
+     "--follow"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f06cb65793ca534"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a1-1"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a2153d48cf2145a5"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a1-2"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a1-3"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a1-4"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "f80f210eebdce26d"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a1-5"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b31a9db72bb24cbd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a1-6"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f06cb65793ca534"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a2-1"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a2153d48cf2145a5"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a2-2"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a2-3"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a2-4"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "f80f210eebdce26d"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a2-5"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b31a9db72bb24cbd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a2-6"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f06cb65793ca534"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a3-1"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a2153d48cf2145a5"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a3-2"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a3-3"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a3-4"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "f80f210eebdce26d"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a3-5"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b31a9db72bb24cbd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "jobs",
+     "status",
+     "a3-6"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f06cb65793ca534"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f06cb65793ca534"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "7441706642e7e352"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a2153d48cf2145a5"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b31a9db72bb24cbd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "f80f210eebdce26d"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a1",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "0fe9db2a5d21cde0"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a1",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "29a06e990d8fddfd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a1",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b167b7022da2a2e1"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a1",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "29a06e990d8fddfd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a1",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "8d2f36e4d083404b"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a1",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b53c65725b539d0b"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a2",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "0fe9db2a5d21cde0"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a2",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "29a06e990d8fddfd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a2",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b167b7022da2a2e1"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a2",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "29a06e990d8fddfd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a2",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "8d2f36e4d083404b"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a2",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b53c65725b539d0b"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a3",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "0fe9db2a5d21cde0"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a3",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "29a06e990d8fddfd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a3",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_JOB_WORKERS": "1",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b167b7022da2a2e1"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a3",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "29a06e990d8fddfd"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a3",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "8d2f36e4d083404b"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify",
+     "--background",
+     "--output",
+     "json"
+    ],
+    "cwd": "<root>/out/a3",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "b53c65725b539d0b"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "a1"
+    ],
+    "cwd": "<root>/out",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "a2"
+    ],
+    "cwd": "<root>/out",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "2f5a16a22d743dd6"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "a3"
+    ],
+    "cwd": "<root>/out",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/c",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "1631600c261b3446"
+   }
+  ]
+ },
+ "agents-no-results": {
+  "exit": 2,
+  "stdout": [
+   "Several agents on one Sail daemon, for docs/performance.md.",
+   "",
+   "  scripts/perf-agents.sh demo|vest [AGENTS] [ROUNDS]   (defaults 4 and 3)",
+   "  scripts/perf-agents.sh report OUT_DIR [AGENTS]        (table of an earlier run)",
+   "",
+   "AGENTS separate copies of the project (separate Cargo workspaces) share one",
+   "daemon and one cache. Each copy is verified once per arm as a warm-up (the",
+   "job environment, including SAIL_JOB_WORKERS, is part of the proof context,",
+   "so each arm has its own compiled dependencies and receipts). In each round,",
+   "every agent appends a comment to a source file and submits",
+   "`sail verify --background` at the same moment, then follows its job to the",
+   "end. The round's time is from submission until the last job finishes.",
+   "Two arms alternate by round, each with a freshly started daemon:",
+   "  serial    SAIL_JOB_WORKERS=1 (one job at a time, the behaviour before L15)",
+   "  default   SAIL_JOB_WORKERS unset (a quarter of the cores, 1 to 4)",
+   "",
+   "Projects and environment are those of scripts/perf-loops.sh",
+   "(SAIL_PERF_OUT, SAIL_PERF_VEST_SRC, SAIL_PERF_MACHINE)."
+  ],
+  "stderr": [],
+  "tree": null,
+  "calls": []
+ },
+ "loops-bad-baseline": {
+  "exit": 2,
+  "stdout": [
+   "project: demo (cargo verus new demo + 4 functions)",
+   "machine: test machine; <host>",
+   "sail: sail N.0-fake (test) at <root>/bin/sail",
+   "verus: N.N.fake",
+   "rounds: 1; output: <root>/out",
+   "load average"
+  ],
+  "stderr": [
+   "baseline name must be [a-z0-9-]: Bad=/nowhere"
+  ],
+  "tree": {
+   "header.txt": [
+    "project: demo (cargo verus new demo + 4 functions)",
+    "machine: test machine; <host>",
+    "sail: sail 0.0.0-fake (test) at <root>/bin/sail",
+    "verus: 0.2026.10.18.fake",
+    "rounds: 1; output: <root>/out",
+    "load average"
+   ],
+   "results.tsv": []
+  },
+  "calls": [
+   {
+    "tool": "sail",
+    "args": [
+     "--version"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "verus",
+    "args": [
+     "--version"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   }
+  ]
+ },
+ "loops-bad-rounds": {
+  "exit": 2,
+  "stdout": [],
+  "stderr": [
+   "ROUNDS must be a number"
+  ],
+  "tree": null,
+  "calls": []
+ },
+ "loops-demo": {
+  "exit": 0,
+  "stdout": [
+   "project: demo (cargo verus new demo + 4 functions)",
+   "machine: test machine; <host>",
+   "sail: sail N.0-fake (test) at <root>/bin/sail",
+   "verus: N.N.fake",
+   "rounds: 2; output: <root>/out",
+   "load average",
+   "baseline sail@old: sail N.0-fake (test) at <root>/old",
+   "  round 1 plain       cold      N s  exit 0",
+   "  round 1 plain       warm      N s  exit 0",
+   "  round 1 plain       edit      N s  exit 0",
+   "  round 1 plain       fail      N s  exit 1",
+   "  round 1 plain       fix       N s  exit 0",
+   "  round 1 plain       warm2     N s  exit 0",
+   "  round 1 sail        cold      N s  exit 0",
+   "  round 1 sail        warm      N s  exit 0",
+   "  round 1 sail        edit      N s  exit 0",
+   "  round 1 sail        fail      N s  exit 1",
+   "  round 1 sail        fix       N s  exit 0",
+   "  round 1 sail        warm2     N s  exit 0",
+   "  round 1 mcp         mcp1      N s  exit 0",
+   "  round 1 mcp         mcp2      N s  exit 0",
+   "  round 1 sail@old    cold      N s  exit 0",
+   "  round 1 sail@old    warm      N s  exit 0",
+   "  round 1 sail@old    edit      N s  exit 0",
+   "  round 1 sail@old    fail      N s  exit 1",
+   "  round 1 sail@old    fix       N s  exit 0",
+   "  round 1 sail@old    warm2     N s  exit 0",
+   "  round 2 sail        cold      N s  exit 0",
+   "  round 2 sail        warm      N s  exit 0",
+   "  round 2 sail        edit      N s  exit 0",
+   "  round 2 sail        fail      N s  exit 1",
+   "  round 2 sail        fix       N s  exit 0",
+   "  round 2 sail        warm2     N s  exit 0",
+   "  round 2 mcp         mcp1      N s  exit 0",
+   "  round 2 mcp         mcp2      N s  exit 0",
+   "  round 2 sail@old    cold      N s  exit 0",
+   "  round 2 sail@old    warm      N s  exit 0",
+   "  round 2 sail@old    edit      N s  exit 0",
+   "  round 2 sail@old    fail      N s  exit 1",
+   "  round 2 sail@old    fix       N s  exit 0",
+   "  round 2 sail@old    warm2     N s  exit 0",
+   "  round 2 plain       cold      N s  exit 0",
+   "  round 2 plain       warm      N s  exit 0",
+   "  round 2 plain       edit      N s  exit 0",
+   "  round 2 plain       fail      N s  exit 1",
+   "  round 2 plain       fix       N s  exit 0",
+   "  round 2 plain       warm2     N s  exit 0",
+   "load average",
+   "",
+   "Wall seconds, median (min-max) over 2 round(s):",
+   "",
+   "| Mode | cold | warm | edit | fail | fix | warm2 |",
+   "|---|---:|---:|---:|---:|---:|---:|",
+   "| `cargo verus verify` | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) |",
+   "| `sail verify` | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) |",
+   "| `sail verify` (old) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) |",
+   "",
+   "MCP `verify` on unchanged code, call 1 of one session: N s (N-N)",
+   "",
+   "MCP `verify` on unchanged code, call 2 of one session: N s (N-N)",
+   "",
+   "exit codes: identical across modes; only the failing edit fails"
+  ],
+  "stderr": [],
+  "tree": {
+   "header.txt": [
+    "project: demo (cargo verus new demo + 4 functions)",
+    "machine: test machine; <host>",
+    "sail: sail 0.0.0-fake (test) at <root>/bin/sail",
+    "verus: 0.2026.10.18.fake",
+    "rounds: 2; output: <root>/out",
+    "load average",
+    "baseline sail@old: sail 0.0.0-fake (test) at <root>/old",
+    "load average"
+   ],
+   "r1/": null,
+   "r1/c-plain/": null,
+   "r1/c-sail/": null,
+   "r1/c-sail/fake-running": [],
+   "r1/c-sail/fake-stats.json": [
+    "{\"hellos\": 8, \"gets\": 24, \"hits\": 16, \"puts\": 8}"
+   ],
+   "r1/c-sail/fake-stats.lock": [],
+   "r1/c-sail-old/": null,
+   "r1/c-sail-old/fake-running": [],
+   "r1/c-sail-old/fake-stats.json": [
+    "{\"hellos\": 6, \"gets\": 18, \"hits\": 12, \"puts\": 6}"
+   ],
+   "r1/c-sail-old/fake-stats.lock": [],
+   "r1/mcp/": null,
+   "r1/mcp/reply-2.json": [
+    "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"verified\"}],\"isError\":false}}"
+   ],
+   "r1/mcp/reply-3.json": [
+    "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"verified\"}],\"isError\":false}}"
+   ],
+   "r1/mcp/stderr": [],
+   "r1/plain-proj/": null,
+   "r1/plain-proj/Cargo.toml": [
+    "[package]",
+    "name = \"plain-proj\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "r1/plain-proj/src/": null,
+   "r1/plain-proj/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub open spec fn sum_to(n: nat) -> nat",
+    "    decreases n,",
+    "{",
+    "    if n == 0 { 0 } else { n + sum_to((n - 1) as nat) }",
+    "}",
+    "",
+    "pub proof fn lemma_sum_to_monotone(a: nat, b: nat)",
+    "    requires",
+    "        a <= b,",
+    "    ensures",
+    "        sum_to(a) <= sum_to(b),",
+    "    decreases b,",
+    "{",
+    "    if a < b {",
+    "        lemma_sum_to_monotone(a, (b - 1) as nat);",
+    "    }",
+    "}",
+    "",
+    "pub fn max(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r >= a && r >= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if b > a { b } else { a }",
+    "}",
+    "",
+    "pub fn find(v: &Vec<u64>, x: u64) -> (r: Option<usize>)",
+    "    ensures",
+    "        match r {",
+    "            Some(i) => i < v.len() && v[i as int] == x,",
+    "            None => forall|j: int| 0 <= j < v.len() ==> v[j] != x,",
+    "        },",
+    "{",
+    "    let mut i = 0;",
+    "    while i < v.len()",
+    "        invariant",
+    "            i <= v.len(),",
+    "            forall|j: int| 0 <= j < i ==> v[j] != x,",
+    "        decreases v.len() - i,",
+    "    {",
+    "        if v[i] == x {",
+    "            return Some(i);",
+    "        }",
+    "        i += 1;",
+    "    }",
+    "    None",
+    "}",
+    "",
+    "pub fn count_to(n: u64) -> (r: u64)",
+    "    ensures",
+    "        r == n,",
+    "{",
+    "    let mut i: u64 = 0;",
+    "    while i < n",
+    "        invariant",
+    "            i <= n,",
+    "        decreases n - i,",
+    "    {",
+    "        i += 1;",
+    "    }",
+    "    i",
+    "}",
+    "",
+    "pub fn min(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r <= a && r <= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if a <= b { a } else { b }",
+    "}",
+    "",
+    "} // verus!"
+   ],
+   "r1/plain.cold.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/plain.edit.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/plain.fail.log": [
+    "error: postcondition not satisfied"
+   ],
+   "r1/plain.fix.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/plain.warm.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/plain.warm2.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail-old-proj/": null,
+   "r1/sail-old-proj/Cargo.toml": [
+    "[package]",
+    "name = \"sail-old-proj\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "r1/sail-old-proj/src/": null,
+   "r1/sail-old-proj/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub open spec fn sum_to(n: nat) -> nat",
+    "    decreases n,",
+    "{",
+    "    if n == 0 { 0 } else { n + sum_to((n - 1) as nat) }",
+    "}",
+    "",
+    "pub proof fn lemma_sum_to_monotone(a: nat, b: nat)",
+    "    requires",
+    "        a <= b,",
+    "    ensures",
+    "        sum_to(a) <= sum_to(b),",
+    "    decreases b,",
+    "{",
+    "    if a < b {",
+    "        lemma_sum_to_monotone(a, (b - 1) as nat);",
+    "    }",
+    "}",
+    "",
+    "pub fn max(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r >= a && r >= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if b > a { b } else { a }",
+    "}",
+    "",
+    "pub fn find(v: &Vec<u64>, x: u64) -> (r: Option<usize>)",
+    "    ensures",
+    "        match r {",
+    "            Some(i) => i < v.len() && v[i as int] == x,",
+    "            None => forall|j: int| 0 <= j < v.len() ==> v[j] != x,",
+    "        },",
+    "{",
+    "    let mut i = 0;",
+    "    while i < v.len()",
+    "        invariant",
+    "            i <= v.len(),",
+    "            forall|j: int| 0 <= j < i ==> v[j] != x,",
+    "        decreases v.len() - i,",
+    "    {",
+    "        if v[i] == x {",
+    "            return Some(i);",
+    "        }",
+    "        i += 1;",
+    "    }",
+    "    None",
+    "}",
+    "",
+    "pub fn count_to(n: u64) -> (r: u64)",
+    "    ensures",
+    "        r == n,",
+    "{",
+    "    let mut i: u64 = 0;",
+    "    while i < n",
+    "        invariant",
+    "            i <= n,",
+    "        decreases n - i,",
+    "    {",
+    "        i += 1;",
+    "    }",
+    "    i",
+    "}",
+    "",
+    "pub fn min(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r <= a && r <= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if a <= b { a } else { b }",
+    "}",
+    "",
+    "} // verus!"
+   ],
+   "r1/sail-proj/": null,
+   "r1/sail-proj/Cargo.toml": [
+    "[package]",
+    "name = \"sail-proj\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "r1/sail-proj/src/": null,
+   "r1/sail-proj/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub open spec fn sum_to(n: nat) -> nat",
+    "    decreases n,",
+    "{",
+    "    if n == 0 { 0 } else { n + sum_to((n - 1) as nat) }",
+    "}",
+    "",
+    "pub proof fn lemma_sum_to_monotone(a: nat, b: nat)",
+    "    requires",
+    "        a <= b,",
+    "    ensures",
+    "        sum_to(a) <= sum_to(b),",
+    "    decreases b,",
+    "{",
+    "    if a < b {",
+    "        lemma_sum_to_monotone(a, (b - 1) as nat);",
+    "    }",
+    "}",
+    "",
+    "pub fn max(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r >= a && r >= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if b > a { b } else { a }",
+    "}",
+    "",
+    "pub fn find(v: &Vec<u64>, x: u64) -> (r: Option<usize>)",
+    "    ensures",
+    "        match r {",
+    "            Some(i) => i < v.len() && v[i as int] == x,",
+    "            None => forall|j: int| 0 <= j < v.len() ==> v[j] != x,",
+    "        },",
+    "{",
+    "    let mut i = 0;",
+    "    while i < v.len()",
+    "        invariant",
+    "            i <= v.len(),",
+    "            forall|j: int| 0 <= j < i ==> v[j] != x,",
+    "        decreases v.len() - i,",
+    "    {",
+    "        if v[i] == x {",
+    "            return Some(i);",
+    "        }",
+    "        i += 1;",
+    "    }",
+    "    None",
+    "}",
+    "",
+    "pub fn count_to(n: u64) -> (r: u64)",
+    "    ensures",
+    "        r == n,",
+    "{",
+    "    let mut i: u64 = 0;",
+    "    while i < n",
+    "        invariant",
+    "            i <= n,",
+    "        decreases n - i,",
+    "    {",
+    "        i += 1;",
+    "    }",
+    "    i",
+    "}",
+    "",
+    "pub fn min(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r <= a && r <= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if a <= b { a } else { b }",
+    "}",
+    "",
+    "} // verus!"
+   ],
+   "r1/sail.cold.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail.edit.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail.fail.log": [
+    "error: postcondition not satisfied"
+   ],
+   "r1/sail.fix.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail.warm.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail.warm2.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail@old.cold.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail@old.edit.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail@old.fail.log": [
+    "error: postcondition not satisfied"
+   ],
+   "r1/sail@old.fix.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail@old.warm.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r1/sail@old.warm2.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/": null,
+   "r2/c-plain/": null,
+   "r2/c-sail/": null,
+   "r2/c-sail/fake-running": [],
+   "r2/c-sail/fake-stats.json": [
+    "{\"hellos\": 8, \"gets\": 24, \"hits\": 16, \"puts\": 8}"
+   ],
+   "r2/c-sail/fake-stats.lock": [],
+   "r2/c-sail-old/": null,
+   "r2/c-sail-old/fake-running": [],
+   "r2/c-sail-old/fake-stats.json": [
+    "{\"hellos\": 6, \"gets\": 18, \"hits\": 12, \"puts\": 6}"
+   ],
+   "r2/c-sail-old/fake-stats.lock": [],
+   "r2/mcp/": null,
+   "r2/mcp/reply-2.json": [
+    "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"verified\"}],\"isError\":false}}"
+   ],
+   "r2/mcp/reply-3.json": [
+    "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"verified\"}],\"isError\":false}}"
+   ],
+   "r2/mcp/stderr": [],
+   "r2/plain-proj/": null,
+   "r2/plain-proj/Cargo.toml": [
+    "[package]",
+    "name = \"plain-proj\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "r2/plain-proj/src/": null,
+   "r2/plain-proj/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub open spec fn sum_to(n: nat) -> nat",
+    "    decreases n,",
+    "{",
+    "    if n == 0 { 0 } else { n + sum_to((n - 1) as nat) }",
+    "}",
+    "",
+    "pub proof fn lemma_sum_to_monotone(a: nat, b: nat)",
+    "    requires",
+    "        a <= b,",
+    "    ensures",
+    "        sum_to(a) <= sum_to(b),",
+    "    decreases b,",
+    "{",
+    "    if a < b {",
+    "        lemma_sum_to_monotone(a, (b - 1) as nat);",
+    "    }",
+    "}",
+    "",
+    "pub fn max(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r >= a && r >= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if b > a { b } else { a }",
+    "}",
+    "",
+    "pub fn find(v: &Vec<u64>, x: u64) -> (r: Option<usize>)",
+    "    ensures",
+    "        match r {",
+    "            Some(i) => i < v.len() && v[i as int] == x,",
+    "            None => forall|j: int| 0 <= j < v.len() ==> v[j] != x,",
+    "        },",
+    "{",
+    "    let mut i = 0;",
+    "    while i < v.len()",
+    "        invariant",
+    "            i <= v.len(),",
+    "            forall|j: int| 0 <= j < i ==> v[j] != x,",
+    "        decreases v.len() - i,",
+    "    {",
+    "        if v[i] == x {",
+    "            return Some(i);",
+    "        }",
+    "        i += 1;",
+    "    }",
+    "    None",
+    "}",
+    "",
+    "pub fn count_to(n: u64) -> (r: u64)",
+    "    ensures",
+    "        r == n,",
+    "{",
+    "    let mut i: u64 = 0;",
+    "    while i < n",
+    "        invariant",
+    "            i <= n,",
+    "        decreases n - i,",
+    "    {",
+    "        i += 1;",
+    "    }",
+    "    i",
+    "}",
+    "",
+    "pub fn min(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r <= a && r <= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if a <= b { a } else { b }",
+    "}",
+    "",
+    "} // verus!"
+   ],
+   "r2/plain.cold.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/plain.edit.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/plain.fail.log": [
+    "error: postcondition not satisfied"
+   ],
+   "r2/plain.fix.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/plain.warm.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/plain.warm2.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail-old-proj/": null,
+   "r2/sail-old-proj/Cargo.toml": [
+    "[package]",
+    "name = \"sail-old-proj\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "r2/sail-old-proj/src/": null,
+   "r2/sail-old-proj/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub open spec fn sum_to(n: nat) -> nat",
+    "    decreases n,",
+    "{",
+    "    if n == 0 { 0 } else { n + sum_to((n - 1) as nat) }",
+    "}",
+    "",
+    "pub proof fn lemma_sum_to_monotone(a: nat, b: nat)",
+    "    requires",
+    "        a <= b,",
+    "    ensures",
+    "        sum_to(a) <= sum_to(b),",
+    "    decreases b,",
+    "{",
+    "    if a < b {",
+    "        lemma_sum_to_monotone(a, (b - 1) as nat);",
+    "    }",
+    "}",
+    "",
+    "pub fn max(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r >= a && r >= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if b > a { b } else { a }",
+    "}",
+    "",
+    "pub fn find(v: &Vec<u64>, x: u64) -> (r: Option<usize>)",
+    "    ensures",
+    "        match r {",
+    "            Some(i) => i < v.len() && v[i as int] == x,",
+    "            None => forall|j: int| 0 <= j < v.len() ==> v[j] != x,",
+    "        },",
+    "{",
+    "    let mut i = 0;",
+    "    while i < v.len()",
+    "        invariant",
+    "            i <= v.len(),",
+    "            forall|j: int| 0 <= j < i ==> v[j] != x,",
+    "        decreases v.len() - i,",
+    "    {",
+    "        if v[i] == x {",
+    "            return Some(i);",
+    "        }",
+    "        i += 1;",
+    "    }",
+    "    None",
+    "}",
+    "",
+    "pub fn count_to(n: u64) -> (r: u64)",
+    "    ensures",
+    "        r == n,",
+    "{",
+    "    let mut i: u64 = 0;",
+    "    while i < n",
+    "        invariant",
+    "            i <= n,",
+    "        decreases n - i,",
+    "    {",
+    "        i += 1;",
+    "    }",
+    "    i",
+    "}",
+    "",
+    "pub fn min(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r <= a && r <= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if a <= b { a } else { b }",
+    "}",
+    "",
+    "} // verus!"
+   ],
+   "r2/sail-proj/": null,
+   "r2/sail-proj/Cargo.toml": [
+    "[package]",
+    "name = \"sail-proj\"",
+    "version = \"0.1.0\"",
+    "edition = \"2021\""
+   ],
+   "r2/sail-proj/src/": null,
+   "r2/sail-proj/src/lib.rs": [
+    "use vstd::prelude::*;",
+    "",
+    "verus! {",
+    "",
+    "pub open spec fn sum_to(n: nat) -> nat",
+    "    decreases n,",
+    "{",
+    "    if n == 0 { 0 } else { n + sum_to((n - 1) as nat) }",
+    "}",
+    "",
+    "pub proof fn lemma_sum_to_monotone(a: nat, b: nat)",
+    "    requires",
+    "        a <= b,",
+    "    ensures",
+    "        sum_to(a) <= sum_to(b),",
+    "    decreases b,",
+    "{",
+    "    if a < b {",
+    "        lemma_sum_to_monotone(a, (b - 1) as nat);",
+    "    }",
+    "}",
+    "",
+    "pub fn max(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r >= a && r >= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if b > a { b } else { a }",
+    "}",
+    "",
+    "pub fn find(v: &Vec<u64>, x: u64) -> (r: Option<usize>)",
+    "    ensures",
+    "        match r {",
+    "            Some(i) => i < v.len() && v[i as int] == x,",
+    "            None => forall|j: int| 0 <= j < v.len() ==> v[j] != x,",
+    "        },",
+    "{",
+    "    let mut i = 0;",
+    "    while i < v.len()",
+    "        invariant",
+    "            i <= v.len(),",
+    "            forall|j: int| 0 <= j < i ==> v[j] != x,",
+    "        decreases v.len() - i,",
+    "    {",
+    "        if v[i] == x {",
+    "            return Some(i);",
+    "        }",
+    "        i += 1;",
+    "    }",
+    "    None",
+    "}",
+    "",
+    "pub fn count_to(n: u64) -> (r: u64)",
+    "    ensures",
+    "        r == n,",
+    "{",
+    "    let mut i: u64 = 0;",
+    "    while i < n",
+    "        invariant",
+    "            i <= n,",
+    "        decreases n - i,",
+    "    {",
+    "        i += 1;",
+    "    }",
+    "    i",
+    "}",
+    "",
+    "pub fn min(a: u64, b: u64) -> (r: u64)",
+    "    ensures",
+    "        r <= a && r <= b,",
+    "        r == a || r == b,",
+    "{",
+    "    if a <= b { a } else { b }",
+    "}",
+    "",
+    "} // verus!"
+   ],
+   "r2/sail.cold.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail.edit.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail.fail.log": [
+    "error: postcondition not satisfied"
+   ],
+   "r2/sail.fix.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail.warm.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail.warm2.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail@old.cold.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail@old.edit.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail@old.fail.log": [
+    "error: postcondition not satisfied"
+   ],
+   "r2/sail@old.fix.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail@old.warm.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "r2/sail@old.warm2.log": [
+    "verification results:: 4 verified, 0 errors"
+   ],
+   "results.tsv": [
+    [
+     "1",
+     "plain",
+     "cold",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "plain",
+     "warm",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "plain",
+     "edit",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "plain",
+     "fail",
+     "T",
+     "1"
+    ],
+    [
+     "1",
+     "plain",
+     "fix",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "plain",
+     "warm2",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail",
+     "cold",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail",
+     "warm",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail",
+     "edit",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail",
+     "fail",
+     "T",
+     "1"
+    ],
+    [
+     "1",
+     "sail",
+     "fix",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail",
+     "warm2",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "mcp",
+     "mcp1",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "mcp",
+     "mcp2",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail@old",
+     "cold",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail@old",
+     "warm",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail@old",
+     "edit",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail@old",
+     "fail",
+     "T",
+     "1"
+    ],
+    [
+     "1",
+     "sail@old",
+     "fix",
+     "T",
+     "0"
+    ],
+    [
+     "1",
+     "sail@old",
+     "warm2",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail",
+     "cold",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail",
+     "warm",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail",
+     "edit",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail",
+     "fail",
+     "T",
+     "1"
+    ],
+    [
+     "2",
+     "sail",
+     "fix",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail",
+     "warm2",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "mcp",
+     "mcp1",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "mcp",
+     "mcp2",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail@old",
+     "cold",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail@old",
+     "warm",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail@old",
+     "edit",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail@old",
+     "fail",
+     "T",
+     "1"
+    ],
+    [
+     "2",
+     "sail@old",
+     "fix",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "sail@old",
+     "warm2",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "plain",
+     "cold",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "plain",
+     "warm",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "plain",
+     "edit",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "plain",
+     "fail",
+     "T",
+     "1"
+    ],
+    [
+     "2",
+     "plain",
+     "fix",
+     "T",
+     "0"
+    ],
+    [
+     "2",
+     "plain",
+     "warm2",
+     "T",
+     "0"
+    ]
+   ],
+   "table.md": [
+    "| Mode | cold | warm | edit | fail | fix | warm2 |",
+    "|---|---:|---:|---:|---:|---:|---:|",
+    "| `cargo verus verify` | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) |",
+    "| `sail verify` | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) |",
+    "| `sail verify` (old) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) | N (N-N) |",
+    "",
+    "MCP `verify` on unchanged code, call 1 of one session: N s (N-N)",
+    "",
+    "MCP `verify` on unchanged code, call 2 of one session: N s (N-N)"
+   ]
+  },
+  "calls": [
+   {
+    "tool": "sail",
+    "args": [
+     "--version"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "verus",
+    "args": [
+     "--version"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "--version"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "plain-proj"
+    ],
+    "cwd": "<root>/out/r1",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a1f3eef4e6078970"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "cb77f27c5d686fee"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "8ea83835b8cde7f3"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "sail-proj"
+    ],
+    "cwd": "<root>/out/r1",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "d8524b408fa28e8c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a1f3eef4e6078970"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "cb77f27c5d686fee"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "mcp"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail-mcp-verify",
+    "args": [
+     "{\"project_dir\": \"<root>/out/r1/sail-proj\"}"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail-mcp-verify",
+    "args": [
+     "{\"project_dir\": \"<root>/out/r1/sail-proj\"}"
+    ],
+    "cwd": "<root>/out/r1/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "01bca5196d556f8c"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "sail-old-proj"
+    ],
+    "cwd": "<root>/out/r1",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "00492a87b2b4086b"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a1f3eef4e6078970"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "cb77f27c5d686fee"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r1/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r1/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a648c62ad483e673"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "sail-proj"
+    ],
+    "cwd": "<root>/out/r2",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a1f3eef4e6078970"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "cb77f27c5d686fee"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "mcp"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail-mcp-verify",
+    "args": [
+     "{\"project_dir\": \"<root>/out/r2/sail-proj\"}"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail-mcp-verify",
+    "args": [
+     "{\"project_dir\": \"<root>/out/r2/sail-proj\"}"
+    ],
+    "cwd": "<root>/out/r2/sail-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "d9ad9af26facef5b"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "sail-old-proj"
+    ],
+    "cwd": "<root>/out/r2",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "3f657024df255f17"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a1f3eef4e6078970"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "cb77f27c5d686fee"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/sail-old-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-sail-old",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/old",
+     "<root>/bin",
+     "/usr/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "af329a8a44ad9955"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "new",
+     "--lib",
+     "plain-proj"
+    ],
+    "cwd": "<root>/out/r2",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "0cf8e2e722a11131"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "fa5fc14c6dde494c"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "a1f3eef4e6078970"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "cb77f27c5d686fee"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "cargo",
+    "args": [
+     "verus",
+     "verify"
+    ],
+    "cwd": "<root>/out/r2/plain-proj",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "529d60833a00965e"
+   },
+   {
+    "tool": "sail",
+    "args": [
+     "status",
+     "--json"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_CACHE_DIR": "<root>/out/r2/c-plain",
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "0b05cd801168ab3f"
+   }
+  ]
+ },
+ "loops-missing-baseline": {
+  "exit": 2,
+  "stdout": [
+   "project: demo (cargo verus new demo + 4 functions)",
+   "machine: test machine; <host>",
+   "sail: sail N.0-fake (test) at <root>/bin/sail",
+   "verus: N.N.fake",
+   "rounds: 1; output: <root>/out",
+   "load average"
+  ],
+  "stderr": [
+   "no sail and sail-z3 in /nowhere"
+  ],
+  "tree": {
+   "header.txt": [
+    "project: demo (cargo verus new demo + 4 functions)",
+    "machine: test machine; <host>",
+    "sail: sail 0.0.0-fake (test) at <root>/bin/sail",
+    "verus: 0.2026.10.18.fake",
+    "rounds: 1; output: <root>/out",
+    "load average"
+   ],
+   "results.tsv": []
+  },
+  "calls": [
+   {
+    "tool": "sail",
+    "args": [
+     "--version"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   },
+   {
+    "tool": "verus",
+    "args": [
+     "--version"
+    ],
+    "cwd": "<root>",
+    "env": {
+     "SAIL_VERUS_BUILD": "/owned/engine"
+    },
+    "path": [
+     "<root>/bin",
+     "/usr/bin",
+     "/bin"
+    ],
+    "cargo_verus": "<root>/bin/cargo-verus",
+    "sources": "e3b0c44298fc1c14"
+   }
+  ]
+ },
+ "loops-missing-tool": {
+  "exit": 1,
+  "stdout": [],
+  "stderr": [
+   "verus is not on PATH"
+  ],
+  "tree": {
+   "results.tsv": []
+  },
+  "calls": []
+ },
+ "loops-usage": {
+  "exit": 2,
+  "stdout": [
+   "Edit-loop timings for docs/performance.md: plain `cargo verus verify` and",
+   "`sail verify` (managed verification, the default; ADR 0046) on one",
+   "project, plus MCP `verify` on unchanged code.",
+   "",
+   "  scripts/perf-loops.sh demo|vest [ROUNDS]       (default 3 rounds)",
+   "",
+   "Each round gives each mode a fresh copy of the project and, for Sail, a",
+   "fresh cache (SAIL_CACHE_DIR), then runs the phases in order:",
+   "  cold   first verification of the new copy (builds and verifies vstd)",
+   "  warm   again, unchanged",
+   "  edit   a body edit that still verifies",
+   "  fail   a failing edit (a broken postcondition), on top of `edit`",
+   "  fix    the fix: the postcondition restored and the proof body changed,",
+   "         so the fixed function's query is new",
+   "  warm2  again, unchanged",
+   "After the `sail verify` phases, one `sail mcp` session calls `verify`",
+   "twice on the unchanged code (mcp1, mcp2). Mode order rotates by round.",
+   "",
+   "Projects:",
+   "  demo   `cargo verus new --lib demo` plus four small functions",
+   "  vest   secure-foundations/vest 11af01dd, `-p vest_lib` (3,237 functions);",
+   "         the edits are the frozen repair catalogue's (corpus/repair-edits.json)",
+   "",
+   "Needs `sail`, `sail-z3` and `cargo verus` on PATH, plus git, perl and awk.",
+   "Environment:",
+   "  SAIL_PERF_OUT       output directory (default ~/sail-perf/PROJECT-TIMESTAMP);",
+   "                      keep it short, it holds the daemon sockets",
+   "  SAIL_PERF_VEST_SRC  an existing vest clone with commit 11af01dd (else cloned)",
+   "  SAIL_PERF_MACHINE   free-text machine description for the header",
+   "  SAIL_PERF_BASELINES other Sail builds to measure in the same rotation, as",
+   "                      space-separated NAME=DIR pairs (DIR holds that build's",
+   "                      `sail` and `sail-z3`); each adds a mode `sail@NAME`",
+   "",
+   "Prints a table of median (min-max) wall seconds per mode and phase, and"
+  ],
+  "stderr": [],
+  "tree": null,
+  "calls": []
+ }
+}
