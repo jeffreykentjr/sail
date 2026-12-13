@@ -10,8 +10,5 @@ corpus/repros/verus-nondeterministic-error-order/repro.sh
 corpus/repros/verus-nondeterministic-trigger-choice/repro.sh
 corpus/repros/verus-timing-json-order/repro.sh
 corpus/repros/z3-nla-rlimit-nondeterminism/repro.sh
-scripts/perf-agents.sh
-scripts/perf-loops.sh
-scripts/perf-real.sh
 scripts/build-macos-runtime.sh
 scripts/release.sh
