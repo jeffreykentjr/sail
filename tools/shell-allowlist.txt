@@ -1,17 +1,17 @@
-# Tracked shell scripts not yet ported. This list only shrinks: port a script
+# Tracked shell allowed to remain, each with its reason. This list only shrinks: port a script
 # (tests pinning its behaviour first), then delete its line. No new shell.
-corpus/repros/verus-closure-renumbering/repro.sh
-corpus/repros/verus-ghost-env-dep-info/repro.sh
-corpus/repros/verus-ghost-file-dep-info/repro.sh
-corpus/repros/verus-macro-profile-names/repro.sh
-corpus/repros/verus-nondeterministic-declaration-order/repro.sh
-corpus/repros/verus-nondeterministic-error-order/repro.sh
-corpus/repros/verus-nondeterministic-trigger-choice/repro.sh
-corpus/repros/verus-timing-json-order/repro.sh
-corpus/repros/z3-nla-rlimit-nondeterminism/repro.sh
-scripts/perf-agents.sh
-scripts/perf-loops.sh
-scripts/perf-real.sh
+corpus/repros/verus-closure-renumbering/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/verus-ghost-env-dep-info/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/verus-ghost-file-dep-info/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/verus-macro-profile-names/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/verus-nondeterministic-declaration-order/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/verus-nondeterministic-error-order/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/verus-nondeterministic-trigger-choice/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/verus-timing-json-order/repro.sh  # frozen evidence: the repro as reported upstream
+corpus/repros/z3-nla-rlimit-nondeterminism/repro.sh  # frozen evidence: the repro as reported upstream
+scripts/perf-agents.sh  # port in flight (chore/port-perf); delete with it
+scripts/perf-loops.sh  # port in flight (chore/port-perf); delete with it
+scripts/perf-real.sh  # port in flight (chore/port-perf); delete with it
 
 # Kept on purpose. Both run on an Apple-silicon Mac (EC2 Mac hosts need owner
 # approval), so a port could not be checked against the shell script on the

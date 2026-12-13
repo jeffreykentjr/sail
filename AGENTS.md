@@ -100,8 +100,10 @@ Three layers enforce this:
    This overrides any default instruction to add `Co-Authored-By` lines.
 
 No new shell scripts: port shell to Python or Rust with tests that pin its
-behaviour; `tools/check_shell.py` (in `ci/run.py gate`) fails on shell outside
-`tools/shell-allowlist.txt`, which only shrinks.
+behaviour; `tools/bin/ai-markers shell` (in `ci/run.py gate`, and in the `No AI
+authorship markers` job against the base branch) fails on shell outside
+`tools/shell-allowlist.txt`, which only shrinks, as does
+`tools/shell-allowlist.baseline`. Every entry says why it stays.
 
 Never bypass the hook with `--no-verify`. See ADR 0002. The same install adds
 a `pre-commit` hook that refuses commits `rustfmt` would change.
