@@ -98,7 +98,7 @@
     "publish = false",
     "",
     "[dependencies]",
-    "sail-verus = { path = \"/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf/crates/sail-verus\" }",
+    "sail-verus = { path = \"<checkout>/crates/sail-verus\" }",
     "",
     "[workspace]"
    ],
@@ -2909,7 +2909,7 @@
      "--manifest-path",
      "<root>/out/patcher/Cargo.toml"
     ],
-    "cwd": "/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf",
+    "cwd": "<checkout>",
     "env": {
      "CARGO_TARGET_DIR": "<root>/out/patcher/target"
     },
@@ -3842,7 +3842,7 @@
     "publish = false",
     "",
     "[dependencies]",
-    "sail-verus = { path = \"/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf/crates/sail-verus\" }",
+    "sail-verus = { path = \"<checkout>/crates/sail-verus\" }",
     "",
     "[workspace]"
    ],
@@ -6379,7 +6379,7 @@
      "--manifest-path",
      "<root>/out/patcher/Cargo.toml"
     ],
-    "cwd": "/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf",
+    "cwd": "<checkout>",
     "env": {
      "CARGO_TARGET_DIR": "<root>/out/patcher/target"
     },
@@ -6918,7 +6918,7 @@
     "publish = false",
     "",
     "[dependencies]",
-    "sail-verus = { path = \"/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf/crates/sail-verus\" }",
+    "sail-verus = { path = \"<checkout>/crates/sail-verus\" }",
     "",
     "[workspace]"
    ],
@@ -14011,7 +14011,7 @@
      "--manifest-path",
      "<root>/out/patcher/Cargo.toml"
     ],
-    "cwd": "/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf",
+    "cwd": "<checkout>",
     "env": {
      "CARGO_TARGET_DIR": "<root>/out/patcher/target"
     },
@@ -19523,7 +19523,7 @@
     "publish = false",
     "",
     "[dependencies]",
-    "sail-verus = { path = \"/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf/crates/sail-verus\" }",
+    "sail-verus = { path = \"<checkout>/crates/sail-verus\" }",
     "",
     "[workspace]"
    ],
@@ -23519,7 +23519,7 @@
      "--manifest-path",
      "<root>/out/patcher/Cargo.toml"
     ],
-    "cwd": "/home/jeff/Documents/scratch/sail/.claude/worktrees/port-perf",
+    "cwd": "<checkout>",
     "env": {
      "CARGO_TARGET_DIR": "<root>/out/patcher/target",
      "SAIL_PERF_MEMORY": "0"

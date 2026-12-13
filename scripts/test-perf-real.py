@@ -90,7 +90,7 @@ def make_corpus(root: Path) -> Path:
 
 def normalise(text: str, root: Path) -> str:
     text = text.replace(str(root), "<root>")
-    return text
+    return text.replace(str(HERE.parent), "<checkout>")
 
 
 NUMBER = re.compile(r"\d+\.\d+|(?<=running: max )\d+|\binf(?=x)")
