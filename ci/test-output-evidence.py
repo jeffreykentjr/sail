@@ -192,7 +192,6 @@ os.write(1,b'verification results:: 2 verified, 0 errors\n')
 '''
 
 
-IMPLEMENTATIONS = [HERE / 'test-output.py'] + ([HERE / 'test-output.sh'] if (HERE / 'test-output.sh').exists() else [])
 GOLDEN = HERE / 'testdata/output-loop-calls.json'
 
 
@@ -208,14 +207,10 @@ def loop_calls(log, root, work, stdout):
     return {'calls': calls[:3] + warmups + calls[5:], 'stdout': messages}
 
 
-def shell_controls():
-    for implementation in IMPLEMENTATIONS:
-        implementation_controls(implementation)
-
-
-def implementation_controls(implementation):
+def harness_controls():
+    implementation = HERE / 'test-output.py'
     for case in ('success', 'mismatch', 'child-failed', 'collector-failed', 'both-failed', 'relative-child-failed'):
-        with tempfile.TemporaryDirectory(prefix='sail-output-shell-') as temporary:
+        with tempfile.TemporaryDirectory(prefix='sail-output-harness-') as temporary:
             root = Path(temporary)
             tools = root / 'tools'
             tools.mkdir()
@@ -263,8 +258,7 @@ a=a[1:];os.execvp(a[0],a)
                 'SAIL_E2E_CHECK_OUTPUT': str(check_output),
                 'SAIL_E2E_TEST_LOG': str(root / 'calls.jsonl'),
             }
-            runner = ['bash'] if implementation.suffix == '.sh' else [sys.executable]
-            result = subprocess.run([*runner, str(implementation), str(tools / 'sail'), 'loop'],
+            result = subprocess.run([sys.executable, str(implementation), str(tools / 'sail'), 'loop'],
                                     env=env, cwd=root, capture_output=True, timeout=60)
             expected = 0 if case == 'success' else 23 if case in ('child-failed', 'both-failed', 'relative-child-failed') else 1
             assert result.returncode == expected, (case, result.returncode, result.stderr)
@@ -307,4 +301,4 @@ a=a[1:];os.execvp(a[0],a)
 if __name__ == '__main__':
     filesystem_controls()
     selection_controls()
-    shell_controls()
+    harness_controls()

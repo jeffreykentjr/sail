@@ -577,13 +577,7 @@ def step_e2e(args: list[str], stack: ExitStack) -> None:
     sail = str(runtime / "sail")
 
     def output_part(*part: str) -> None:
-        # SAIL_E2E_OUTPUT_IMPL=sh selects the former shell harness, for the
-        # port's same-run parity comparison only.
-        if env_flag("SAIL_E2E_OUTPUT_IMPL") == "sh":
-            harness = ["bash", "ci/test-output.sh"]
-        else:
-            harness = ["python3", "ci/test-output.py"]
-        sh([*harness, sail, *part], cwd=ROOT, env={"SAIL_E2E_OUTPUT_OUT": evidence})
+        python("ci/test-output.py", sail, *part, cwd=ROOT, env={"SAIL_E2E_OUTPUT_OUT": evidence})
 
     if phase in ("full", "legacy"):
         legacy_phase(sail, stack)

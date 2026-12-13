@@ -17,7 +17,7 @@ a clean Git checkout does not establish which binary Cargo executed.
 Real-project benchmarks keep their timings and logs and delete each completed
 arm's temporary source, build artifacts and cache before starting the next arm.
 
-The explicit recorder-transition blocks in `ci/test-output.sh` set
+The explicit recorder-transition blocks in `ci/test-output.py` set
 `SAIL_BACKGROUND_PREPARE=0`, retaining their exact foreground miss/record/hit
 assertions. The ordinary output comparisons retain product defaults. Native
 preparation acceptance uses `ci/qualify-expansion.py EVIDENCE_DIR` with the actual
@@ -314,7 +314,7 @@ path. No phase or assertion can be omitted to authorize a merge.
 
 ## Output failure evidence
 
-`ci/test-output.sh` retains selected failure observations outside its temporary
+`ci/test-output.py` retains selected failure observations outside its temporary
 fixture. Set `SAIL_E2E_OUTPUT_OUT` to choose the destination; the default is
 `target/e2e-output-evidence`. The index records the original test exit,
 executable identity, retained byte hashes, refusals and incomplete captures.
@@ -328,8 +328,9 @@ marks the capture incomplete; collector failure preserves the test's exit.
 Modification times prioritize diagnostics only: they do not associate a
 producer with a command or reconstruct stdout/stderr order.
 
-`python3 ci/test-output-evidence.py` checks the real shell trap with controlled
-children and filesystem overflow/refusal fixtures. It does not run Verus.
+`python3 ci/test-output-evidence.py` checks the real harness's exit handling with
+controlled children and filesystem overflow/refusal fixtures, and pins the
+loop's verifier calls and messages. It does not run Verus.
 The [validation record](validation/e2e-output-evidence.md#priority-selection)
 distinguishes these checks from real failed-run qualification.
 
@@ -530,7 +531,7 @@ Tiers: the e2e `output` phase (CI) ends with a smoke on a tiny local crate,
 --name smoke --seed 1 --per-class 1`; `expected` settled from stock runs and
 checked on every run). It runs the original, an unchanged re-run, each mutant
 followed by a revert and a forced re-run, comparing each step's exit code,
-stdout and stderr with stock's as the rest of `ci/test-output.sh` does and
+stdout and stderr with stock's as the rest of `ci/test-output.py` does and
 each step's per-function verdicts (`check_output`); reverts and the forced
 run must get the original's answers. `ci/local.py conformance standard` ends
 with two mutants per class of `human-eval` for one round;

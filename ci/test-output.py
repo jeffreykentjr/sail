@@ -28,9 +28,6 @@ selected observations to SAIL_E2E_OUTPUT_OUT (default
 target/e2e-output-evidence) before the work directory is removed; the exit
 status is the original failure's. SAIL_E2E_CHECK_OUTPUT overrides the
 per-function verdict checker (target/release/examples/check_output).
-SAIL_E2E_OUTPUT_KEEP, when set, receives a copy of every LABEL.out, .err and
-.rc (the shell port's parity comparison). A port of the former
-ci/test-output.sh with the same commands, labels and checks.
 """
 
 from __future__ import annotations
@@ -332,7 +329,6 @@ class Output:
         self.smoke_check = (os.environ.get("SAIL_E2E_CHECK_OUTPUT")
                             or str(CHECKOUT / "target/release/examples/check_output"))
         os.environ.pop("SAIL_E2E_CHECK_OUTPUT", None)
-        self.keep = os.environ.pop("SAIL_E2E_OUTPUT_KEEP", "")
         self.work = Path(tempfile.mkdtemp())
         self.stock_toolchain = ""
 
@@ -1312,15 +1308,6 @@ class Output:
         """Failure evidence first (bounded), then the work directory goes."""
         for thread in self.jobs:
             thread.join()
-        if self.keep:
-            keep = Path(self.keep)
-            (keep / "commands").mkdir(parents=True, exist_ok=True)
-            for path in sorted(self.work.glob("*")):
-                if path.is_file() and path.suffix in (".out", ".err", ".rc"):
-                    shutil.copyfile(path, keep / path.name)
-            for path in sorted(self.work.glob("commands/*")):
-                if path.is_file() and path.suffix in (".argv", ".cwd", ".target-dir"):
-                    shutil.copyfile(path, keep / "commands" / path.name)
         if original_exit != 0:
             command = ["python3", str(CHECKOUT / "ci/capture-output-evidence.py"), "--work", str(self.work),
                        "--out", self.evidence, "--part", self.part, "--exit", str(original_exit),

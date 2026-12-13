@@ -63,4 +63,4 @@ recorded bundle gave byte-identical stdout, stderr and exit codes to stock
 with `rust-src` (vstd served from the bundle) and without it, apart from the
 order of Cargo's parallel `Compiling` lines on a cold build. The hygiene
 suffix (`#8091`) matches. The fork's `sail_vi0031` tests and the output
-phase's loop of `ci/test-output.sh` cover the case.
+phase's loop of `ci/test-output.py` cover the case.
