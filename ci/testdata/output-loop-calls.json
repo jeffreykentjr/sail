@@ -1,0 +1,1118 @@
+{
+ "calls": [
+  {
+   "tool": "sail",
+   "argv": [
+    "engine",
+    "status",
+    "--output",
+    "json"
+   ],
+   "cwd": "<root>",
+   "env": {
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": null
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "new",
+    "--lib",
+    "demo"
+   ],
+   "cwd": "<work>",
+   "env": {
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": null
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "generate-lockfile",
+    "--quiet"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "21d26e0ac90f"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "21d26e0ac90f"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "21d26e0ac90f"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "21d26e0ac90f"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "21d26e0ac90f"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache",
+    "SAIL_MANAGED_METADATA_MEMO": "0",
+    "SAIL_MANAGED_NOOP": "0"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache",
+    "SAIL_MANAGED_NOOP": "0"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "92131f8b4077"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "92131f8b4077"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify",
+    "--",
+    "--verify-function",
+    "max"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--",
+    "--verify-function",
+    "max"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "c2f2aa6b8377"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "c2f2aa6b8377"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "0173fa12534e"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "clean",
+    "-q",
+    "-p",
+    "demo"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify",
+    "--",
+    "--output-json",
+    "--time"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "ef3d3ca03887"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "ef3d3ca03887"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "ef3d3ca03887"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "ef3d3ca03887"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "clean",
+    "-q",
+    "-p",
+    "demo"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "ef3d3ca03887"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify",
+    "--",
+    "--output-json",
+    "--time"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "ef3d3ca03887"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "6858e9dc29e5"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "6858e9dc29e5"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "6858e9dc29e5"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "6858e9dc29e5"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "clean",
+    "-q",
+    "-p",
+    "demo"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "6858e9dc29e5"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify",
+    "--",
+    "--output-json",
+    "--time"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "6858e9dc29e5"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "d5c0fdd82aad"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "d5c0fdd82aad"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "d5c0fdd82aad"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "d5c0fdd82aad"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "clean",
+    "-q",
+    "-p",
+    "demo"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "d5c0fdd82aad"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify",
+    "--",
+    "--output-json",
+    "--time"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "d5c0fdd82aad"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "aa88043bcdcb"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "aa88043bcdcb"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "aa88043bcdcb"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "aa88043bcdcb"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "clean",
+    "-q",
+    "-p",
+    "demo"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "aa88043bcdcb"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify",
+    "--",
+    "--output-json",
+    "--time"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "aa88043bcdcb"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "clean",
+    "-q",
+    "-p",
+    "demo"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache",
+    "SAIL_MANAGED_FORCE": "1"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "466f272b12a0"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "84ff988161e7"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "84ff988161e7"
+  },
+  {
+   "tool": "cargo",
+   "argv": [
+    "verus",
+    "verify"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-plain",
+    "RUSTUP_TOOLCHAIN": "sail-test-pin",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "84ff988161e7"
+  },
+  {
+   "tool": "sail",
+   "argv": [
+    "verify",
+    "--output",
+    "json"
+   ],
+   "cwd": "<work>/demo",
+   "env": {
+    "CARGO_TARGET_DIR": "<work>/target-sail",
+    "SAIL_CACHE_DIR": "<work>/cache"
+   },
+   "source": "84ff988161e7"
+  }
+ ],
+ "stdout": [
+  "e2e: combined output, passing, unchanged, compile error, partial verification, the stored-span fallback and the run after a workspace log identical to cargo verus verify",
+  "e2e: seeded mutants (smoke-compare-001 smoke-logic-001 smoke-statement-001 smoke-constant-001), their reverts, unchanged and forced runs identical to cargo verus verify (N s)",
+  "e2e: the compiler's arguments and environment as plain cargo verus verify gives them (#385, #393)"
+ ]
+}

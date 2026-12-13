@@ -39,6 +39,10 @@ unset SAIL_E2E_OUTPUT_OUT
 # The per-function verdict checker (ci/test-output-evidence.py substitutes one).
 smoke_check="${SAIL_E2E_CHECK_OUTPUT:-$sail_output_checkout/target/release/examples/check_output}"
 unset SAIL_E2E_CHECK_OUTPUT
+# Parity with ci/test-output.py: a copy of every command's streams, status and
+# argv, kept outside the work directory (harness state, never a verifier input).
+sail_output_keep="${SAIL_E2E_OUTPUT_KEEP:-}"
+unset SAIL_E2E_OUTPUT_KEEP
 work="$(mktemp -d)"
 # Stock macOS has neither GNU sed's `-i` spelling nor `timeout`. Edit through
 # a copy (keeping the file's inode and mode, as `sed -i` keeps its mode), and
@@ -68,6 +72,13 @@ output_cleanup() {
     if [ "$capture_exit" -ne 0 ]; then
       echo "e2e: failure evidence collector exited $capture_exit; original test exit $original_exit retained" >&2
     fi
+  fi
+  if [ -n "$sail_output_keep" ]; then
+    mkdir -p "$sail_output_keep/commands"
+    for f in "$work"/*.out "$work"/*.err "$work"/*.rc; do [ ! -f "$f" ] || cp "$f" "$sail_output_keep/"; done
+    for f in "$work"/commands/*.argv "$work"/commands/*.cwd "$work"/commands/*.target-dir; do
+      [ ! -f "$f" ] || cp "$f" "$sail_output_keep/commands/"
+    done
   fi
   rm -rf "$work"
   exit "$original_exit"
