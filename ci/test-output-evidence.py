@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Real filesystem/process controls for diagnostics; never a verifier acceptance run."""
 import contextlib
-import hashlib
 import io
 import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -154,10 +154,14 @@ def selection_controls():
 
 
 VERIFIER = r'''#!PYTHON
-import json,os,sys,time
+import hashlib,json,os,sys,time
 from pathlib import Path
 state=Path(os.environ['SAIL_E2E_TEST_STATE'])
 a=sys.argv[1:]
+if os.environ.get('SAIL_E2E_TEST_LOG'):
+ src=Path('src/lib.rs');digest=hashlib.sha256(src.read_bytes()).hexdigest()[:12] if src.is_file() else None
+ keep={k:v for k,v in os.environ.items() if k.startswith(('SAIL_','CARGO_TARGET_DIR','RUSTUP_TOOLCHAIN','LD_LIBRARY_PATH')) and not k.startswith(('SAIL_E2E_TEST','SAIL_TEST_'))}
+ with open(os.environ['SAIL_E2E_TEST_LOG'],'a') as log:log.write(json.dumps({'tool':Path(sys.argv[0]).name,'argv':a,'cwd':os.getcwd(),'env':dict(sorted(keep.items())),'source':digest})+'\n')
 if a[:2]==['engine','status']:print(json.dumps({'rust_toolchain':'sail-test-pin'}));sys.exit(0)
 if a[:2]==['verus','new']:
  state.write_text(os.getcwd());p=Path('demo/src');p.mkdir(parents=True);(p/'lib.rs').write_text('fixture');Path('demo/Cargo.toml').write_text('[package]\nname="demo"\nversion="0.0.0"\n');sys.exit(0)
@@ -188,9 +192,25 @@ os.write(1,b'verification results:: 2 verified, 0 errors\n')
 '''
 
 
-def shell_controls():
+GOLDEN = HERE / 'testdata/output-loop-calls.json'
+
+
+def loop_calls(log, root, work, stdout):
+    """The fixture's verifier calls and the harness's messages, paths relative.
+    The two cold warm-ups run at once, so their order is not compared."""
+    calls = []
+    for line in log.read_text().splitlines():
+        call = json.loads(line.replace(str(work), '<work>').replace(str(root), '<root>'))
+        calls.append(call)
+    warmups = sorted(calls[3:5], key=json.dumps)
+    messages = [re.sub(r'[(][0-9]+ s[)]', '(N s)', line) for line in stdout.decode().splitlines()]
+    return {'calls': calls[:3] + warmups + calls[5:], 'stdout': messages}
+
+
+def harness_controls():
+    implementation = HERE / 'test-output.py'
     for case in ('success', 'mismatch', 'child-failed', 'collector-failed', 'both-failed', 'relative-child-failed'):
-        with tempfile.TemporaryDirectory(prefix='sail-output-shell-') as temporary:
+        with tempfile.TemporaryDirectory(prefix='sail-output-harness-') as temporary:
             root = Path(temporary)
             tools = root / 'tools'
             tools.mkdir()
@@ -228,20 +248,34 @@ a=a[1:];os.execvp(a[0],a)
             evidence = root / ('relative-evidence' if case == 'relative-child-failed' else 'evidence')
             if case in ('collector-failed', 'both-failed', 'relative-child-failed'):
                 evidence.write_text('intentional destination failure')
-            env = {key: value for key, value in os.environ.items() if key != 'RUSTUP_TOOLCHAIN'} | {
+            # The caller's own Sail settings (the CI image sets some) never reach the fixture.
+            env = {key: value for key, value in os.environ.items()
+                   if key not in ('RUSTUP_TOOLCHAIN', 'CARGO_TARGET_DIR') and not key.startswith('SAIL_')} | {
                 'PATH': str(tools) + os.pathsep + os.environ['PATH'],
                 'SAIL_E2E_OUTPUT_OUT': evidence.name if case == 'relative-child-failed' else str(evidence),
                 'SAIL_E2E_TEST_CASE': case,
                 'SAIL_E2E_TEST_STATE': str(root / 'fixture-work'),
                 'SAIL_E2E_CHECK_OUTPUT': str(check_output),
+                'SAIL_E2E_TEST_LOG': str(root / 'calls.jsonl'),
             }
-            result = subprocess.run(['bash', str(HERE / 'test-output.sh'), str(tools / 'sail'), 'loop'],
-                                    env=env, cwd=root, capture_output=True, timeout=30)
+            result = subprocess.run([sys.executable, str(implementation), str(tools / 'sail'), 'loop'],
+                                    env=env, cwd=root, capture_output=True, timeout=60)
             expected = 0 if case == 'success' else 23 if case in ('child-failed', 'both-failed', 'relative-child-failed') else 1
             assert result.returncode == expected, (case, result.returncode, result.stderr)
             assert not Path((root / 'fixture-work').read_text()).exists(), 'normal fixture cleanup must always run'
             if case == 'success':
                 assert not evidence.exists(), 'passing run should leave no evidence'
+                work = Path((root / 'fixture-work').read_text())
+                observed = loop_calls(root / 'calls.jsonl', root, work, result.stdout)
+                if os.environ.get('SAIL_TEST_RECORD') == '1':
+                    GOLDEN.parent.mkdir(exist_ok=True)
+                    GOLDEN.write_text(json.dumps(observed, indent=1) + '\n')
+                # Recorded from the former ci/test-output.sh: the same commands,
+                # in the same order, environments and sources, and messages.
+                expected = json.loads(GOLDEN.read_text())
+                assert observed == expected, (implementation.name, [
+                    (i, a, b) for i, (a, b) in enumerate(zip(observed['calls'], expected['calls'])) if a != b][:3],
+                    len(observed['calls']), len(expected['calls']), observed['stdout'], expected['stdout'])
             elif case in ('collector-failed', 'both-failed', 'relative-child-failed'):
                 assert b'failure evidence collector exited' in result.stderr
             else:
@@ -261,10 +295,10 @@ a=a[1:];os.execvp(a[0],a)
                     assert any(row['path'].endswith('/result.json') for row in index['files'])
                 else:
                     assert index['last_command'] is None, 'setup failed before any recorded verifier command'
-            print('output evidence: actual shell', case, 'preserves original exit and cleanup')
+            print('output evidence:', implementation.name, case, 'preserves original exit and cleanup')
 
 
 if __name__ == '__main__':
     filesystem_controls()
     selection_controls()
-    shell_controls()
+    harness_controls()

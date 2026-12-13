@@ -577,7 +577,7 @@ def step_e2e(args: list[str], stack: ExitStack) -> None:
     sail = str(runtime / "sail")
 
     def output_part(*part: str) -> None:
-        sh(["bash", "ci/test-output.sh", sail, *part], cwd=ROOT, env={"SAIL_E2E_OUTPUT_OUT": evidence})
+        python("ci/test-output.py", sail, *part, cwd=ROOT, env={"SAIL_E2E_OUTPUT_OUT": evidence})
 
     if phase in ("full", "legacy"):
         legacy_phase(sail, stack)
