@@ -211,7 +211,7 @@ every run at the same path, as on a GitHub runner:
 
 - **C0** is the pinned corpus commit. Its Verus dependencies are moved to the
   release's crates.io vstd, as a project adopting the pinned Verus would do
-  (`scripts/perf-real.sh`, `SAIL_PERF_VSTD=registry`).
+  (`scripts/perf-real.py`, `SAIL_PERF_VSTD=registry`).
 - **C1** adds one small lemma to a large proof file.
 
 Caches were saved and restored with `tar`, so restored files have new inodes
@@ -222,7 +222,7 @@ the cold and restored rows agreed within 1–6 s.
 ### Anvil
 
 `--lib -- --verify-module vdeployment_controller`: 144 functions at C0, 145
-at C1, 0 errors. Sail ran with `--output json`, as `scripts/perf-real.sh`
+at C1, 0 errors. Sail ran with `--output json`, as `scripts/perf-real.py`
 does for partial verification, and stock ran `cargo verus focus`.
 
 | Run | Stock | Sail, project's Cargo (SAIL3112) | Sail, `RUSTUP_TOOLCHAIN=1.99.1` |

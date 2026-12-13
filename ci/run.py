@@ -177,6 +177,8 @@ GATE_PYTHON = (
     "scripts/test-perf-mem.py",
     "scripts/test-perf-mac-quiet.py",
     "scripts/test-perf-real-command.py",
+    "scripts/test-perf-real.py",
+    "scripts/test-perf-loops.py",
     "scripts/test-perf-corpus.py",
     "scripts/test-perf-real-report.py",
     "scripts/test-perf-host-sync.py",

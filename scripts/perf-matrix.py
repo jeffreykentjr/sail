@@ -29,7 +29,7 @@ Scenarios (`list` prints them):
   `fresh-project` (another `new` and `verify`, same Cargo home and cache) and
   `worktree` (`verify` in a new `git worktree` of the first project);
 - each real project (vest, ironkv, capybarakv, anvil, verismo), through
-  `scripts/perf-real.sh run` with both arms in the round's order: `cold`,
+  `scripts/perf-real.py run` with both arms in the round's order: `cold`,
   `unchanged`, `module-edit` (a body edit in one module) and `spec-wide` (a
   spec parameter rename); vest also runs `worktree`.
 
@@ -72,7 +72,7 @@ but cannot qualify these passing-workload performance rows. Speed is reported se
 every slower median requires review, including tiny overheads.
 
 Portable to Linux and macOS: Python 3 standard library, git and the tools
-`scripts/perf-real.sh` needs (perl, jq).
+`scripts/perf-real.py` needs.
 """
 import argparse
 import hashlib
@@ -100,7 +100,7 @@ SMALL = ["cold-first", "unchanged", "small-edit", "revert", "fresh-project", "wo
 REAL = ["cold", "unchanged", "module-edit", "spec-wide"]
 PROJECTS = ["vest", "ironkv", "capybarakv", "anvil", "verismo"]
 WORKTREE_PROJECTS = {"vest"}
-# perf-real.sh phase names for the real-project scenarios.
+# perf-real.py phase names for the real-project scenarios.
 PERF_REAL_PHASE = {"cold": "cold", "unchanged": "unchanged", "module-edit": "body-early",
                    "spec-wide": "spec-wide"}
 def performance(stock, sail):
@@ -514,7 +514,7 @@ class Runner:
             targets_note = f"rust targets: {e}"
         try:
             with open(log, "w") as f:
-                p = subprocess.run([str(HERE / "perf-real.sh"), "run", project, "1"], env=env,
+                p = subprocess.run([str(HERE / "perf-real.py"), "run", project, "1"], env=env,
                                    stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         finally:
             self.remove_targets(added)
@@ -539,7 +539,7 @@ class Runner:
                     wall, code = rows[(mode, phase)]
                     note = targets_note
                 else:
-                    wall, code, note = 0.0, None, f"perf-real.sh produced no {phase} row (exit {p.returncode})"
+                    wall, code, note = 0.0, None, f"perf-real.py produced no {phase} row (exit {p.returncode})"
                 extra = dict(setup)
                 extra["measurement_phase"] = phase
                 if arm == "sail":
@@ -589,7 +589,7 @@ class Runner:
         note, wall, code = "", 0.0, None
         try:
             if not pristine.is_dir():
-                raise RuntimeError("perf-real.sh left no pristine copy")
+                raise RuntimeError("perf-real.py left no pristine copy")
             shutil.copytree(pristine, base / "main", symlinks=True)
             # The first checkout is verified untimed; the new worktree is timed.
             with open(base / "main.log", "w") as f:
@@ -682,7 +682,7 @@ def cmd_run(args):
         sys.exit("missing check_diagnostics; build it with `cargo build --release -p "
                  "sail-conformance --example check_diagnostics`, or set --diagnostics-helper")
     if any(project != "small" for project in projects):
-        for tool in ("sail-conformance", "jq", "perl", "git"):
+        for tool in ("sail-conformance", "git"):
             if not shutil.which(tool, path=r.path):
                 sys.exit(f"missing {tool}; build the release tools or add it to PATH before real-project runs")
     header = dict(started_unix=int(time.time()), machine=args.machine or platform.platform(),
@@ -977,7 +977,7 @@ def main():
     rep.add_argument("--mutants", action="append", metavar="DIR",
                      help="attach a realistic mutation run from the same candidate; repeat for each project")
     sub.add_parser("list")
-    # Helpers for scripts/perf-real.sh.
+    # Helpers for scripts/perf-real.py.
     vv = sub.add_parser("vstd-versions")
     vv.add_argument("lock")
     ld = sub.add_parser("lock-diff")

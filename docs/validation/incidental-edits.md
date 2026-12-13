@@ -150,7 +150,7 @@ for project in vest capybarakv ironkv; do
   SAIL_PERF_CATALOGUE=incidental \
   SAIL_PERF_MODES='plain sail fork-sail' \
   SAIL_PERF_OUT="$SAIL_PERF_RESULTS/timing-$project" \
-    scripts/perf-real.sh run "$project" 3
+    scripts/perf-real.py run "$project" 3
 done
 ```
 
@@ -173,7 +173,7 @@ and project:
 for project in vest capybarakv ironkv; do
   SAIL_PERF_CATALOGUE=incidental \
   SAIL_PERF_OUT="$SAIL_PERF_RESULTS/det-$SAIL_PERF_LABEL-$project" \
-    scripts/perf-real.sh det "$project" 3
+    scripts/perf-real.py det "$project" 3
 done
 ```
 
