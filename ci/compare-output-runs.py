@@ -8,9 +8,10 @@ the same build: LABEL.out, LABEL.err and LABEL.rc for every command, and
 commands/LABEL.argv, .cwd and .target-dir. Both runs must record the same
 labels, argv, directories and target directories (with each run's temporary
 work directory written as <work>) and the same exit statuses. Streams are
-compared with the work directory masked, Cargo's `Finished ... in Ns` timing
-blanked and, in JSON documents, the fields that name a run or a time
-(run_id, wall_ms, timestamps and durations) masked. Every difference is
+compared with the work directory and Sail's runtime copy masked, Cargo's
+`Finished ... in Ns` timing blanked, runs of `Compiling`/`Checking` lines
+sorted, Cargo's lock waits dropped, and, in JSON documents, the fields that name a run, hash its paths or
+time it masked. Every difference is
 printed; the exit status is 1 when there is one.
 
 Temporary: it exists for the port's same-run parity check and goes with
@@ -26,7 +27,10 @@ import re
 import sys
 from pathlib import Path
 
-VOLATILE = re.compile(r"^(run_id|wall_ms)$|_(ms|unix|at|secs)$")
+# Values that name a run or its temporary paths, or time it.
+VOLATILE = re.compile(r"^(run_id|wall_ms|establishing_run|input_revision|times-ms)$|_(ms|micros|unix|at|secs|sha256)$")
+RUNTIME = re.compile(r"/tmp/sail-e2e-runtime\.[^/\s]+/")
+UNIT = re.compile(r"^\S*\s+(Compiling|Checking)\S* ")
 
 
 def work_dir(root: Path) -> str:
@@ -47,9 +51,26 @@ def mask_json(value: object) -> object:
     return value
 
 
+def units_sorted(text: str) -> str:
+    """Each run of Cargo's `Compiling`/`Checking` lines in sorted order: a cold
+    build's parallel order varies run to run and is never compared."""
+    lines, out, block = text.split("\n"), [], []
+    for line in lines:
+        if UNIT.match(line):
+            block.append(line)
+            continue
+        out += sorted(block)
+        block = []
+        out.append(line)
+    return "\n".join(out + sorted(block))
+
+
 def normalise(data: bytes, work: str) -> str:
-    text = data.decode(errors="replace").replace(work, "<work>")
+    text = RUNTIME.sub("<runtime>/", data.decode(errors="replace").replace(work, "<work>"))
     text = re.sub(r"(Finished.* in )[0-9.]+s$", r"\1Ns", text, flags=re.M)
+    # Lock waits depend on how the two concurrent warm-ups interleave.
+    text = re.sub(r"^\S*\s+Blocking\S* waiting for file lock on .*\n", "", text, flags=re.M)
+    text = units_sorted(text)
     try:
         return json.dumps(mask_json(json.loads(text)), indent=1, sort_keys=True)
     except ValueError:

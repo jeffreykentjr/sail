@@ -253,7 +253,9 @@ a=a[1:];os.execvp(a[0],a)
             evidence = root / ('relative-evidence' if case == 'relative-child-failed' else 'evidence')
             if case in ('collector-failed', 'both-failed', 'relative-child-failed'):
                 evidence.write_text('intentional destination failure')
-            env = {key: value for key, value in os.environ.items() if key != 'RUSTUP_TOOLCHAIN'} | {
+            # The caller's own Sail settings (the CI image sets some) never reach the fixture.
+            env = {key: value for key, value in os.environ.items()
+                   if key not in ('RUSTUP_TOOLCHAIN', 'CARGO_TARGET_DIR') and not key.startswith('SAIL_')} | {
                 'PATH': str(tools) + os.pathsep + os.environ['PATH'],
                 'SAIL_E2E_OUTPUT_OUT': evidence.name if case == 'relative-child-failed' else str(evidence),
                 'SAIL_E2E_TEST_CASE': case,
