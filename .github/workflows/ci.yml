@@ -102,6 +102,12 @@ jobs:
             # New branch, force push, or manual run: scan full history.
             tools/bin/ai-markers all "$SHA"
           fi
+      - name: Shell ratchet
+        # No tracked shell outside tools/shell-allowlist.txt; neither it nor its
+        # baseline grows against the base branch. The lock was checked above.
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: tools/bin/ai-markers shell --base "origin/$BASE_REF"
       - name: Select the change scope (full, docs or cache)
         id: scope
         env:

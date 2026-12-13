@@ -153,7 +153,7 @@ GATE_PYTHON = (
     "ci/test-qualify-expansion.py",
     "scripts/test-check-workflows.py",
     "-I tools/test_ai_markers.py",
-    "-I tools/check_shell.py",
+    "tools/bin/ai-markers shell",  # the shell ratchet: the pinned binary, not Python
     "scripts/test-runtime-scan.py",
     "scripts/test-ci-report-snippet.py",
     "scripts/test-ci-report-workspace.py",
@@ -358,6 +358,9 @@ def step_gate(args: list[str], stack: ExitStack) -> None:
     for check in GATE_PYTHON:
         if check.endswith(".sh"):
             sh(["bash", check])
+        elif check.startswith("tools/bin/"):
+            binary, *rest = check.split()
+            sh([ROOT / binary, *rest, "--root", ROOT])
         else:
             python(*check.split())
     sh(["cargo", "fmt", "--all", "--check"])

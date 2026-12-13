@@ -3,8 +3,11 @@
 
 Checks, offline:
 
-* ``tools/bin/ai-markers`` matches ``tools/bin/ai-markers.sha256`` (when the
-  repository carries a pinned copy);
+* every file ``tools/bin/ai-markers.sha256`` lists matches its sha256 (the
+  lock ``tools/vendor.py`` writes over the pinned binary, the hook shim, this
+  file and the shell ratchet shim; the same check as
+  ``(cd tools/bin && sha256sum -c ai-markers.sha256)``), and the lock covers
+  the pinned binary, the hook and this file;
 * the checker accepts and rejects the regression messages and identities that
   the old per-repository bash checkers were tested with, with the exit codes
   hooks and CI rely on (0 clean, 1 markers, 2 unreadable or usage);
@@ -87,13 +90,37 @@ class Scratch(unittest.TestCase):
         return self.run_checker("message", str(path)).returncode
 
 
+LOCK = ROOT / "tools/bin/ai-markers.sha256"
+
+
+def read_lock() -> list[tuple[str, str]]:
+    """``(sha256, path relative to tools/bin)`` for every line of the lock."""
+    entries = []
+    for line in LOCK.read_text(encoding="utf-8").splitlines():
+        digest, _, name = line.partition("  ")
+        entries.append((digest, name.lstrip("*")))
+    return entries
+
+
 class PinTests(unittest.TestCase):
-    @unittest.skipUnless(PINNED.exists(), "no pinned copy in this repository")
-    def test_pinned_copy_matches_its_sha256(self) -> None:
-        pin = (ROOT / "tools/bin/ai-markers.sha256").read_text(encoding="utf-8").split()
-        self.assertEqual(pin[1:], ["ai-markers"])
-        self.assertEqual(hashlib.sha256(PINNED.read_bytes()).hexdigest(), pin[0])
-        self.assertTrue(os.access(PINNED, os.X_OK))
+    @unittest.skipUnless(LOCK.exists(), "no vendored lock in this repository")
+    def test_every_locked_file_matches_its_sha256(self) -> None:
+        for digest, name in read_lock():
+            with self.subTest(file=name):
+                path = LOCK.parent / name
+                self.assertTrue(path.is_file(), f"{name} is listed in the lock but missing")
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest,
+                                 f"{name} differs from the vendored copy; re-run tools/vendor.py")
+
+    @unittest.skipUnless(LOCK.exists(), "no vendored lock in this repository")
+    def test_the_lock_covers_the_vendored_files(self) -> None:
+        names = [name for _, name in read_lock()]
+        expected = ["../../.githooks/commit-msg", "../test_ai_markers.py"]
+        if PINNED.exists():
+            self.assertEqual(names[0], "ai-markers", "the pinned binary's line comes first")
+            self.assertTrue(os.access(PINNED, os.X_OK))
+        for name in expected:
+            self.assertIn(name, names)
 
 
 class MessageTests(Scratch):

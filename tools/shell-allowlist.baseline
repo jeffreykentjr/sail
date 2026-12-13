@@ -1,0 +1,17 @@
+# Committed baseline for tools/shell-allowlist.txt: every allowlist entry must
+# be listed here too. `ai-markers shell` checks growth against it when there
+# is no git history. Delete lines when scripts are ported; never add.
+corpus/repros/verus-closure-renumbering/repro.sh
+corpus/repros/verus-ghost-env-dep-info/repro.sh
+corpus/repros/verus-ghost-file-dep-info/repro.sh
+corpus/repros/verus-macro-profile-names/repro.sh
+corpus/repros/verus-nondeterministic-declaration-order/repro.sh
+corpus/repros/verus-nondeterministic-error-order/repro.sh
+corpus/repros/verus-nondeterministic-trigger-choice/repro.sh
+corpus/repros/verus-timing-json-order/repro.sh
+corpus/repros/z3-nla-rlimit-nondeterminism/repro.sh
+scripts/perf-agents.sh
+scripts/perf-loops.sh
+scripts/perf-real.sh
+scripts/build-macos-runtime.sh
+scripts/release.sh

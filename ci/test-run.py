@@ -101,6 +101,10 @@ class RunTests(unittest.TestCase):
         for name in ("cargo", "rustup", "python3", "bash-log"):
             (tools / name).write_text(fake)
             (tools / name).chmod(0o755)
+        # The gate runs the pinned ai-markers binary from the checkout itself.
+        (self.checkout / "tools/bin").mkdir(parents=True)
+        (self.checkout / "tools/bin/ai-markers").write_text(fake)
+        (self.checkout / "tools/bin/ai-markers").chmod(0o755)
         self.log = self.base / "log.jsonl"
         self.home = self.base / "home"
         self.home.mkdir()
@@ -162,7 +166,7 @@ class RunTests(unittest.TestCase):
         first_cargo = commands.index(cargo[0])
         checks = [command[0] for command in commands[:first_cargo]]
         self.assertEqual(commands[0], ["crate-resources", "check"])
-        for check in ("test-publish-crates", "test-completion", "test_ai_markers", "check_shell",
+        for check in ("test-publish-crates", "test-completion", "test_ai_markers", "ai-markers",
                       "test-runtime-scan", "test-ci-report-snippet", "test-engine-artifact", "test-local-target",
                       "test-bench-cargo-compare"):
             self.assertIn(check, checks)
@@ -176,9 +180,9 @@ class RunTests(unittest.TestCase):
                        "/elsewhere/debug/sail-runtime-worker"], self.commands())
 
     def test_gate_fails_on_the_first_failure(self) -> None:
-        result = self.run_step("gate", RUN_TEST_FAIL_CHECK_SHELL="1")
+        result = self.run_step("gate", RUN_TEST_FAIL_AI_MARKERS="1")
         self.assertEqual(result.returncode, 1)
-        self.assertEqual(self.commands()[-1][0], "check_shell")
+        self.assertEqual(self.commands()[-1], ["ai-markers", "shell", "--root", str(self.checkout)])
         result = self.run_step("gate", RUN_TEST_REPORT="stale\n")
         self.assertEqual(result.returncode, 1)
         self.assertIn("-benchmarks", result.stdout)

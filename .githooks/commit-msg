@@ -28,9 +28,10 @@ def pinned_copy(root: Path) -> Path | None:
     if sys.platform != "linux" or PINNED_ARCH.get(platform.machine().lower()) != "x86_64":
         return None
     try:
-        expected = pin.read_text(encoding="utf-8").split()[0]
+        lines = pin.read_text(encoding="utf-8").splitlines()
+        expected = next(line.split()[0] for line in lines if line.split()[1:] == ["ai-markers"])
         actual = hashlib.sha256(binary.read_bytes()).hexdigest()
-    except (OSError, IndexError):
+    except (OSError, IndexError, StopIteration):
         return None
     return binary if actual == expected else None
 
