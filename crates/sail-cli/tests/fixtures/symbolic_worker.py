@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Synthetic process protocol responses for the symbolic-check CLI regression."""
+"""Synthetic process protocol responses for the symbolic-check CLI regression.
+
+Exit codes follow D.I.V.E.'s `dive check` table: 12 (10 native) for an
+invariant violation, 11 for a deadlock, 3 for a refusal or inconclusive
+proof, 5 for a stop and 2 for a usage error.
+"""
 import json
 import os
 from pathlib import Path
@@ -50,7 +55,7 @@ elif "--verify-predicate" in args:
             row["config"] = "wrong.cfg"
     else:
         row.update(proof="inconclusive", failed_obligation="Next closure")
-        code = 2
+        code = 3
 else:
     Path(args[args.index("--write-predicate") + 1]).write_text(mode)
     if mode in ("cold", "refresh", "contradictory"):
@@ -62,13 +67,20 @@ else:
             row.update(failed_obligation="Empty", trace_validated=True, ending={"kind": "deadlock"})
     elif mode == "stop":
         row = dict(verdict="stopped", reason="time limit")
-        code = 4
+        code = 5
     elif mode == "bad-json":
         print("usage error")
         sys.exit(2)
     elif mode == "invalid-count":
         row.update(verdict="success", distinct=False, generated="unknown", depth={})
-    elif mode in ("violation", "unchecked", "invalid-trace", "duplicate-var"):
+    elif mode in ("deadlock", "deadlock-as-violation"):
+        ending = {"kind": "deadlock"}
+        row.update(verdict="deadlock", trace_validated=True, depth=1, ending=ending,
+                   trace={"format": "dive-trace", "version": 1, "variables": ["got"],
+                          "states": [{"values": {"got": 0}}], "ending": ending})
+        code = 11 if mode == "deadlock" else 12
+    elif mode in ("violation", "violation-native", "violation-old-table", "violation-as-deadlock",
+                  "unchecked", "invalid-trace", "duplicate-var"):
         row.update(verdict="invariant-violation", trace_validated=mode != "unchecked", depth=2,
                    ending={"kind": "invariant", "name": "Empty"}, trace={"format":"dive-trace", "version":1, "variables":["got"],
                    "states":[{"values":{"got":0}}, {"values":{"got":1}}],
@@ -79,7 +91,7 @@ else:
                 state["values"]["foreign"] = 0
         if mode == "invalid-trace":
             row["trace"] = False
-        code = 1
+        code = {"violation-native": 10, "violation-old-table": 1, "violation-as-deadlock": 11}.get(mode, 12)
     else:
         raise ValueError(mode)
 if (named and mode == "cold") or (strategy == "finite-induction" and mode in ("cold", "refresh")):

@@ -18,6 +18,7 @@ until it ships with D.I.V.E. 0.3.
 - `sail runtime symbolic-check --strategy occupancy` can recheck [portable population predicates](docs/design/symbolic-check.md#recheck-finite-safety-properties-with-a-portable-predicate) across source edits and preserve exact counts on a fresh search.
 - `sail runtime symbolic-check --strategy finite-induction` can carry a complete bounded safety certificate into a fresh session.
 - Recheck finite safety models across processes with `sail runtime symbolic-check` and a Dive installation supporting symbolic predicate transfer. Each receiving process proves the candidate against its current model.
+- **Breaking:** `sail runtime symbolic-check` reads and returns D.I.V.E. 0.3's `dive check` exit codes: 12 (or 10) for an invariant violation, 11 for a deadlock, 3 for a refusal or inconclusive proof, 4 for an internal error and 5 for a stop, in place of 1, 2, 3 and 4. Usage and protocol errors stay 2.
 
 ## 0.4.2
 

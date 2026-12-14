@@ -2,7 +2,7 @@
 #![cfg(unix)]
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 struct Session(PathBuf);
@@ -126,8 +126,16 @@ fn only_a_complete_search_publishes_and_a_receiver_proves_again()
     assert_eq!(proof["proof"], "inductive-safety");
     assert!(proof.get("distinct").is_none());
 
+    check_exits(&session, &predicate)?;
+    let refresh = session.invoke("refresh")?;
+    assert!(refresh.status.success(), "{refresh:?}");
+    assert_eq!(fs::read(&predicate)?, b"refresh");
+    Ok(())
+}
+
+fn check_exits(session: &Session, predicate: &Path) -> Result<(), Box<dyn std::error::Error>> {
     for (mode, code) in [
-        ("stop", 4),
+        ("stop", 5),
         ("unbound", 2),
         ("missing", 2),
         ("counts", 2),
@@ -136,18 +144,22 @@ fn only_a_complete_search_publishes_and_a_receiver_proves_again()
         ("contradictory", 2),
         ("duplicate-var", 2),
         ("invalid-trace", 2),
-        ("hung", 4),
+        ("hung", 5),
         ("bad-json", 2),
         ("unchecked", 2),
-        ("violation", 1),
+        ("violation", 12),
+        ("violation-native", 10),
+        ("deadlock", 11),
+        // A code that disagrees with the verdict, or the retired symbolic
+        // table's 1, is a protocol error.
+        ("violation-old-table", 2),
+        ("violation-as-deadlock", 2),
+        ("deadlock-as-violation", 2),
     ] {
         let output = session.invoke(mode)?;
         assert_eq!(output.status.code(), Some(code), "{mode}: {output:?}");
-        assert_eq!(fs::read(&predicate)?, b"cold", "{mode}");
+        assert_eq!(fs::read(predicate)?, b"cold", "{mode}");
     }
-    let refresh = session.invoke("refresh")?;
-    assert!(refresh.status.success(), "{refresh:?}");
-    assert_eq!(fs::read(&predicate)?, b"refresh");
     Ok(())
 }
 
@@ -214,7 +226,8 @@ fn source_obligations_bind_the_worker_report_and_leave_a_fresh_route()
     run("proved", &strategy, 0, 0)?;
     run("proved", &strategy, 0, 1)?;
     run("proved", &fresh, 0, 0)?;
-    run("failed", &strategy, 2, 0)?;
+    // The worker's inconclusive exit 2 is reported as `dive check`'s 3.
+    run("failed", &strategy, 3, 0)?;
     run("false-success", &strategy, 2, 0)?;
     run("fresh-retained", &fresh, 2, 0)?;
     run("stale", &strategy, 2, 0)?;

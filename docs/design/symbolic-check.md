@@ -52,9 +52,12 @@ sail runtime symbolic-check --dive "$DIVE" --session .sail/commit --strategy occ
 A complete search writes `sail-occupancy-predicate-v1.json`. Dive rebinds each revised source and verifies initial inclusion, preservation for every feasible population represented by the predicate, and every current safety obligation. A proof includes no counts or depth. When verification is inconclusive Sail can use its remaining deadline for a fresh labeled search. A concrete refutation requires native independent replay. The previous file survives unsuccessful searches. The new option uses the existing trusted local process and staging protocol.
 
 The command emits Dive's JSON report with its original integer precision.
-Exit 0 means a proof or completed safe search, 1 a validated counterexample,
-2 unsupported input or a Sail usage/protocol error, 3 a checker error, and
-4 a stop. Cancelling or expiring a check allows up to 400 ms for Dive to
+Exits follow D.I.V.E.'s `dive check` table for every strategy: 0 means a
+proof or completed safe search, 12 (10 under D.I.V.E.'s native convention) a
+validated invariant violation, 11 a validated deadlock, 3 unsupported input or
+an inconclusive proof, 4 a checker error, 5 a stop, and 2 a Sail usage or
+protocol error. Any other code, or one that disagrees with the report's
+verdict, is a protocol error. Cancelling or expiring a check allows up to 400 ms for Dive to
 reap its worker group before Sail sends a hard stop. A cgroup or equivalent
 job controller is needed for cleanup if Sail itself receives SIGKILL. Sail's ordinary temporal receipts, daemon, and signed receipt
 transport continue to use their own execution and evidence policy.

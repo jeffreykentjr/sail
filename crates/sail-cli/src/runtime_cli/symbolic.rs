@@ -189,13 +189,24 @@ impl Job {
         if let Some(limit) = self.max_orbits {
             command.arg("--max-orbits").arg(limit.to_string());
         }
-        process::run(command, started, self.duration, cancel, "symbolic")
+        let result = process::run(command, started, self.duration, cancel, "symbolic")?;
+        // The shared supervisor reports its own stop with witness-recheck's
+        // code; a symbolic session stops with `dive check`'s.
+        if cancel.load(Ordering::Relaxed) || started.elapsed() >= self.duration {
+            return Ok(halt(cancel, "symbolic"));
+        }
+        Ok(result)
     }
+}
+
+/// Stop a session with D.I.V.E.'s `dive check` stop code, 5.
+fn halt(cancel: &AtomicBool, session: &str) -> (u8, Vec<u8>) {
+    (5, process::stop(cancel, session).1)
 }
 
 fn stopped() -> (u8, Vec<u8>) {
     (
-        4,
+        5,
         br#"{"verdict":"stopped","reason":"symbolic session time limit"}"#.to_vec(),
     )
 }
@@ -353,7 +364,7 @@ impl Report<'_> {
                     Route::Searched
                 })
             }
-            (true, 2, Some("inconclusive"), None)
+            (true, 3, Some("inconclusive"), None)
                 if bound
                     && predicate_format
                     && uncounted
@@ -366,7 +377,7 @@ impl Report<'_> {
             {
                 Ok(Route::Retry)
             }
-            (true, 2, None, Some("unsupported")) => Ok(Route::Retry),
+            (true, 3, None, Some("unsupported")) => Ok(Route::Retry),
             (false, 0, None, Some("success"))
                 if !named
                     && job.strategy.option != INDUCTION.option
@@ -380,8 +391,11 @@ impl Report<'_> {
             {
                 Ok(Route::Searched)
             }
-            (false, 1, None, Some("invariant-violation" | "deadlock"))
-                if bound
+            // D.I.V.E. exits 12 (10 under `--exit-codes native`) on an
+            // invariant violation and 11 on a deadlock.
+            (false, 10..=12, None, Some(verdict @ ("invariant-violation" | "deadlock")))
+                if (code == 11) == (verdict == "deadlock")
+                    && bound
                     && no_population_counts
                     && (!population || self.predicate_format.is_none())
                     && self.distinct.is_none()
@@ -406,9 +420,9 @@ impl Report<'_> {
             {
                 Ok(Route::Terminal)
             }
-            (_, 2, None, Some("unsupported"))
-            | (_, 3, None, Some("error"))
-            | (_, 4, None, Some("stopped")) => Ok(Route::Terminal),
+            (_, 3, None, Some("unsupported"))
+            | (_, 4, None, Some("error"))
+            | (_, 5, None, Some("stopped")) => Ok(Route::Terminal),
             _ => Err(failure(format!("unexpected Dive report for exit {code}"))),
         }
     }
@@ -628,7 +642,7 @@ fn source_obligations(
     }
     let (code, bytes) = process::run(command, started, job.duration, cancel, "source-induction")?;
     if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
-        let (code, row) = process::stop(cancel, "source-induction");
+        let (code, row) = halt(cancel, "source-induction");
         return emit(out, code, &row);
     }
     let proof: SourceProof<'_> = serde_json::from_slice(&bytes).map_err(failure)?;
@@ -653,9 +667,16 @@ fn source_obligations(
         ));
     }
     if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
-        let (code, row) = process::stop(cancel, "source-induction");
+        let (code, row) = halt(cancel, "source-induction");
         return emit(out, code, &row);
     }
+    // The proof worker keeps D.I.V.E.'s worker-protocol codes; Sail reports
+    // them in the `dive check` table so every strategy exits alike.
+    let code = match code {
+        2 => 3,
+        4 => 5,
+        other => other,
+    };
     emit(out, code, &bytes)
 }
 
@@ -695,7 +716,7 @@ pub(super) fn run(args: &[String], out: &mut dyn Write) -> Result<u8, String> {
                 job.check("--verify-predicate", &candidate, None, started, &cancel)?;
             let route = report(&bytes, job.property.is_some())?.admit(code, true, &job)?;
             if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
-                let (code, row) = process::stop(&cancel, "symbolic");
+                let (code, row) = halt(&cancel, "symbolic");
                 return emit(out, code, &row);
             }
             if !matches!(route, Route::Retry) {
@@ -712,7 +733,7 @@ pub(super) fn run(args: &[String], out: &mut dyn Write) -> Result<u8, String> {
     let (code, bytes) = job.check("--write-predicate", &pending, hypothesis, started, &cancel)?;
     let route = report(&bytes, job.property.is_some())?.admit(code, false, &job)?;
     if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
-        let (code, row) = process::stop(&cancel, "symbolic");
+        let (code, row) = halt(&cancel, "symbolic");
         return emit(out, code, &row);
     }
     if matches!(route, Route::Searched) {
