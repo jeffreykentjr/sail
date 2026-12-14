@@ -85,8 +85,9 @@ digests, no witness and no cost.
 
 The value is the row's `verdict`, or its `proof` for predicate and
 named-property rows. For the strategies `sail runtime symbolic-check` runs
-today, exits 0, 1, 3 and 4 correspond to `success`, `counterexample`, `crash`
-and `stopped`, and exit 2 to `unsupported` or `inconclusive`.
+today, exits 0, 4 and 5 correspond to `success`, `crash` and `stopped`, exits
+10, 11 and 12 to `counterexample`, and exit 3 to `unsupported` or
+`inconclusive`.
 
 | D.I.V.E. | `outcome` | `tier` | `strength` | `sufficiency` |
 |---|---|---|---|---|
