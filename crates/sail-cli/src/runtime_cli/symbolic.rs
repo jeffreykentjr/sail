@@ -189,7 +189,13 @@ impl Job {
         if let Some(limit) = self.max_orbits {
             command.arg("--max-orbits").arg(limit.to_string());
         }
-        process::run(command, started, self.duration, cancel, "symbolic")
+        let result = process::run(command, started, self.duration, cancel, "symbolic")?;
+        // The shared supervisor reports its own stop with witness-recheck's
+        // code; a symbolic session stops with `dive check`'s.
+        if cancel.load(Ordering::Relaxed) || started.elapsed() >= self.duration {
+            return Ok(halt(cancel, "symbolic"));
+        }
+        Ok(result)
     }
 }
 
@@ -387,7 +393,7 @@ impl Report<'_> {
             }
             // D.I.V.E. exits 12 (10 under `--exit-codes native`) on an
             // invariant violation and 11 on a deadlock.
-            (false, 10 | 11 | 12, None, Some(verdict @ ("invariant-violation" | "deadlock")))
+            (false, 10..=12, None, Some(verdict @ ("invariant-violation" | "deadlock")))
                 if (code == 11) == (verdict == "deadlock")
                     && bound
                     && no_population_counts
