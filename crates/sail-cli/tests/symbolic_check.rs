@@ -2,7 +2,7 @@
 #![cfg(unix)]
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 struct Session(PathBuf);
@@ -126,6 +126,14 @@ fn only_a_complete_search_publishes_and_a_receiver_proves_again()
     assert_eq!(proof["proof"], "inductive-safety");
     assert!(proof.get("distinct").is_none());
 
+    check_exits(&session, &predicate)?;
+    let refresh = session.invoke("refresh")?;
+    assert!(refresh.status.success(), "{refresh:?}");
+    assert_eq!(fs::read(&predicate)?, b"refresh");
+    Ok(())
+}
+
+fn check_exits(session: &Session, predicate: &Path) -> Result<(), Box<dyn std::error::Error>> {
     for (mode, code) in [
         ("stop", 5),
         ("unbound", 2),
@@ -150,11 +158,8 @@ fn only_a_complete_search_publishes_and_a_receiver_proves_again()
     ] {
         let output = session.invoke(mode)?;
         assert_eq!(output.status.code(), Some(code), "{mode}: {output:?}");
-        assert_eq!(fs::read(&predicate)?, b"cold", "{mode}");
+        assert_eq!(fs::read(predicate)?, b"cold", "{mode}");
     }
-    let refresh = session.invoke("refresh")?;
-    assert!(refresh.status.success(), "{refresh:?}");
-    assert_eq!(fs::read(&predicate)?, b"refresh");
     Ok(())
 }
 
