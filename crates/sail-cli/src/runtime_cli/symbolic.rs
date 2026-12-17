@@ -1,17 +1,20 @@
-//! A trusted external Dive rechecks a portable predicate in each process.
+//! Recheck portable predicates with the linked D.I.V.E. engine.
+use sail_dive::symbolic as dive;
 use serde::{Deserialize, Deserializer};
 use serde_json::value::RawValue;
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
 use std::num::NonZeroU64;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{self, RecvTimeoutError};
 
 use super::external_dive as process;
 use std::time::{Duration, Instant};
 
-pub(super) const USAGE: &str = "sail runtime symbolic-check --dive FILE --session DIR --module MODULE --config CFG --time-limit SECONDS [--type-invariant NAME] [--property-proof NAME] [--strategy symbolic|occupancy|finite-induction|source-obligations] [--max-orbits N] [--fresh]";
+pub(super) const USAGE: &str = "sail runtime symbolic-check --session DIR --module MODULE --config CFG --time-limit SECONDS [--type-invariant NAME] [--property-proof NAME] [--strategy symbolic|occupancy|finite-induction|source-obligations] [--max-orbits N] [--layout NAME --candidate NAME --property NAME [--fresh]]";
 use process::MAX_BYTES;
 struct Strategy {
     option: &'static str,
@@ -46,7 +49,6 @@ const OCCUPANCY: Strategy = Strategy {
 };
 
 struct Job {
-    dive: PathBuf,
     module: PathBuf,
     config: PathBuf,
     session: PathBuf,
@@ -55,17 +57,59 @@ struct Job {
     strategy: Strategy,
     max_orbits: Option<NonZeroU64>,
     property: Option<String>,
+    source: Option<SourceNames>,
     fresh: bool,
+}
+
+struct SourceNames {
+    layout: String,
+    candidate: String,
+    property: String,
 }
 
 fn failure(message: impl std::fmt::Display) -> String {
     format!("error[SAIL6102]: symbolic check: {message}")
 }
 
+fn usage() -> String {
+    format!("error[SAIL6101]: usage: {USAGE}")
+}
+
+fn source_names(
+    flags: &BTreeMap<&str, &String>,
+    is_source: bool,
+    fresh: bool,
+) -> Result<Option<SourceNames>, String> {
+    if is_source {
+        if flags.contains_key("--type-invariant") {
+            return Err(usage());
+        }
+        let name = |flag: &str| {
+            flags
+                .get(flag)
+                .filter(|name| !name.is_empty())
+                .map(|name| (*name).clone())
+                .ok_or_else(usage)
+        };
+        Ok(Some(SourceNames {
+            layout: name("--layout")?,
+            candidate: name("--candidate")?,
+            property: name("--property")?,
+        }))
+    } else if fresh
+        || ["--layout", "--candidate", "--property"]
+            .iter()
+            .any(|flag| flags.contains_key(flag))
+    {
+        Err(usage())
+    } else {
+        Ok(None)
+    }
+}
+
 impl Job {
     fn parse(args: &[String]) -> Result<Self, String> {
-        let usage = || format!("error[SAIL6101]: usage: {USAGE}");
-        let mut flags = std::collections::BTreeMap::new();
+        let mut flags = BTreeMap::new();
         let mut args = args.iter();
         let mut fresh = false;
         while let Some(flag) = args.next() {
@@ -75,8 +119,7 @@ impl Job {
             }
             if !matches!(
                 flag.as_str(),
-                "--dive"
-                    | "--session"
+                "--session"
                     | "--module"
                     | "--config"
                     | "--time-limit"
@@ -84,6 +127,9 @@ impl Job {
                     | "--property-proof"
                     | "--strategy"
                     | "--max-orbits"
+                    | "--layout"
+                    | "--candidate"
+                    | "--property"
             ) || flags
                 .insert(flag.as_str(), args.next().ok_or_else(usage)?)
                 .is_some()
@@ -120,14 +166,10 @@ impl Job {
             return Err(usage());
         }
         let type_invariant = flags.get("--type-invariant").map(|s| (*s).clone());
-        if (fresh && strategy.option != SOURCE_OBLIGATIONS.option)
-            || (type_invariant.is_some() && strategy.option == SOURCE_OBLIGATIONS.option)
-        {
-            return Err(usage());
-        }
         // Import paths for a source proof are interpreted from the supplied
         // module location, including when its file is a symlink.
         let preserve_import_scope = strategy.option == SOURCE_OBLIGATIONS.option;
+        let source = source_names(&flags, preserve_import_scope, fresh)?;
         let source_file = |flag| {
             if preserve_import_scope {
                 std::path::absolute(required(flag)?).map_err(failure)
@@ -140,64 +182,73 @@ impl Job {
             fresh,
             property,
             max_orbits,
-            dive: file("--dive")?,
             module: source_file("--module")?,
             config: source_file("--config")?,
             session: required("--session")?.into(),
             duration: Duration::from_secs(seconds),
             type_invariant,
+            source,
         })
     }
 
     fn check(
         &self,
-        option: &str,
-        predicate: &Path,
-        hypothesis: Option<&Path>,
+        write: Option<&Path>,
+        verify: Option<&Path>,
         started: Instant,
-        cancel: &AtomicBool,
+        cancel: &Arc<AtomicBool>,
     ) -> Result<(u8, Vec<u8>), String> {
-        let remaining = self.duration.saturating_sub(started.elapsed()).as_millis();
-        if remaining == 0 {
-            return Ok(stopped());
+        let remaining = self.duration.saturating_sub(started.elapsed());
+        if remaining.is_zero() || cancel.load(Ordering::Relaxed) {
+            return Ok(process::stop(cancel, "symbolic"));
         }
-        let mut command = Command::new(&self.dive);
-        command
-            .arg("check")
-            .arg(&self.module)
-            .arg("--config")
-            .arg(&self.config)
-            .args([
-                "--strategy",
-                self.strategy.option,
-                "--output",
-                "json",
-                "--time-limit",
-            ])
-            .arg(format!("{remaining}ms"))
-            .arg(option)
-            .arg(predicate);
-        if let Some(input) = hypothesis {
-            command.arg("--verify-predicate").arg(input);
+        let strategy = match self.strategy.option {
+            "symbolic" => dive::Strategy::Symbolic,
+            "occupancy" => dive::Strategy::occupancy(self.max_orbits.map(NonZeroU64::get)),
+            "finite-induction" => dive::Strategy::FiniteInduction,
+            _ => return Err(failure("expected a finite symbolic strategy")),
+        };
+        let mut request =
+            dive::CheckRequest::new(self.module.clone(), self.config.clone(), strategy);
+        let compat = std::env::var("DIVE_COMPAT").ok();
+        request.compat_tlc = if self.strategy.option == INDUCTION.option {
+            compat.is_some_and(|profile| profile != "dive")
+        } else {
+            compat.as_deref() == Some("tlc")
+        };
+        request.type_invariant.clone_from(&self.type_invariant);
+        request.write_predicate = write.map(Path::to_owned);
+        request.verify_predicate = verify.map(Path::to_owned);
+        request.budget.cancel = Some(Arc::clone(cancel));
+        request.budget.time_limit = Some(remaining);
+        if let Some(property) = &self.property {
+            request.mode = dive::Mode::PropertyProof {
+                property: property.clone(),
+            };
         }
-        if let Some(name) = &self.type_invariant {
-            command.arg("--type-invariant").arg(name);
+        let mut reports = Vec::new();
+        let outcome = dive::check(&request, &mut |row| {
+            if reports.len() < 2 {
+                reports.push(report_bytes(row));
+            }
+        })
+        .map_err(failure)?;
+        if let dive::Outcome::Done(status) = outcome
+            && reports.len() == 1
+            && let Some(bytes) = reports.pop()
+        {
+            return Ok((status.exit_code(), bytes?));
         }
-        if let Some(name) = &self.property {
-            command.arg("--property-proof").arg(name);
-        }
-        if let Some(limit) = self.max_orbits {
-            command.arg("--max-orbits").arg(limit.to_string());
-        }
-        process::run(command, started, self.duration, cancel, "symbolic")
+        Err(failure("expected one report from the linked Dive check"))
     }
 }
 
-fn stopped() -> (u8, Vec<u8>) {
-    (
-        4,
-        br#"{"verdict":"stopped","reason":"symbolic session time limit"}"#.to_vec(),
-    )
+fn report_bytes(row: &dive::Row) -> Result<Vec<u8>, String> {
+    let bytes = row.dumps().map_err(failure)?.into_bytes();
+    if bytes.len() as u64 > MAX_BYTES {
+        return Err(failure("Dive report exceeds 16 MiB"));
+    }
+    Ok(bytes)
 }
 
 // Inspect the protocol without parsing or re-serializing exact state counts.
@@ -531,9 +582,18 @@ struct Stage(PathBuf);
 
 impl Stage {
     fn create(dir: &Path) -> Result<Self, String> {
+        #[cfg(unix)]
+        let builder = {
+            use std::os::unix::fs::DirBuilderExt as _;
+            let mut builder = fs::DirBuilder::new();
+            builder.mode(0o700);
+            builder
+        };
+        #[cfg(not(unix))]
+        let builder = fs::DirBuilder::new();
         for suffix in 0..=u32::MAX {
             let path = dir.join(format!("sail-symbolic-{}-{suffix}.tmp", std::process::id()));
-            match fs::create_dir(&path) {
+            match builder.create(&path) {
                 Ok(()) => return Ok(Self(path)),
                 Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => (),
                 Err(e) => return Err(failure(e)),
@@ -545,8 +605,7 @@ impl Stage {
 
 impl Drop for Stage {
     fn drop(&mut self) {
-        let _ = fs::remove_file(self.0.join("predicate.json"));
-        let _ = fs::remove_dir(&self.0);
+        let _ = fs::remove_dir_all(&self.0);
     }
 }
 
@@ -562,24 +621,33 @@ struct SourceProof<'a> {
 }
 
 fn checked_digest(path: &Path) -> Result<String, String> {
+    let bytes = read_regular(path, "source proof input", false)?;
+    Ok(sail_api::temporal::sha256(&bytes))
+}
+
+fn read_regular(path: &Path, kind: &str, no_follow: bool) -> Result<Vec<u8>, String> {
     use std::io::Read as _;
     let regular = |meta: fs::Metadata| {
         if meta.is_file() {
             Ok(())
         } else {
-            Err(failure("source proof input must be a regular file"))
+            Err(failure(format!("{kind} must be a regular file")))
         }
     };
-    regular(fs::metadata(path).map_err(failure)?)?;
+    let metadata = if no_follow {
+        fs::symlink_metadata(path)
+    } else {
+        fs::metadata(path)
+    };
+    regular(metadata.map_err(failure)?)?;
     #[cfg(unix)]
     let input = {
         use rustix::fs::{Mode, OFlags, open};
-        let fd = open(
-            path,
-            OFlags::RDONLY | OFlags::NONBLOCK | OFlags::CLOEXEC,
-            Mode::empty(),
-        )
-        .map_err(failure)?;
+        let mut flags = OFlags::RDONLY | OFlags::NONBLOCK | OFlags::CLOEXEC;
+        if no_follow {
+            flags |= OFlags::NOFOLLOW;
+        }
+        let fd = open(path, flags, Mode::empty()).map_err(failure)?;
         fs::File::from(fd)
     };
     #[cfg(not(unix))]
@@ -591,56 +659,144 @@ fn checked_digest(path: &Path) -> Result<String, String> {
         .read_to_end(&mut bytes)
         .map_err(failure)?;
     if bytes.len() as u64 > MAX_BYTES {
-        return Err(failure("source proof input exceeds the report limit"));
+        return Err(failure(format!("{kind} exceeds the report limit")));
     }
-    Ok(sail_api::temporal::sha256(&bytes))
+    Ok(bytes)
+}
+
+struct SourceCache {
+    stage: Stage,
+    candidate: PathBuf,
+    prior: Option<Vec<u8>>,
+}
+
+impl SourceCache {
+    fn prepare(job: &Job, dir: &Path, config: &str) -> Result<Self, String> {
+        let candidate = dir.join(format!("sail-source-obligations-v1-{config}.json"));
+        for input in [&job.module, &job.config] {
+            if fs::canonicalize(input).map_err(failure)? == candidate {
+                return Err(failure("source obligation receipt aliases an input"));
+            }
+        }
+        let kind = "source obligation receipt";
+        let prior = match fs::symlink_metadata(&candidate) {
+            Ok(meta) if meta.is_file() && meta.len() <= MAX_BYTES => {
+                Some(read_regular(&candidate, kind, true)?)
+            }
+            Ok(meta) if meta.is_file() => None,
+            Ok(_) => return Err(failure(format!("{kind} must be a regular file"))),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
+            Err(error) => return Err(failure(error)),
+        };
+        let cache = Self {
+            stage: Stage::create(dir)?,
+            candidate,
+            prior,
+        };
+        if let Some(bytes) = &cache.prior {
+            fs::write(cache.pending(), bytes).map_err(failure)?;
+        }
+        Ok(cache)
+    }
+
+    fn pending(&self) -> PathBuf {
+        self.stage.0.join("predicate.json")
+    }
+
+    fn publish(&self) -> Result<(), String> {
+        let path = self.pending();
+        match fs::symlink_metadata(&path) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(failure(e)),
+            Ok(_) => {
+                let bytes = read_regular(&path, "staged source obligation receipt", true)?;
+                if self.prior.as_ref() != Some(&bytes) {
+                    fs::rename(path, &self.candidate).map_err(failure)?;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+// The source proof API polls its budget in the evaluator. Bound the caller
+// independently while the engine is binding files or rechecking imports.
+// An unfinished proof can write only its private staging path.
+fn wait_for_source(
+    mut request: dive::ObligationRequest,
+    started: Instant,
+    duration: Duration,
+    cancel: &AtomicBool,
+) -> Result<Option<dive::Row>, String> {
+    let stop = Arc::new(AtomicBool::new(false));
+    request.budget.cancel = Some(Arc::clone(&stop));
+    let (sender, report) = mpsc::sync_channel(1);
+    std::thread::Builder::new()
+        .name("sail-source-induction".to_owned())
+        .spawn(move || {
+            let _ = sender.send(dive::source_obligations(&request));
+        })
+        .map_err(failure)?;
+    loop {
+        let remaining = duration.saturating_sub(started.elapsed());
+        if remaining.is_zero() || cancel.load(Ordering::Relaxed) {
+            stop.store(true, Ordering::Relaxed);
+            return Ok(None);
+        }
+        match report.recv_timeout(remaining.min(Duration::from_millis(5))) {
+            Ok(row) => return Ok(Some(row)),
+            Err(RecvTimeoutError::Timeout) => (),
+            Err(RecvTimeoutError::Disconnected) => {
+                return Err(failure("linked source induction ended without a report"));
+            }
+        }
+    }
 }
 
 fn source_obligations(
     job: &Job,
-    candidate: &Path,
+    names: &SourceNames,
+    dir: &Path,
     started: Instant,
     cancel: &AtomicBool,
     out: &mut dyn Write,
 ) -> Result<u8, String> {
     let module = checked_digest(&job.module)?;
     let config = checked_digest(&job.config)?;
-    let candidate = candidate.with_file_name(format!("sail-source-obligations-v1-{config}.json"));
-    if !job.fresh {
-        // Compare the locations the filesystem will use while preserving the
-        // lexical module directory passed to the worker for source imports.
-        for input in [&job.module, &job.config, &job.dive] {
-            if fs::canonicalize(input).map_err(failure)? == candidate {
-                return Err(failure("source obligation receipt aliases an input"));
-            }
-        }
-        match fs::symlink_metadata(&candidate) {
-            Ok(meta) if meta.is_file() => (),
-            Ok(_) => return Err(failure("source obligation receipt must be a regular file")),
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
-            Err(error) => return Err(failure(error)),
-        }
+    let cache = (!job.fresh)
+        .then(|| SourceCache::prepare(job, dir, &config))
+        .transpose()?;
+    let remaining = job.duration.saturating_sub(started.elapsed());
+    if remaining.is_zero() || cancel.load(Ordering::Relaxed) {
+        let (code, row) = process::stop(cancel, "source-induction");
+        return emit(out, code, &row);
     }
-    let mut command = Command::new(&job.dive);
-    command.arg(&job.module).arg(&job.config);
-    if !job.fresh {
-        command.arg("--obligation-cache").arg(&candidate);
-    }
-    let (code, bytes) = process::run(command, started, job.duration, cancel, "source-induction")?;
+    let mut request = dive::ObligationRequest::new(dive::Revision::new(&job.module, &job.config));
+    request.layout = Some(names.layout.clone());
+    request.candidate = Some(names.candidate.clone());
+    request.property = Some(names.property.clone());
+    request.obligation_cache = cache.as_ref().map(SourceCache::pending);
+    request.budget.time_limit = Some(remaining);
+    let Some(row) = wait_for_source(request, started, job.duration, cancel)? else {
+        let (code, row) = process::stop(cancel, "source-induction");
+        return emit(out, code, &row);
+    };
     if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
         let (code, row) = process::stop(cancel, "source-induction");
         return emit(out, code, &row);
     }
+    let bytes = report_bytes(&row)?;
     let proof: SourceProof<'_> = serde_json::from_slice(&bytes).map_err(failure)?;
+    let code = match proof.result {
+        "proved" => 0,
+        "inconclusive" => 2,
+        _ => return Err(failure("unexpected result from linked source induction")),
+    };
     if proof.format != SOURCE_OBLIGATIONS.report
         || proof.module_sha256 != module
         || proof.config_sha256 != config
         || checked_digest(&job.module)? != module
         || checked_digest(&job.config)? != config
-        || !matches!(
-            (code, proof.result),
-            (0, "proved") | (2, "inconclusive") | (4, "stopped")
-        )
         || (code == 0
             && !proof
                 .proof
@@ -649,12 +805,17 @@ fn source_obligations(
         || (job.fresh && proof.retained != Some(0))
     {
         return Err(failure(
-            "source induction worker report disagrees with the current query",
+            "source induction report disagrees with the current query",
         ));
     }
     if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
         let (code, row) = process::stop(cancel, "source-induction");
         return emit(out, code, &row);
+    }
+    if code == 0
+        && let Some(cache) = &cache
+    {
+        cache.publish()?;
     }
     emit(out, code, &bytes)
 }
@@ -666,33 +827,28 @@ pub(super) fn run(args: &[String], out: &mut dyn Write) -> Result<u8, String> {
 
     fs::create_dir_all(&job.session).map_err(failure)?;
     let dir = fs::canonicalize(&job.session).map_err(failure)?;
+    if let Some(names) = &job.source {
+        return source_obligations(&job, names, &dir, started, &cancel, out);
+    }
     let candidate = dir.join(if job.property.is_some() {
         "sail-named-property-predicate-v1.json"
     } else {
         job.strategy.candidate
     });
-    if candidate == job.module || candidate == job.config || candidate == job.dive {
+    if candidate == job.module || candidate == job.config {
         return Err(failure("session candidate aliases an input file"));
     }
-    if job.strategy.option == SOURCE_OBLIGATIONS.option {
-        return source_obligations(&job, &candidate, started, &cancel, out);
-    }
-    // The marker belongs to the trusted worker installation. Old installations
-    // retain their two-invocation protocol. The shared candidate never selects
-    // a capability or establishes a verdict.
-    let repair = job.property.is_some()
-        && job.dive.parent().is_some_and(|bin| {
-            bin.join("libexec/dive-symbolic/capabilities/named-predicate-repair-v1")
-                .is_file()
-        });
+    // The linked engine determines the route. The shared candidate never
+    // selects a capability or establishes a verdict.
+    let repair =
+        job.property.is_some() && dive::capabilities().contains(&"named-predicate-repair-v1");
     let mut hypothesis = None;
     match fs::symlink_metadata(&candidate) {
         Ok(meta) if meta.is_file() && meta.len() <= MAX_BYTES && repair => {
             hypothesis = Some(candidate.as_path());
         }
         Ok(meta) if meta.is_file() && meta.len() <= MAX_BYTES => {
-            let (code, bytes) =
-                job.check("--verify-predicate", &candidate, None, started, &cancel)?;
+            let (code, bytes) = job.check(None, Some(&candidate), started, &cancel)?;
             let route = report(&bytes, job.property.is_some())?.admit(code, true, &job)?;
             if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
                 let (code, row) = process::stop(&cancel, "symbolic");
@@ -709,7 +865,7 @@ pub(super) fn run(args: &[String], out: &mut dyn Write) -> Result<u8, String> {
     }
     let stage = Stage::create(&dir)?;
     let pending = stage.0.join("predicate.json");
-    let (code, bytes) = job.check("--write-predicate", &pending, hypothesis, started, &cancel)?;
+    let (code, bytes) = job.check(Some(&pending), hypothesis, started, &cancel)?;
     let route = report(&bytes, job.property.is_some())?.admit(code, false, &job)?;
     if cancel.load(Ordering::Relaxed) || started.elapsed() >= job.duration {
         let (code, row) = process::stop(&cancel, "symbolic");
@@ -725,4 +881,83 @@ pub(super) fn run(args: &[String], out: &mut dyn Write) -> Result<u8, String> {
         fs::rename(pending, candidate).map_err(failure)?;
     }
     emit(out, code, &bytes)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn job(strategy: Strategy, property: Option<&str>) -> Job {
+        Job {
+            module: "M.tla".into(),
+            config: "M.cfg".into(),
+            session: "session".into(),
+            duration: Duration::from_secs(1),
+            type_invariant: None,
+            strategy,
+            max_orbits: None,
+            property: property.map(str::to_owned),
+            source: None,
+            fresh: false,
+        }
+    }
+
+    #[test]
+    fn scoped_report_rejects_unknown_fields_and_inconsistent_obligations() -> Result<(), String> {
+        let job = job(SYMBOLIC, Some("Safe"));
+        let mut proof = serde_json::json!({
+            "format": "dive-property-proof-v1",
+            "module": "M.tla", "config": "M.cfg", "property": "Safe",
+            "projected_integers": [], "support_bits": 1, "support_variables": ["x"],
+            "closure_sweeps": 0, "seconds": 0.0, "proof": "inductive-safety",
+            "transition_obligations": 2, "reused_obligations": 2, "failed_obligation": null,
+        });
+        let valid = serde_json::to_vec(&proof).map_err(failure)?;
+        assert!(matches!(
+            report(&valid, true)?.admit(0, false, &job)?,
+            Route::Searched
+        ));
+
+        for field in [
+            "trace_file",
+            "left_on_queue",
+            "statistics",
+            "predicate_format",
+        ] {
+            let mut malformed = proof.clone();
+            malformed[field] = serde_json::Value::Null;
+            assert!(report(&serde_json::to_vec(&malformed).map_err(failure)?, true).is_err());
+        }
+        proof["reused_obligations"] = serde_json::Value::from(3);
+        assert!(report(&serde_json::to_vec(&proof).map_err(failure)?, true).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn terminal_report_requires_a_coherent_validated_witness() -> Result<(), String> {
+        let job = job(SYMBOLIC, None);
+        let ending = serde_json::json!({"kind": "invariant", "name": "Safe"});
+        let finding = serde_json::json!({
+            "format": "dive-symbolic-report-v1", "module": "M.tla", "config": "M.cfg",
+            "verdict": "invariant-violation", "depth": 1, "ending": ending,
+            "trace_validated": true,
+            "trace": {"format": "dive-trace", "version": 1, "variables": ["x"],
+                      "states": [{"values": {"x": 1}}], "ending": ending},
+        });
+        let admit = |row: &serde_json::Value| {
+            let bytes = serde_json::to_vec(row).map_err(failure)?;
+            report(&bytes, false)?.admit(1, false, &job)
+        };
+        assert!(matches!(admit(&finding)?, Route::Terminal));
+        let mut malformed = finding.clone();
+        malformed["trace"]["variables"] = serde_json::json!(["x", "x"]);
+        assert!(admit(&malformed).is_err());
+        malformed = finding.clone();
+        malformed["trace"]["ending"]["name"] = serde_json::Value::from("Different");
+        assert!(admit(&malformed).is_err());
+        malformed = finding;
+        malformed["trace_validated"] = serde_json::Value::Bool(false);
+        assert!(admit(&malformed).is_err());
+        Ok(())
+    }
 }

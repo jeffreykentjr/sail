@@ -407,9 +407,8 @@ dependencies = [
 
 [[package]]
 name = "dive-api"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d65cf516ee00ad6b6facfcd4272b7eda6024591613ecf763f5868817986292c4"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-config",
  "dive-core",
@@ -424,26 +423,36 @@ dependencies = [
  "dive-sim",
  "dive-stdlib",
  "dive-store",
+ "dive-symbolic",
  "dive-syntax",
  "dive-trace",
  "dive-value",
+ "rustix",
+ "serde",
  "serde_json",
 ]
 
 [[package]]
+name = "dive-bdd"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
+dependencies = [
+ "num-bigint 0.5.1",
+ "num-traits",
+]
+
+[[package]]
 name = "dive-config"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c1fe7372028a70705599b25e313ac1b3c79643abb7f4250c354f83cc96cb3b3"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-syntax",
 ]
 
 [[package]]
 name = "dive-core"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35de06aee9ac09a2883346066ee1032c05fa2acbd36f5146c73473ccec337eb3"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-ir",
  "dive-value",
@@ -454,9 +463,8 @@ dependencies = [
 
 [[package]]
 name = "dive-eval"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d336952ffa29b9cc74c3af4180c3b4bb7097483ef6dc50ff5b6278bcf004f6f"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-ir",
  "dive-value",
@@ -464,9 +472,8 @@ dependencies = [
 
 [[package]]
 name = "dive-explore"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b8745dbd61192ab2bdfea4ce5143ec44a2561d86abbb83a60ef753cda7431f1"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-core",
  "dive-store",
@@ -481,9 +488,8 @@ dependencies = [
 
 [[package]]
 name = "dive-ir"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3346067a3a74abc47275deb6509090487355d8b4af6ecf1668125e4a92b3d12f"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-sema",
  "dive-syntax",
@@ -492,9 +498,8 @@ dependencies = [
 
 [[package]]
 name = "dive-liveness"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a814712d04e349c8f2298a6113d25d7e4ccb8e386c608ec17f059e8cc626a542"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-config",
  "dive-eval",
@@ -507,9 +512,8 @@ dependencies = [
 
 [[package]]
 name = "dive-model"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39042334b51d36ae1ea36f4850feb234e215aaba412dfb1a5947b7f8f2dbd132"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-config",
  "dive-eval",
@@ -520,9 +524,8 @@ dependencies = [
 
 [[package]]
 name = "dive-pluscal"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "326e6534b7a2f410287dd89bfbdd158cbe5761315aa93729420075c8a1c60e82"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-syntax",
  "serde",
@@ -530,9 +533,8 @@ dependencies = [
 
 [[package]]
 name = "dive-runtime"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f41d3005696efe290ccc9d871640d87343c26e4d1361288445ca85a2f531b5af"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-config",
  "dive-eval",
@@ -549,18 +551,16 @@ dependencies = [
 
 [[package]]
 name = "dive-sema"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "272ce5dc76a48de1adda2ceb65f672819f7e2aad242574ea046ca1edc3de3412"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-syntax",
 ]
 
 [[package]]
 name = "dive-sim"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f812db0ac004a3c9fa676d1e09dc2d0318958cd318dd4bf9701001583dcbe278"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-eval",
  "dive-ir",
@@ -571,9 +571,8 @@ dependencies = [
 
 [[package]]
 name = "dive-stdlib"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "49b611890ae9456170f1557f30aa0873636318d5a1bb04550a69714e7516ac9b"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-eval",
  "dive-ir",
@@ -584,27 +583,39 @@ dependencies = [
 
 [[package]]
 name = "dive-store"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "462ca3c69a17a5c0165768a8830352bc54725a2df681f2938e456323fb305f14"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-value",
 ]
 
 [[package]]
+name = "dive-symbolic"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
+dependencies = [
+ "dive-bdd",
+ "dive-ir",
+ "hmac",
+ "num-bigint 0.5.1",
+ "num-traits",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+]
+
+[[package]]
 name = "dive-syntax"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aea027e032ece6a28d4d4fea812b26d0632af15abb7458ec31e63eb10f2a38d2"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "rowan",
 ]
 
 [[package]]
 name = "dive-trace"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4503ebd99447723e65b6d866694c3e95061f5954fb34cb1d732d2fb06a5ab3d6"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "dive-eval",
  "dive-ir",
@@ -616,9 +627,8 @@ dependencies = [
 
 [[package]]
 name = "dive-value"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb8f9ba2155459ae6977e1f761f99a301e77d5c2a4b5eafb21ea65629e25ccf7"
+version = "0.2.0"
+source = "git+https://github.com/jeffreykentjr/dive.git?rev=0914779029a70e47f73ae999fc61d60ccca6755f#0914779029a70e47f73ae999fc61d60ccca6755f"
 dependencies = [
  "num-bigint 0.5.1",
  "num-integer",

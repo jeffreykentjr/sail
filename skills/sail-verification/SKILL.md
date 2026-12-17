@@ -96,8 +96,12 @@ worker captured evidence, reused it or ran a fresh check. Inspect each
 decision and its current trace validation when reporting a failure.
 [Request format and worked example](https://github.com/jeffreykentjr/sail/blob/main/docs/temporal-jobs.md).
 
-`sail runtime symbolic-check` is not part of this release: it needs a
-symbolic Dive worker that ships with D.I.V.E. 0.3. Do not offer it to users.
+For finite safety on the Sail release paired with D.I.V.E. 0.3, use
+`sail runtime symbolic-check --module MODEL.tla --config MODEL.cfg --session .sail/symbolic --time-limit 120`.
+To prove source obligations, add `--strategy source-obligations --layout LAYOUT --candidate INVARIANT --property PROPERTY`.
+A successful inductive proof carries no state counts. Report a violation
+with the independently validated trace it carries and a refusal by its
+reason. [Symbolic rechecks](https://github.com/jeffreykentjr/sail/blob/main/docs/design/symbolic-check.md)
 
 ## Run Kani harnesses (experimental)
 

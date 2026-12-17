@@ -16,6 +16,14 @@ pub use sail_api::temporal::{
 };
 pub use wire::{decode_request, decode_response};
 
+/// The linked D.I.V.E. symbolic engine and its request types.
+pub mod symbolic {
+    pub use dive_api::symbolic::{
+        CheckRequest, Json, Mode, ObligationRequest, Outcome, Revision, Row, Strategy,
+        capabilities, check, source_obligations,
+    };
+}
+
 // `sail_api::temporal::validate_response` admits only the schema the linked
 // D.I.V.E. emits (#786); a pin move that changes it must update the constant.
 const _: () = assert!(

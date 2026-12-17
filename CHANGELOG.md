@@ -7,17 +7,17 @@ semantic versioning once the API is published.
 
 ### Planned with D.I.V.E. 0.3 (#805)
 
-These symbolic-check features need D.I.V.E.'s symbolic worker, which D.I.V.E.
-0.2.0 does not ship. They are not part of the next release: when a release
-renames this section, this subsection stays under a fresh Unreleased heading
-until it ships with D.I.V.E. 0.3.
+With the linked D.I.V.E. 0.3 engine, `sail runtime symbolic-check` needs no
+external checker or Python environment. Remove the preview `--dive` option.
+Source induction takes `--layout`, `--candidate`, and `--property` directly
+and uses the finite BDD backend.
 
-- Recheck [source induction across edits](docs/design/symbolic-check.md#recheck-source-induction-across-edits) with a fresh Dive proof worker and optional authenticated obligation reuse.
+- Recheck [source induction across edits](docs/design/symbolic-check.md#recheck-source-induction-across-edits) with optional authenticated obligation reuse.
 - Recheck [one named TLA+ invariant](docs/design/symbolic-check.md#recheck-one-named-state-invariant-across-edits) across edits with a portable Dive predicate. Each proof names its scope and records transition obligations.
 - Named temporal checks can repair a rejected candidate in the same worker process as the induction attempt.
 - `sail runtime symbolic-check --strategy occupancy` can recheck [portable population predicates](docs/design/symbolic-check.md#recheck-finite-safety-properties-with-a-portable-predicate) across source edits and preserve exact counts on a fresh search.
 - `sail runtime symbolic-check --strategy finite-induction` can carry a complete bounded safety certificate into a fresh session.
-- Recheck finite safety models across processes with `sail runtime symbolic-check` and a Dive installation supporting symbolic predicate transfer. Each receiving process proves the candidate against its current model.
+- Recheck finite safety models across processes with `sail runtime symbolic-check`. Each receiving process proves the candidate against its current model.
 
 ## 0.4.2
 

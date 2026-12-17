@@ -47,10 +47,10 @@ sail-bench = { path = "crates/sail-bench", version = "=0.4.2" }
 # Native temporal checking (ADR 0172). D.I.V.E. publishes its crates in
 # lockstep; sail_api::temporal::DIVE_VERSION states the same exact version,
 # and moving it requires native conformance.
-dive-api = "=0.2.1"
-dive-ir = "=0.2.1"
-dive-value = "=0.2.1"
-dive-trace = "=0.2.1"
+dive-api = { version = "=0.2.0", git = "https://github.com/jeffreykentjr/dive.git", rev = "0914779029a70e47f73ae999fc61d60ccca6755f" }
+dive-ir = { version = "=0.2.0", git = "https://github.com/jeffreykentjr/dive.git", rev = "0914779029a70e47f73ae999fc61d60ccca6755f" }
+dive-value = { version = "=0.2.0", git = "https://github.com/jeffreykentjr/dive.git", rev = "0914779029a70e47f73ae999fc61d60ccca6755f" }
+dive-trace = { version = "=0.2.0", git = "https://github.com/jeffreykentjr/dive.git", rev = "0914779029a70e47f73ae999fc61d60ccca6755f" }
 
 # Live workspace events and optional HTTP shared-cache service (ADRs 0024/0025).
 notify = "8.2"

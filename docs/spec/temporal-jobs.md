@@ -202,29 +202,22 @@ A stable Sail crate release depends instead on the published D.I.V.E. 0.2.0
 crates, which expose these APIs, and must pass native conformance against that
 source.
 
-## External symbolic predicate sessions
-
-> **Unreleased, planned for D.I.V.E. 0.3.** This section is not part of Sail
-> 0.3.1. It needs a Dive installation that carries the symbolic proof worker,
-> which D.I.V.E. 0.2.0 does not ship; see
-> [symbolic rechecks](../design/symbolic-check.md) and
-> [#805](https://github.com/jeffreykentjr/sail/issues/805).
+## Symbolic predicate sessions
 
 The local `sail runtime symbolic-check` command owns a separate working
-directory and a named external Dive, selected by the caller. Proof rows have
-no exploration statistics. A complete search and a validated violation use
-the symbolic checker's versioned result format. Issuing a temporal job to
-the shared runtime still selects its authenticated native worker. The external `--strategy occupancy` route checks the distinct `dive-occupancy-report-v1` schema and publishes to a separate candidate filename. `--max-orbits` applies only to that strategy. See the
+directory and calls the linked Dive engine. Proof rows have no exploration
+statistics. A complete search and a validated violation use the symbolic
+checker's versioned result format. The `--strategy occupancy` route checks
+the distinct `dive-occupancy-report-v1` schema and publishes to a separate
+candidate filename. `--max-orbits` applies only to that strategy. See the
 [decision](../decisions/0177-portable-symbolic-predicates.md) and
 [command and exits](../design/symbolic-check.md#recheck-finite-safety-properties-with-a-portable-predicate).
 
-The trusted external installation can advertise
-`libexec/dive-symbolic/capabilities/named-predicate-repair-v1` beside its
-executable. When a named candidate exists, Sail then passes it as
-`--verify-predicate` and supplies a separate staged `--write-predicate`
-destination to one worker. The worker must write a certified replacement on
-success. Session files cannot advertise this capability. All admission,
-cancellation, deadline and atomic-publication rules apply to the combined call.
+When a named candidate exists and the linked engine advertises
+`named-predicate-repair-v1`, Sail supplies the candidate and a separate
+staged destination to a single check. The engine must write a certified
+replacement on success. All admission, cancellation, deadline and
+atomic-publication rules apply to the combined call.
 
 With `--property-proof NAME`, the symbolic strategy has a separate candidate
 file and admits the closed `dive-property-proof-v1` format. Both fresh and

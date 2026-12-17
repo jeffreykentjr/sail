@@ -24,13 +24,16 @@ def sample(command, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("sail", "dive", "module", "config", "edited-module", "edited-config", "false-config"):
+    for name in ("sail", "module", "config", "edited-module", "edited-config", "false-config"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--dive", type=Path, help="matching Dive for the optional direct-induction control")
     parser.add_argument("--trials", type=int, default=5)
     parser.add_argument("--require-strengthening", action="store_true",
                         help="also require fresh induction on the edited invariants alone to be inconclusive")
     parser.add_argument("--time-limit", type=int, default=600, help="seconds per process")
     args = parser.parse_args()
+    if args.require_strengthening and args.dive is None:
+        parser.error("--require-strengthening requires --dive for its direct check")
     if min(args.trials, args.time_limit) < 1:
         parser.error("positive trials and time limit required")
     with tempfile.TemporaryDirectory() as tmp:
@@ -38,7 +41,7 @@ def main():
 
         def check(folder, module, cfg, code=0):
             return sample([
-                args.sail.resolve(), "runtime", "symbolic-check", "--dive", args.dive.resolve(),
+                args.sail.resolve(), "runtime", "symbolic-check",
                 "--module", module.resolve(), "--config", cfg.resolve(), "--session", folder,
                 "--time-limit", str(args.time_limit),
             ], code)

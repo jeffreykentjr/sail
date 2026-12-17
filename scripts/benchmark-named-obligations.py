@@ -74,7 +74,7 @@ def check(args, module, cfg, folder, layout, prop, expected, key):
     if key:
         env["DIVE_SYMBOLIC_PROOF_KEY"] = str(key)
     start = time.monotonic_ns()
-    proc = subprocess.run([args.sail, "runtime", "symbolic-check", "--dive", args.dive, "--module", module,
+    proc = subprocess.run([args.sail, "runtime", "symbolic-check", "--module", module,
                            "--config", cfg, "--session", folder, "--type-invariant", layout, "--property-proof",
                            prop, "--time-limit", str(args.seconds)], env=env, capture_output=True)
     elapsed = round((time.monotonic_ns() - start) / 1e6, 3)
@@ -121,7 +121,7 @@ def measure_kvs(args, root, key):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("sail", "dive", "specifications"):
+    for arg in ("sail", "specifications"):
         parser.add_argument("--" + arg, required=True, type=Path)
     parser.add_argument("--seconds", type=int, default=60)
     parser.add_argument("--trials", type=int, default=3)

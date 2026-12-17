@@ -65,7 +65,14 @@ USAGE:
     sail runtime prepare-temporal [--file FILE|-] [--cache DIR]
     sail runtime recheck --previous FILE --file FILE|- [--cache DIR]
     sail runtime edit-session --file FILE|-
+    sail runtime symbolic-check --module MODULE --config CFG --session DIR --time-limit SECONDS
+                                [--strategy symbolic|occupancy|finite-induction|source-obligations]
+                                [--type-invariant NAME] [--property-proof NAME] [--max-orbits N]
+                                [--layout NAME --candidate NAME --property NAME [--fresh]]
     sail runtime witness-recheck --dive FILE --module MODULE --config CFG (--trace WORD | --donor-index INDEX --property PROPERTY) --time-limit SECONDS
+
+symbolic-check uses the linked D.I.V.E. checker for finite safety and
+source induction. The session can carry predicates and proof receipts across edits.
 
 witness-recheck replays or repairs a saved temporal counterexample and falls back
 to ordinary checking on the current specification within the same deadline.
