@@ -1,0 +1,22 @@
+{
+  "name": "sail",
+  "description": "Faster Verus and Kani checks for Rust, and cached Z3, with Sail.",
+  "owner": {
+    "name": "Jeffrey Kent",
+    "url": "https://jeffreykent.dev/software/sail/"
+  },
+  "plugins": [
+    {
+      "name": "sail",
+      "source": "./skills",
+      "description": "Faster Verus and Kani checks for Rust, and cached Z3, with Sail.",
+      "homepage": "https://jeffreykent.dev/software/sail/",
+      "repository": "https://github.com/jeffreykentjr/sail",
+      "license": "MIT",
+      "category": "formal-verification",
+      "skills": [
+        "./sail-verification"
+      ]
+    }
+  ]
+}

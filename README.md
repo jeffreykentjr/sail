@@ -20,7 +20,7 @@ Solver-service failures fall back to the pinned Z3. If Sail cannot establish
 complete verification evidence, it reports an error or an unconfirmed result
 instead of claiming success. Sail runs on Linux x86-64 and Apple-silicon macOS.
 
-Read the [Sail book](https://cproof.ai/docs/sail/) for the quickstart,
+Read the [Sail book](https://jeffreykent.dev/docs/sail/) for the quickstart,
 workflows, and architecture. Its sources are maintained in this repository.
 
 Sail 0.4.0 runs [Kani](docs/kani.md) harnesses on native Linux x86-64 and
@@ -127,7 +127,20 @@ work takes priority. Use `SAIL_BACKGROUND_PREPARE=0` to opt out.
 ## Agents (MCP)
 
 Install the [Sail skill](skills/sail-verification/SKILL.md) to give a coding
-agent the verification and SMT workflows:
+agent the verification and SMT workflows. In Claude Code:
+
+```sh
+claude plugin install sail --marketplace jeffreykentjr/sail
+```
+
+In Codex:
+
+```sh
+codex plugin marketplace add jeffreykentjr/sail
+codex plugin add sail@sail
+```
+
+In any other agent:
 
 ```sh
 npx skills add jeffreykentjr/sail --skill sail-verification
